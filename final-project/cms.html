@@ -57,8 +57,45 @@
         <div id="team-preview-list" class="team-preview-list"></div>
       </div>
 
+      <!-- Editable Section 3: Services & Prices -->
+      <div id="preview-services-box" class="editable-section">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">CLINIC CARE &amp; RATES</span>
+            <h2 class="section-title">Services &amp; Prices</h2>
+          </div>
+          <span id="services-edit-badge" class="edit-badge">Edit</span>
+        </div>
+        <div id="services-preview-list" class="services-preview-list"></div>
+      </div>
+
+      <!-- Editable Section 4: FAQ Items -->
+      <div id="preview-faq-box" class="editable-section">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">PATIENT QUESTIONS</span>
+            <h2 class="section-title">FAQ Items</h2>
+          </div>
+          <span id="faq-edit-badge" class="edit-badge">Edit</span>
+        </div>
+        <div id="faq-preview-list" class="faq-preview-list"></div>
+      </div>
+
+      <!-- Editable Section 5: Clinic Contacts & Address -->
+      <div id="preview-contacts-box" class="editable-section">
+        <div class="section-header-row">
+          <div class="section-heading-group">
+            <span class="section-eyebrow">LOCATION &amp; CHANNELS</span>
+            <h2 class="section-title">Clinic Contacts &amp; Address</h2>
+          </div>
+          <span id="contacts-edit-badge" class="edit-badge">Edit</span>
+        </div>
+        <div id="contacts-preview-list" class="contacts-preview-list"></div>
+        <div id="contacts-links-row" class="contact-links-row"></div>
+      </div>
+
       <div class="footer-link-row">
-        <span>MercyMed Staff CMS (2-section editor: Opening Hours &amp; Team Cards)</span>
+        <span>MercyMed Staff CMS (5-section editor: Opening Hours, Team Cards, Services, FAQ &amp; Contacts)</span>
         <a href="https://mercymed.kg" target="_blank" rel="noopener">mercymed.kg</a>
       </div>
     </div>
@@ -79,9 +116,12 @@
           <h3 class="ai-box-title">Ask AI in Plain English</h3>
           <span id="ai-mode-badge" class="ai-mode-badge">gemini-3.5-flash-lite</span>
         </div>
-        <textarea id="ai-prompt" class="ai-textarea" placeholder="Example: Set Saturday hours to 09:00 - 15:00, or Add Dr. Amina Bekova, Cardiology"></textarea>
+        <textarea id="ai-prompt" class="ai-textarea" placeholder="Example: Set Saturday to 09:00 - 15:00, Set Pediatrics price to 1500 KGS, or Add Dr. Amina Bekova, Cardiology"></textarea>
         <div class="ai-examples">
           <button class="ai-chip-btn" type="button" data-prompt="Set Saturday to 09:00 - 15:00">Sat 09:00-15:00</button>
+          <button class="ai-chip-btn" type="button" data-prompt="Set Pediatrics price to 1500 KGS">Pediatrics 1500 KGS</button>
+          <button class="ai-chip-btn" type="button" data-prompt="Set email to care@mercymed.kg">Set Email</button>
+          <button class="ai-chip-btn" type="button" data-prompt="Add FAQ: Do you accept walk-ins? | Yes, same-day walk-ins are welcome when a doctor is free.">Add FAQ</button>
           <button class="ai-chip-btn" type="button" data-prompt="Add Dr. Amina Bekova, Cardiology">Add Dr. Amina</button>
           <button class="ai-chip-btn" type="button" data-prompt="Set Monday to 27:00 - 18:00">Test 27:00 block</button>
         </div>
@@ -105,6 +145,9 @@
       <div class="tab-bar">
         <button id="tab-hours-btn" class="tab-btn is-active" type="button">Opening Hours</button>
         <button id="tab-team-btn" class="tab-btn" type="button">Team Cards</button>
+        <button id="tab-services-btn" class="tab-btn" type="button">Services &amp; Prices</button>
+        <button id="tab-faq-btn" class="tab-btn" type="button">FAQ Items</button>
+        <button id="tab-contacts-btn" class="tab-btn" type="button">Contacts</button>
       </div>
 
       <!-- Editor 1: Opening Hours -->
@@ -169,6 +212,135 @@
 
         <ul id="team-editor-list" class="editor-list"></ul>
       </div>
+
+      <!-- Editor 3: Services & Prices -->
+      <div id="editor-services" class="editor-section is-hidden">
+        <div class="editor-toolbar">
+          <span class="zero-token-note">0 tokens · Direct edit</span>
+          <button id="add-service-btn" class="btn btn-soft btn-sm" type="button">+ Add Service</button>
+        </div>
+        <div id="services-error" class="alert-error is-hidden"></div>
+        <div id="services-saved-msg" class="alert-success is-hidden"></div>
+
+        <!-- Selected Service Form -->
+        <div id="service-item-form" class="editor-row-card is-active-card">
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Service Name</span>
+              <input id="service-name-input" class="text-input" type="text" placeholder="Pediatrics">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Category / Group</span>
+              <input id="service-group-input" class="text-input" type="text" placeholder="Consultations">
+            </div>
+            <div class="field-col">
+              <span class="field-label">Price (optional)</span>
+              <input id="service-price-input" class="text-input" type="text" placeholder="1500 KGS">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Short Description</span>
+              <textarea id="service-desc-input" class="team-textarea" placeholder="Brief summary shown on the service card"></textarea>
+            </div>
+          </div>
+          <div class="editor-footer-bar">
+            <button id="service-featured-btn" class="btn btn-sm" type="button">Featured: Yes</button>
+            <button id="save-services-btn" class="btn btn-primary" type="button">Save Services</button>
+          </div>
+        </div>
+
+        <ul id="services-editor-list" class="editor-list"></ul>
+      </div>
+
+      <!-- Editor 4: FAQ Items -->
+      <div id="editor-faq" class="editor-section is-hidden">
+        <div class="editor-toolbar">
+          <span class="zero-token-note">0 tokens · Direct edit</span>
+          <button id="add-faq-btn" class="btn btn-soft btn-sm" type="button">+ Add FAQ</button>
+        </div>
+        <div id="faq-error" class="alert-error is-hidden"></div>
+        <div id="faq-saved-msg" class="alert-success is-hidden"></div>
+
+        <!-- Selected FAQ Form -->
+        <div id="faq-item-form" class="editor-row-card is-active-card">
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Question</span>
+              <input id="faq-q-input" class="text-input" type="text" placeholder="Do your doctors speak English?">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Answer</span>
+              <textarea id="faq-a-input" class="team-textarea" placeholder="Clear, helpful answer for patients"></textarea>
+            </div>
+          </div>
+          <div class="editor-footer-bar">
+            <span class="ai-hint">Blocks empty Q/A &amp; HTML tags</span>
+            <button id="save-faq-btn" class="btn btn-primary" type="button">Save FAQ</button>
+          </div>
+        </div>
+
+        <ul id="faq-editor-list" class="editor-list"></ul>
+      </div>
+
+      <!-- Editor 5: Clinic Contacts & Address -->
+      <div id="editor-contacts" class="editor-section is-hidden">
+        <div class="editor-toolbar">
+          <span class="zero-token-note">0 tokens · Direct edit</span>
+          <span class="ai-hint">Validates phone, email &amp; map URLs</span>
+        </div>
+        <div id="contacts-error" class="alert-error is-hidden"></div>
+        <div id="contacts-saved-msg" class="alert-success is-hidden"></div>
+
+        <div class="editor-row-card is-active-card">
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Clinic Address</span>
+              <input id="contact-address-input" class="text-input" type="text" placeholder="Tunguch microdistrict, near Ayu Grand, Bishkek">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Reception Phone</span>
+              <input id="contact-phone-input" class="text-input" type="text" placeholder="+996 770 231 813">
+            </div>
+            <div class="field-col">
+              <span class="field-label">WhatsApp Digits</span>
+              <input id="contact-whatsapp-input" class="text-input" type="text" placeholder="996770231813">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Clinic Email (optional)</span>
+              <input id="contact-email-input" class="text-input" type="text" placeholder="care@mercymed.kg">
+            </div>
+            <div class="field-col">
+              <span class="field-label">Instagram Handle</span>
+              <input id="contact-instagram-input" class="text-input" type="text" placeholder="mercymed.kg">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">2GIS Map URL (optional)</span>
+              <input id="contact-2gis-input" class="text-input" type="text" placeholder="https://2gis.kg/...">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field-col">
+              <span class="field-label">Google Maps URL (optional)</span>
+              <input id="contact-gmaps-input" class="text-input" type="text" placeholder="https://www.google.com/maps/...">
+            </div>
+          </div>
+          <div class="editor-footer-bar">
+            <span class="ai-hint">Empty phone/email hides link cleanly</span>
+            <button id="save-contacts-btn" class="btn btn-primary" type="button">Save Contacts</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -209,6 +381,58 @@
             bookable: true
           }
         ],
+        services: [
+          {
+            slug: "pediatrics",
+            name: "Pediatrics",
+            group: "Consultations",
+            price: "",
+            desc: "Babies, children and teenagers, from check-ups to illness.",
+            featured: true
+          },
+          {
+            slug: "family-medicine",
+            name: "Family medicine",
+            group: "Consultations",
+            price: "",
+            desc: "Adults of every age, and the whole family in one place.",
+            featured: true
+          },
+          {
+            slug: "gynecology",
+            name: "Gynecology",
+            group: "Consultations",
+            price: "",
+            desc: "Women's health, check-ups and pregnancy care.",
+            featured: true
+          }
+        ],
+        faq: [
+          {
+            id: "faq-1",
+            q: "Do your doctors speak English?",
+            a: "Yes. We consult in Kyrgyz, Russian and English, and some doctors also in Chinese, German and French."
+          },
+          {
+            id: "faq-2",
+            q: "Can I choose a specific doctor?",
+            a: "Yes, choose a doctor in the booking form. Or leave \"Any available doctor\" and reception will find the right one by age and need."
+          },
+          {
+            id: "faq-3",
+            q: "Can I book an ultrasound or lab test directly?",
+            a: "We see you for a consultation first, then the doctor arranges the tests you really need."
+          }
+        ],
+        contacts: {
+          address: "Tunguch microdistrict, near Ayu Grand, Bishkek",
+          phone: "+996 770 231 813",
+          whatsapp: "996770231813",
+          email: "",
+          instagram: "mercymed.kg",
+          map2gisUrl: "https://2gis.kg/bishkek/firm/70000001080819179/center/74.681352,42.859336/zoom/16",
+          googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=MercyMed+Bishkek+Tunguch"
+        },
         siteNote: "Opening hours to be confirmed",
         offline: true,
         model: "gemini-3.5-flash-lite"
@@ -218,11 +442,16 @@
         panelOpen: true,
         activeSection: "hours",
         selectedMemberIndex: 0,
+        selectedServiceIndex: 0,
+        selectedFaqIndex: 0,
         hours: [],
         team: [],
+        services: [],
+        faq: [],
+        contacts: {},
         siteNote: "",
         offline: false,
-        model: "gemini-2.5-flash",
+        model: "gemini-3.5-flash-lite",
         pendingProposal: null,
         preProposalSnapshot: null
       };
@@ -242,16 +471,32 @@
 
       var elHoursBox = document.getElementById("preview-hours-box");
       var elTeamBox = document.getElementById("preview-team-box");
+      var elServicesBox = document.getElementById("preview-services-box");
+      var elFaqBox = document.getElementById("preview-faq-box");
+      var elContactsBox = document.getElementById("preview-contacts-box");
       var elHoursBadge = document.getElementById("hours-edit-badge");
       var elTeamBadge = document.getElementById("team-edit-badge");
+      var elServicesBadge = document.getElementById("services-edit-badge");
+      var elFaqBadge = document.getElementById("faq-edit-badge");
+      var elContactsBadge = document.getElementById("contacts-edit-badge");
       var elHoursPreviewList = document.getElementById("hours-preview-list");
       var elSiteNoteText = document.getElementById("site-note-text");
       var elTeamPreviewList = document.getElementById("team-preview-list");
+      var elServicesPreviewList = document.getElementById("services-preview-list");
+      var elFaqPreviewList = document.getElementById("faq-preview-list");
+      var elContactsPreviewList = document.getElementById("contacts-preview-list");
+      var elContactsLinksRow = document.getElementById("contacts-links-row");
 
       var elTabHours = document.getElementById("tab-hours-btn");
       var elTabTeam = document.getElementById("tab-team-btn");
+      var elTabServices = document.getElementById("tab-services-btn");
+      var elTabFaq = document.getElementById("tab-faq-btn");
+      var elTabContacts = document.getElementById("tab-contacts-btn");
       var elEditorHours = document.getElementById("editor-hours");
       var elEditorTeam = document.getElementById("editor-team");
+      var elEditorServices = document.getElementById("editor-services");
+      var elEditorFaq = document.getElementById("editor-faq");
+      var elEditorContacts = document.getElementById("editor-contacts");
 
       var elAiPrompt = document.getElementById("ai-prompt");
       var elAiProposeBtn = document.getElementById("ai-propose-btn");
@@ -279,6 +524,38 @@
       var elMemberLangs = document.getElementById("member-langs-input");
       var elMemberPhoto = document.getElementById("member-photo-input");
       var elMemberBookableBtn = document.getElementById("member-bookable-btn");
+
+      var elServicesEditorList = document.getElementById("services-editor-list");
+      var elServicesError = document.getElementById("services-error");
+      var elServicesSavedMsg = document.getElementById("services-saved-msg");
+      var elAddServiceBtn = document.getElementById("add-service-btn");
+      var elSaveServicesBtn = document.getElementById("save-services-btn");
+      var elServiceForm = document.getElementById("service-item-form");
+      var elServiceName = document.getElementById("service-name-input");
+      var elServiceGroup = document.getElementById("service-group-input");
+      var elServicePrice = document.getElementById("service-price-input");
+      var elServiceDesc = document.getElementById("service-desc-input");
+      var elServiceFeaturedBtn = document.getElementById("service-featured-btn");
+
+      var elFaqEditorList = document.getElementById("faq-editor-list");
+      var elFaqError = document.getElementById("faq-error");
+      var elFaqSavedMsg = document.getElementById("faq-saved-msg");
+      var elAddFaqBtn = document.getElementById("add-faq-btn");
+      var elSaveFaqBtn = document.getElementById("save-faq-btn");
+      var elFaqForm = document.getElementById("faq-item-form");
+      var elFaqQInput = document.getElementById("faq-q-input");
+      var elFaqAInput = document.getElementById("faq-a-input");
+
+      var elContactsError = document.getElementById("contacts-error");
+      var elContactsSavedMsg = document.getElementById("contacts-saved-msg");
+      var elContactAddress = document.getElementById("contact-address-input");
+      var elContactPhone = document.getElementById("contact-phone-input");
+      var elContactWhatsapp = document.getElementById("contact-whatsapp-input");
+      var elContactEmail = document.getElementById("contact-email-input");
+      var elContactInstagram = document.getElementById("contact-instagram-input");
+      var elContact2gis = document.getElementById("contact-2gis-input");
+      var elContactGmaps = document.getElementById("contact-gmaps-input");
+      var elSaveContactsBtn = document.getElementById("save-contacts-btn");
 
       function cloneData(obj) {
         return JSON.parse(JSON.stringify(obj));
@@ -347,6 +624,103 @@
         return errors;
       }
 
+      function validatePriceStr(raw) {
+        var val = String(raw || "").trim();
+        if (!val) return { ok: true, normalized: "" };
+        if (val.length > 60) return { ok: false, error: "Price is too long (max 60 characters)." };
+        if (val.indexOf("<") !== -1 || val.indexOf(">") !== -1) {
+          return { ok: false, error: "Price cannot contain '<' or '>' characters." };
+        }
+        if (val.charAt(0) === "-" || /(?:^|[\s$€£₽])-\s*\d/.test(val)) {
+          return { ok: false, error: "Blocked negative/invalid price '" + val + "'. Price cannot be negative." };
+        }
+        return { ok: true, normalized: val };
+      }
+
+      function validateServicesList(items) {
+        var errors = [];
+        for (var i = 0; i < items.length; i++) {
+          var s = items[i];
+          var name = String(s.name || "").trim();
+          var group = String(s.group || "").trim();
+          if (!name) {
+            errors.push("Service " + (i + 1) + ": name cannot be empty.");
+            continue;
+          }
+          if (!group) {
+            errors.push(name + ": category/group cannot be empty.");
+            continue;
+          }
+          var p = validatePriceStr(s.price);
+          if (!p.ok) {
+            errors.push(name + ": " + p.error);
+          }
+        }
+        return errors;
+      }
+
+      function validateFaqList(items) {
+        var errors = [];
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          var q = String(item.q || "").trim();
+          var a = String(item.a || "").trim();
+          if (!q) {
+            errors.push("FAQ " + (i + 1) + ": question cannot be empty.");
+            continue;
+          }
+          if (!a) {
+            errors.push("FAQ " + (i + 1) + ": answer cannot be empty.");
+            continue;
+          }
+          if (q.indexOf("<") !== -1 || q.indexOf(">") !== -1 || a.indexOf("<") !== -1 || a.indexOf(">") !== -1) {
+            errors.push("FAQ " + (i + 1) + ": HTML tags ('<' or '>') are not allowed.");
+          }
+        }
+        return errors;
+      }
+
+      function validateContactsObj(c) {
+        var errors = [];
+        c = c || {};
+        var addr = String(c.address || "").trim();
+        var phone = String(c.phone || "").trim();
+        var wa = String(c.whatsapp || "").trim();
+        var email = String(c.email || "").trim();
+        var ig = String(c.instagram || "").replace(/^@+/, "").trim();
+        var m2g = String(c.map2gisUrl || "").trim();
+        var gmap = String(c.googleMapsUrl || "").trim();
+
+        var allVals = [addr, phone, wa, email, ig, m2g, gmap];
+        for (var i = 0; i < allVals.length; i++) {
+          if (allVals[i].indexOf("<") !== -1 || allVals[i].indexOf(">") !== -1) {
+            errors.push("Contacts: HTML tags ('<' or '>') are not allowed.");
+            return errors;
+          }
+        }
+        if (!addr) errors.push("Address cannot be empty.");
+        if (phone && (/[a-zA-Z]/.test(phone) || phone.replace(/\D/g, "").length < 6)) {
+          errors.push("Invalid phone '" + phone + "'. Include at least 6 digits and no letters.");
+        }
+        var waDigits = wa.replace(/\D/g, "");
+        if (wa && (/[a-zA-Z]/.test(wa) || waDigits.length < 7 || waDigits.length > 15)) {
+          errors.push("Invalid WhatsApp number '" + wa + "'. Use 7 to 15 digits.");
+        }
+        if (email && !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)) {
+          errors.push("Invalid email address '" + email + "'.");
+        }
+        if (ig && (ig.length > 60 || /\s/.test(ig))) {
+          errors.push("Invalid Instagram handle '" + ig + "'.");
+        }
+        if (m2g && !/^https?:\/\/[^\s<>]+$/i.test(m2g)) {
+          errors.push("2GIS map URL must start with http:// or https://.");
+        }
+        if (gmap && !/^https?:\/\/[^\s<>]+$/i.test(gmap)) {
+          errors.push("Google Maps URL must start with http:// or https://.");
+        }
+        return errors;
+      }
+
       function showAlert(el, msg) {
         if (!msg) {
           el.textContent = "";
@@ -383,21 +757,34 @@
 
       function renderSectionSelection() {
         var isHours = state.activeSection === "hours";
+        var isTeam = state.activeSection === "team";
+        var isServices = state.activeSection === "services";
+        var isFaq = state.activeSection === "faq";
+        var isContacts = state.activeSection === "contacts";
+
         elHoursBox.className = "editable-section" + (isHours ? " is-selected" : "");
-        elTeamBox.className = "editable-section" + (!isHours ? " is-selected" : "");
+        elTeamBox.className = "editable-section" + (isTeam ? " is-selected" : "");
+        elServicesBox.className = "editable-section" + (isServices ? " is-selected" : "");
+        elFaqBox.className = "editable-section" + (isFaq ? " is-selected" : "");
+        elContactsBox.className = "editable-section" + (isContacts ? " is-selected" : "");
+
         elHoursBadge.textContent = isHours ? "Selected" : "Edit";
-        elTeamBadge.textContent = !isHours ? "Selected" : "Edit";
+        elTeamBadge.textContent = isTeam ? "Selected" : "Edit";
+        elServicesBadge.textContent = isServices ? "Selected" : "Edit";
+        elFaqBadge.textContent = isFaq ? "Selected" : "Edit";
+        elContactsBadge.textContent = isContacts ? "Selected" : "Edit";
 
         elTabHours.className = "tab-btn" + (isHours ? " is-active" : "");
-        elTabTeam.className = "tab-btn" + (!isHours ? " is-active" : "");
+        elTabTeam.className = "tab-btn" + (isTeam ? " is-active" : "");
+        elTabServices.className = "tab-btn" + (isServices ? " is-active" : "");
+        elTabFaq.className = "tab-btn" + (isFaq ? " is-active" : "");
+        elTabContacts.className = "tab-btn" + (isContacts ? " is-active" : "");
 
-        if (isHours) {
-          elEditorHours.classList.remove("is-hidden");
-          elEditorTeam.classList.add("is-hidden");
-        } else {
-          elEditorHours.classList.add("is-hidden");
-          elEditorTeam.classList.remove("is-hidden");
-        }
+        elEditorHours.className = "editor-section" + (isHours ? "" : " is-hidden");
+        elEditorTeam.className = "editor-section" + (isTeam ? "" : " is-hidden");
+        elEditorServices.className = "editor-section" + (isServices ? "" : " is-hidden");
+        elEditorFaq.className = "editor-section" + (isFaq ? "" : " is-hidden");
+        elEditorContacts.className = "editor-section" + (isContacts ? "" : " is-hidden");
       }
 
       function renderHoursPreview() {
@@ -528,6 +915,188 @@
 
           elTeamPreviewList.appendChild(card);
         });
+      }
+
+      function renderServicesPreview() {
+        elServicesPreviewList.innerHTML = "";
+        if (!state.services.length) {
+          var emptyP = document.createElement("p");
+          emptyP.className = "site-note";
+          emptyP.textContent = "No services yet. Use + Add Service in the CMS panel.";
+          elServicesPreviewList.appendChild(emptyP);
+          return;
+        }
+
+        state.services.forEach(function (svc, idx) {
+          var card = document.createElement("div");
+          var isSelected = state.activeSection === "services" && state.selectedServiceIndex === idx;
+          card.className = "service-card" + (isSelected ? " is-selected-card" : "");
+
+          card.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            state.selectedServiceIndex = idx;
+            setPanelOpen(true);
+            setActiveSection("services");
+            renderServicesPreview();
+            renderServicesEditor();
+          });
+
+          var top = document.createElement("div");
+          top.className = "service-card-top";
+
+          var grpTag = document.createElement("span");
+          grpTag.className = "service-group-tag";
+          grpTag.textContent = svc.group || "Consultations";
+
+          var priceTag = document.createElement("span");
+          if (String(svc.price || "").trim()) {
+            priceTag.className = "service-price-tag";
+            priceTag.textContent = svc.price;
+          } else {
+            priceTag.className = "service-price-empty";
+            priceTag.textContent = "Price on request";
+          }
+
+          top.appendChild(grpTag);
+          top.appendChild(priceTag);
+          card.appendChild(top);
+
+          var nameEl = document.createElement("h3");
+          nameEl.className = "service-name";
+          nameEl.textContent = svc.name || "Untitled service";
+          card.appendChild(nameEl);
+
+          if (svc.desc) {
+            var descEl = document.createElement("p");
+            descEl.className = "service-desc";
+            descEl.textContent = svc.desc;
+            card.appendChild(descEl);
+          }
+
+          var footer = document.createElement("div");
+          footer.className = "service-card-footer";
+
+          var featEl = document.createElement("span");
+          featEl.className = svc.featured ? "service-featured-tag" : "inquiry-tag";
+          featEl.textContent = svc.featured ? "Featured on Home" : "Standard listing";
+
+          footer.appendChild(featEl);
+          card.appendChild(footer);
+          elServicesPreviewList.appendChild(card);
+        });
+      }
+
+      function renderFaqPreview() {
+        elFaqPreviewList.innerHTML = "";
+        if (!state.faq.length) {
+          var emptyP = document.createElement("p");
+          emptyP.className = "site-note";
+          emptyP.textContent = "No FAQ items yet. Use + Add FAQ in the CMS panel.";
+          elFaqPreviewList.appendChild(emptyP);
+          return;
+        }
+
+        state.faq.forEach(function (item, idx) {
+          var card = document.createElement("div");
+          var isSelected = state.activeSection === "faq" && state.selectedFaqIndex === idx;
+          card.className = "faq-card" + (isSelected ? " is-selected-card" : "");
+
+          card.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            state.selectedFaqIndex = idx;
+            setPanelOpen(true);
+            setActiveSection("faq");
+            renderFaqPreview();
+            renderFaqEditor();
+          });
+
+          var qRow = document.createElement("div");
+          qRow.className = "faq-q-row";
+
+          var badge = document.createElement("span");
+          badge.className = "faq-q-badge";
+          badge.textContent = "Q" + (idx + 1);
+
+          var qEl = document.createElement("h3");
+          qEl.className = "faq-question";
+          qEl.textContent = item.q || "Untitled question";
+
+          qRow.appendChild(badge);
+          qRow.appendChild(qEl);
+          card.appendChild(qRow);
+
+          var aEl = document.createElement("p");
+          aEl.className = "faq-answer";
+          aEl.textContent = item.a || "";
+          card.appendChild(aEl);
+
+          elFaqPreviewList.appendChild(card);
+        });
+      }
+
+      function renderContactsPreview() {
+        var c = state.contacts || {};
+        elContactsPreviewList.innerHTML = "";
+        elContactsLinksRow.innerHTML = "";
+
+        var items = [
+          { label: "ADDRESS", val: c.address || "Not set" },
+          { label: "CALL RECEPTION", val: c.phone || "Hidden (empty)" },
+          { label: "WHATSAPP BOOKING", val: c.whatsapp ? "+" + c.whatsapp.replace(/\D/g, "") : "Hidden (empty)" },
+          { label: "EMAIL", val: c.email || "Hidden (empty)" }
+        ];
+        items.forEach(function (entry) {
+          var box = document.createElement("div");
+          box.className = "contact-row-card";
+          var lbl = document.createElement("span");
+          lbl.className = "contact-row-label";
+          lbl.textContent = entry.label;
+          var val = document.createElement("span");
+          val.className = "contact-row-val";
+          val.textContent = entry.val;
+          box.appendChild(lbl);
+          box.appendChild(val);
+          elContactsPreviewList.appendChild(box);
+        });
+
+        var waDigits = String(c.whatsapp || "").replace(/\D/g, "");
+        if (waDigits) {
+          var waLink = document.createElement("a");
+          waLink.className = "contact-link-pill";
+          waLink.href = "https://wa.me/" + waDigits;
+          waLink.target = "_blank";
+          waLink.rel = "noopener";
+          waLink.textContent = "WhatsApp";
+          elContactsLinksRow.appendChild(waLink);
+        }
+        var igHandle = String(c.instagram || "").replace(/^@+/, "").trim();
+        if (igHandle) {
+          var igLink = document.createElement("a");
+          igLink.className = "contact-link-pill";
+          igLink.href = "https://www.instagram.com/" + igHandle + "/";
+          igLink.target = "_blank";
+          igLink.rel = "noopener";
+          igLink.textContent = "@" + igHandle;
+          elContactsLinksRow.appendChild(igLink);
+        }
+        if (c.map2gisUrl) {
+          var m2gLink = document.createElement("a");
+          m2gLink.className = "contact-link-pill";
+          m2gLink.href = c.map2gisUrl;
+          m2gLink.target = "_blank";
+          m2gLink.rel = "noopener";
+          m2gLink.textContent = "2GIS Map";
+          elContactsLinksRow.appendChild(m2gLink);
+        }
+        if (c.googleMapsUrl) {
+          var gLink = document.createElement("a");
+          gLink.className = "contact-link-pill";
+          gLink.href = c.googleMapsUrl;
+          gLink.target = "_blank";
+          gLink.rel = "noopener";
+          gLink.textContent = "Google Maps";
+          elContactsLinksRow.appendChild(gLink);
+        }
       }
 
       function renderHoursEditor() {
@@ -726,15 +1295,175 @@
         });
       }
 
+      function renderServicesEditor() {
+        if (!state.services.length) {
+          elServiceForm.classList.add("is-hidden");
+        } else {
+          if (state.selectedServiceIndex >= state.services.length) {
+            state.selectedServiceIndex = state.services.length - 1;
+          }
+          if (state.selectedServiceIndex < 0) {
+            state.selectedServiceIndex = 0;
+          }
+          elServiceForm.classList.remove("is-hidden");
+          var active = state.services[state.selectedServiceIndex];
+          elServiceName.value = active.name || "";
+          elServiceGroup.value = active.group || "";
+          elServicePrice.value = active.price || "";
+          elServicePrice.className = "text-input" + (!validatePriceStr(active.price).ok ? " text-input-invalid" : "");
+          elServiceDesc.value = active.desc || "";
+          elServiceFeaturedBtn.textContent = active.featured ? "Featured: Yes" : "Featured: No";
+          elServiceFeaturedBtn.className = "btn btn-sm" + (active.featured ? " btn-soft" : "");
+        }
+
+        elServicesEditorList.innerHTML = "";
+        state.services.forEach(function (svc, idx) {
+          var li = document.createElement("li");
+          li.className = "team-selector-item" + (idx === state.selectedServiceIndex ? " is-selected" : "");
+
+          var info = document.createElement("div");
+          info.className = "team-selector-info";
+          var n = document.createElement("span");
+          n.className = "team-selector-name";
+          n.textContent = svc.name || "Untitled";
+          var r = document.createElement("span");
+          r.className = "team-selector-role";
+          r.textContent = (svc.group || "Consultations") + (svc.price ? " · " + svc.price : " · Price on request");
+          info.appendChild(n);
+          info.appendChild(r);
+
+          var btns = document.createElement("div");
+          btns.className = "team-selector-btns";
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-soft btn-sm";
+          editBtn.textContent = idx === state.selectedServiceIndex ? "Editing" : "Edit";
+          editBtn.addEventListener("click", function () {
+            state.selectedServiceIndex = idx;
+            renderServicesEditor();
+            renderServicesPreview();
+          });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", function () {
+            state.services.splice(idx, 1);
+            if (state.selectedServiceIndex >= state.services.length) {
+              state.selectedServiceIndex = Math.max(0, state.services.length - 1);
+            }
+            showAlert(elServicesError, "");
+            showAlert(elServicesSavedMsg, "");
+            setStatus("Unsaved edits", false);
+            renderServicesEditor();
+            renderServicesPreview();
+          });
+
+          btns.appendChild(editBtn);
+          btns.appendChild(delBtn);
+          li.appendChild(info);
+          li.appendChild(btns);
+          elServicesEditorList.appendChild(li);
+        });
+      }
+
+      function renderFaqEditor() {
+        if (!state.faq.length) {
+          elFaqForm.classList.add("is-hidden");
+        } else {
+          if (state.selectedFaqIndex >= state.faq.length) {
+            state.selectedFaqIndex = state.faq.length - 1;
+          }
+          if (state.selectedFaqIndex < 0) {
+            state.selectedFaqIndex = 0;
+          }
+          elFaqForm.classList.remove("is-hidden");
+          var active = state.faq[state.selectedFaqIndex];
+          elFaqQInput.value = active.q || "";
+          elFaqAInput.value = active.a || "";
+        }
+
+        elFaqEditorList.innerHTML = "";
+        state.faq.forEach(function (item, idx) {
+          var li = document.createElement("li");
+          li.className = "team-selector-item" + (idx === state.selectedFaqIndex ? " is-selected" : "");
+
+          var info = document.createElement("div");
+          info.className = "team-selector-info";
+          var qSpan = document.createElement("span");
+          qSpan.className = "team-selector-name";
+          qSpan.textContent = item.q || "Untitled question";
+          var aSpan = document.createElement("span");
+          aSpan.className = "team-selector-role";
+          aSpan.textContent = item.a || "";
+          info.appendChild(qSpan);
+          info.appendChild(aSpan);
+
+          var btns = document.createElement("div");
+          btns.className = "team-selector-btns";
+
+          var editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-soft btn-sm";
+          editBtn.textContent = idx === state.selectedFaqIndex ? "Editing" : "Edit";
+          editBtn.addEventListener("click", function () {
+            state.selectedFaqIndex = idx;
+            renderFaqEditor();
+            renderFaqPreview();
+          });
+
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger btn-sm";
+          delBtn.textContent = "Remove";
+          delBtn.addEventListener("click", function () {
+            state.faq.splice(idx, 1);
+            if (state.selectedFaqIndex >= state.faq.length) {
+              state.selectedFaqIndex = Math.max(0, state.faq.length - 1);
+            }
+            showAlert(elFaqError, "");
+            showAlert(elFaqSavedMsg, "");
+            setStatus("Unsaved edits", false);
+            renderFaqEditor();
+            renderFaqPreview();
+          });
+
+          btns.appendChild(editBtn);
+          btns.appendChild(delBtn);
+          li.appendChild(info);
+          li.appendChild(btns);
+          elFaqEditorList.appendChild(li);
+        });
+      }
+
+      function renderContactsEditor() {
+        var c = state.contacts || {};
+        elContactAddress.value = c.address || "";
+        elContactPhone.value = c.phone || "";
+        elContactWhatsapp.value = c.whatsapp || "";
+        elContactEmail.value = c.email || "";
+        elContactInstagram.value = c.instagram || "";
+        elContact2gis.value = c.map2gisUrl || "";
+        elContactGmaps.value = c.googleMapsUrl || "";
+      }
+
       function renderAll() {
         renderSectionSelection();
         renderHoursPreview();
         renderTeamPreview();
+        renderServicesPreview();
+        renderFaqPreview();
+        renderContactsPreview();
         renderHoursEditor();
         renderTeamEditor();
+        renderServicesEditor();
+        renderFaqEditor();
+        renderContactsEditor();
       }
 
-      async function saveToServer(hoursData, teamData) {
+      async function saveToServer(hoursData, teamData, servicesData, faqData, contactsData) {
         var errs = validateHoursRows(hoursData);
         if (errs.length) {
           showAlert(elHoursError, errs[0]);
@@ -747,11 +1476,32 @@
             return { ok: false, error: msg };
           }
         }
+        var svcErrs = validateServicesList(servicesData);
+        if (svcErrs.length) {
+          showAlert(elServicesError, svcErrs[0]);
+          return { ok: false, error: svcErrs[0] };
+        }
+        var faqErrs = validateFaqList(faqData);
+        if (faqErrs.length) {
+          showAlert(elFaqError, faqErrs[0]);
+          return { ok: false, error: faqErrs[0] };
+        }
+        var cErrs = validateContactsObj(contactsData);
+        if (cErrs.length) {
+          showAlert(elContactsError, cErrs[0]);
+          return { ok: false, error: cErrs[0] };
+        }
         try {
           var res = await fetch("/api/save", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ hours: hoursData, team: teamData })
+            body: JSON.stringify({
+              hours: hoursData,
+              team: teamData,
+              services: servicesData,
+              faq: faqData,
+              contacts: contactsData
+            })
           });
           var data = await res.json();
           if (!res.ok || !data.ok) {
@@ -759,10 +1509,12 @@
           }
           state.hours = data.data.hours;
           state.team = data.data.team;
+          state.services = data.data.services || servicesData;
+          state.faq = data.data.faq || faqData;
+          state.contacts = data.data.contacts || contactsData;
           setStatus("Saved", false);
           return { ok: true };
         } catch (err) {
-          // Allow standalone file:// preview saving in memory
           setStatus("Saved locally", false);
           return { ok: true };
         }
@@ -778,7 +1530,13 @@
 
       async function approveProposal() {
         if (!state.pendingProposal) return;
-        var res = await saveToServer(state.pendingProposal.hours, state.pendingProposal.team);
+        var res = await saveToServer(
+          state.pendingProposal.hours,
+          state.pendingProposal.team,
+          state.pendingProposal.services,
+          state.pendingProposal.faq,
+          state.pendingProposal.contacts
+        );
         if (!res.ok) {
           showAlert(elAiError, res.error);
           return;
@@ -792,6 +1550,9 @@
         if (state.preProposalSnapshot) {
           state.hours = cloneData(state.preProposalSnapshot.hours);
           state.team = cloneData(state.preProposalSnapshot.team);
+          state.services = cloneData(state.preProposalSnapshot.services);
+          state.faq = cloneData(state.preProposalSnapshot.faq);
+          state.contacts = cloneData(state.preProposalSnapshot.contacts);
         }
         clearProposalUI();
         setStatus("Saved", false);
@@ -811,19 +1572,30 @@
         showAlert(elAiError, "");
         showAlert(elHoursError, "");
         showAlert(elTeamError, "");
+        showAlert(elServicesError, "");
+        showAlert(elFaqError, "");
+        showAlert(elContactsError, "");
         try {
           var res = await fetch("/api/reset", { method: "POST" });
           var json = await res.json();
           if (json.ok && json.data) {
             state.hours = json.data.hours || [];
             state.team = json.data.team || [];
+            state.services = json.data.services || [];
+            state.faq = json.data.faq || [];
+            state.contacts = json.data.contacts || {};
             state.siteNote = json.data.siteNote || "";
           }
         } catch (e) {
           state.hours = cloneData(FALLBACK_DATA.hours);
           state.team = cloneData(FALLBACK_DATA.team);
+          state.services = cloneData(FALLBACK_DATA.services);
+          state.faq = cloneData(FALLBACK_DATA.faq);
+          state.contacts = cloneData(FALLBACK_DATA.contacts);
         }
         state.selectedMemberIndex = 0;
+        state.selectedServiceIndex = 0;
+        state.selectedFaqIndex = 0;
         setStatus("Saved", false);
         renderAll();
       });
@@ -837,12 +1609,34 @@
         setPanelOpen(true);
         setActiveSection("team");
       });
+      elServicesBox.addEventListener("click", function () {
+        setPanelOpen(true);
+        setActiveSection("services");
+      });
+      elFaqBox.addEventListener("click", function () {
+        setPanelOpen(true);
+        setActiveSection("faq");
+      });
+      elContactsBox.addEventListener("click", function (ev) {
+        if (ev.target && ev.target.tagName === "A") return;
+        setPanelOpen(true);
+        setActiveSection("contacts");
+      });
 
       elTabHours.addEventListener("click", function () {
         setActiveSection("hours");
       });
       elTabTeam.addEventListener("click", function () {
         setActiveSection("team");
+      });
+      elTabServices.addEventListener("click", function () {
+        setActiveSection("services");
+      });
+      elTabFaq.addEventListener("click", function () {
+        setActiveSection("faq");
+      });
+      elTabContacts.addEventListener("click", function () {
+        setActiveSection("contacts");
       });
 
       // Opening Hours 0-token direct controls
@@ -864,7 +1658,7 @@
       elSaveHoursBtn.addEventListener("click", async function () {
         showAlert(elHoursError, "");
         showAlert(elHoursSavedMsg, "");
-        var res = await saveToServer(state.hours, state.team);
+        var res = await saveToServer(state.hours, state.team, state.services, state.faq, state.contacts);
         if (!res.ok) {
           showAlert(elHoursError, res.error);
           return;
@@ -940,12 +1734,197 @@
       elSaveTeamBtn.addEventListener("click", async function () {
         showAlert(elTeamError, "");
         showAlert(elTeamSavedMsg, "");
-        var res = await saveToServer(state.hours, state.team);
+        var res = await saveToServer(state.hours, state.team, state.services, state.faq, state.contacts);
         if (!res.ok) {
           showAlert(elTeamError, res.error);
           return;
         }
         showAlert(elTeamSavedMsg, "Team cards saved (0 AI tokens used).");
+        renderAll();
+      });
+
+      // Services & Prices 0-token direct controls
+      function syncActiveService(mutator) {
+        if (!state.services.length) return;
+        var svc = state.services[state.selectedServiceIndex];
+        mutator(svc);
+        showAlert(elServicesSavedMsg, "");
+        var errs = validateServicesList(state.services);
+        elServicePrice.className = "text-input" + (!validatePriceStr(svc.price).ok ? " text-input-invalid" : "");
+        if (errs.length) {
+          showAlert(elServicesError, errs[0]);
+          setStatus("Fix invalid service", false);
+        } else {
+          showAlert(elServicesError, "");
+          setStatus("Unsaved edits", false);
+          renderServicesPreview();
+        }
+        var activeRow = elServicesEditorList.children[state.selectedServiceIndex];
+        if (activeRow) {
+          var nameSpan = activeRow.querySelector(".team-selector-name");
+          var roleSpan = activeRow.querySelector(".team-selector-role");
+          if (nameSpan) nameSpan.textContent = svc.name || "Untitled";
+          if (roleSpan) roleSpan.textContent = (svc.group || "Consultations") + (svc.price ? " · " + svc.price : " · Price on request");
+        }
+      }
+
+      elServiceName.addEventListener("input", function () {
+        syncActiveService(function (s) {
+          s.name = elServiceName.value;
+          if (!s.slug) s.slug = slugify(s.name);
+        });
+      });
+      elServiceGroup.addEventListener("input", function () {
+        syncActiveService(function (s) { s.group = elServiceGroup.value; });
+      });
+      elServicePrice.addEventListener("input", function () {
+        syncActiveService(function (s) { s.price = elServicePrice.value; });
+      });
+      elServiceDesc.addEventListener("input", function () {
+        syncActiveService(function (s) { s.desc = elServiceDesc.value; });
+      });
+      elServiceFeaturedBtn.addEventListener("click", function () {
+        syncActiveService(function (s) { s.featured = !s.featured; });
+        var active = state.services[state.selectedServiceIndex];
+        elServiceFeaturedBtn.textContent = active.featured ? "Featured: Yes" : "Featured: No";
+        elServiceFeaturedBtn.className = "btn btn-sm" + (active.featured ? " btn-soft" : "");
+      });
+
+      elAddServiceBtn.addEventListener("click", function () {
+        var idx = state.services.length + 1;
+        state.services.push({
+          slug: "new-service-" + idx,
+          name: "New Consultation",
+          group: "Consultations",
+          price: "1500 KGS",
+          desc: "Evidence-based medical consultation at MercyMed.",
+          featured: false
+        });
+        state.selectedServiceIndex = state.services.length - 1;
+        showAlert(elServicesError, "");
+        showAlert(elServicesSavedMsg, "");
+        setStatus("Unsaved edits", false);
+        renderServicesEditor();
+        renderServicesPreview();
+      });
+
+      elSaveServicesBtn.addEventListener("click", async function () {
+        showAlert(elServicesError, "");
+        showAlert(elServicesSavedMsg, "");
+        var res = await saveToServer(state.hours, state.team, state.services, state.faq, state.contacts);
+        if (!res.ok) {
+          showAlert(elServicesError, res.error);
+          return;
+        }
+        showAlert(elServicesSavedMsg, "Services & prices saved (0 AI tokens used).");
+        renderAll();
+      });
+
+      // FAQ Items 0-token direct controls
+      function syncActiveFaq(mutator) {
+        if (!state.faq.length) return;
+        var item = state.faq[state.selectedFaqIndex];
+        mutator(item);
+        showAlert(elFaqSavedMsg, "");
+        var errs = validateFaqList(state.faq);
+        if (errs.length) {
+          showAlert(elFaqError, errs[0]);
+          setStatus("Fix FAQ item", false);
+        } else {
+          showAlert(elFaqError, "");
+          setStatus("Unsaved edits", false);
+          renderFaqPreview();
+        }
+        var activeRow = elFaqEditorList.children[state.selectedFaqIndex];
+        if (activeRow) {
+          var qSpan = activeRow.querySelector(".team-selector-name");
+          var aSpan = activeRow.querySelector(".team-selector-role");
+          if (qSpan) qSpan.textContent = item.q || "Untitled question";
+          if (aSpan) aSpan.textContent = item.a || "";
+        }
+      }
+
+      elFaqQInput.addEventListener("input", function () {
+        syncActiveFaq(function (f) { f.q = elFaqQInput.value; });
+      });
+      elFaqAInput.addEventListener("input", function () {
+        syncActiveFaq(function (f) { f.a = elFaqAInput.value; });
+      });
+
+      elAddFaqBtn.addEventListener("click", function () {
+        var idx = state.faq.length + 1;
+        state.faq.push({
+          id: "faq-" + Date.now(),
+          q: "New patient question #" + idx + "?",
+          a: "MercyMed staff answer goes here."
+        });
+        state.selectedFaqIndex = state.faq.length - 1;
+        showAlert(elFaqError, "");
+        showAlert(elFaqSavedMsg, "");
+        setStatus("Unsaved edits", false);
+        renderFaqEditor();
+        renderFaqPreview();
+      });
+
+      elSaveFaqBtn.addEventListener("click", async function () {
+        showAlert(elFaqError, "");
+        showAlert(elFaqSavedMsg, "");
+        var res = await saveToServer(state.hours, state.team, state.services, state.faq, state.contacts);
+        if (!res.ok) {
+          showAlert(elFaqError, res.error);
+          return;
+        }
+        showAlert(elFaqSavedMsg, "FAQ items saved (0 AI tokens used).");
+        renderAll();
+      });
+
+      // Clinic Contacts & Address 0-token direct controls
+      function syncContacts(mutator) {
+        if (!state.contacts) state.contacts = {};
+        mutator(state.contacts);
+        showAlert(elContactsSavedMsg, "");
+        var errs = validateContactsObj(state.contacts);
+        if (errs.length) {
+          showAlert(elContactsError, errs[0]);
+          setStatus("Fix contact info", false);
+        } else {
+          showAlert(elContactsError, "");
+          setStatus("Unsaved edits", false);
+          renderContactsPreview();
+        }
+      }
+
+      elContactAddress.addEventListener("input", function () {
+        syncContacts(function (c) { c.address = elContactAddress.value; });
+      });
+      elContactPhone.addEventListener("input", function () {
+        syncContacts(function (c) { c.phone = elContactPhone.value; });
+      });
+      elContactWhatsapp.addEventListener("input", function () {
+        syncContacts(function (c) { c.whatsapp = elContactWhatsapp.value; });
+      });
+      elContactEmail.addEventListener("input", function () {
+        syncContacts(function (c) { c.email = elContactEmail.value; });
+      });
+      elContactInstagram.addEventListener("input", function () {
+        syncContacts(function (c) { c.instagram = elContactInstagram.value; });
+      });
+      elContact2gis.addEventListener("input", function () {
+        syncContacts(function (c) { c.map2gisUrl = elContact2gis.value; });
+      });
+      elContactGmaps.addEventListener("input", function () {
+        syncContacts(function (c) { c.googleMapsUrl = elContactGmaps.value; });
+      });
+
+      elSaveContactsBtn.addEventListener("click", async function () {
+        showAlert(elContactsError, "");
+        showAlert(elContactsSavedMsg, "");
+        var res = await saveToServer(state.hours, state.team, state.services, state.faq, state.contacts);
+        if (!res.ok) {
+          showAlert(elContactsError, res.error);
+          return;
+        }
+        showAlert(elContactsSavedMsg, "Clinic contacts saved (0 AI tokens used).");
         renderAll();
       });
 
@@ -971,11 +1950,21 @@
         try {
           var baseHours = state.preProposalSnapshot ? state.preProposalSnapshot.hours : state.hours;
           var baseTeam = state.preProposalSnapshot ? state.preProposalSnapshot.team : state.team;
+          var baseServices = state.preProposalSnapshot ? state.preProposalSnapshot.services : state.services;
+          var baseFaq = state.preProposalSnapshot ? state.preProposalSnapshot.faq : state.faq;
+          var baseContacts = state.preProposalSnapshot ? state.preProposalSnapshot.contacts : state.contacts;
 
           var res = await fetch("/api/ai/propose", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ prompt: prompt, hours: baseHours, team: baseTeam })
+            body: JSON.stringify({
+              prompt: prompt,
+              hours: baseHours,
+              team: baseTeam,
+              services: baseServices,
+              faq: baseFaq,
+              contacts: baseContacts
+            })
           });
           var data = await res.json();
           if (!res.ok || !data.ok) {
@@ -986,12 +1975,18 @@
           if (!state.preProposalSnapshot) {
             state.preProposalSnapshot = {
               hours: cloneData(state.hours),
-              team: cloneData(state.team)
+              team: cloneData(state.team),
+              services: cloneData(state.services),
+              faq: cloneData(state.faq),
+              contacts: cloneData(state.contacts)
             };
           }
           state.pendingProposal = data.proposed;
           state.hours = cloneData(data.proposed.hours);
           state.team = cloneData(data.proposed.team);
+          state.services = cloneData(data.proposed.services || state.services);
+          state.faq = cloneData(data.proposed.faq || state.faq);
+          state.contacts = cloneData(data.proposed.contacts || state.contacts);
 
           elAiProposalSummary.textContent = data.summary || "Proposed edits applied to preview.";
           elAiProposalBox.classList.remove("is-hidden");
@@ -1024,6 +2019,9 @@
         }
         state.hours = data.hours || [];
         state.team = data.team || [];
+        state.services = data.services || [];
+        state.faq = data.faq || [];
+        state.contacts = data.contacts || cloneData(FALLBACK_DATA.contacts);
         state.siteNote = data.siteNote || "";
         state.offline = !!data.offline;
         state.model = data.model || "gemini-3.5-flash-lite";

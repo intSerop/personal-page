@@ -491,6 +491,228 @@ a:hover {
   border-radius: 980px;
 }
 
+/* Services & Prices Preview (Flexbox wrap) */
+.services-preview-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.service-card {
+  flex: 1 1 250px;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+}
+
+.cms-open .service-card {
+  border: 2px dashed #bfdbfe;
+  cursor: pointer;
+}
+
+.cms-open .service-card:hover {
+  border: 2px dashed #2563eb;
+  background-color: #f0f7ff;
+}
+
+.cms-open .service-card.is-selected-card {
+  border: 2px solid #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.service-card-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.service-group-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4b5563;
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 2px 8px;
+  border-radius: 980px;
+}
+
+.service-price-tag {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+
+.service-price-empty {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  background-color: #f3f4f6;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+
+.service-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.service-desc {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.45;
+}
+
+.service-card-footer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 6px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.service-featured-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #e2300a;
+  background-color: #ffece6;
+  padding: 2px 8px;
+  border-radius: 980px;
+}
+
+/* FAQ Items Preview (Flexbox column) */
+.faq-preview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.cms-open .faq-card {
+  border: 2px dashed #bfdbfe;
+  cursor: pointer;
+}
+
+.cms-open .faq-card:hover {
+  border: 2px dashed #2563eb;
+  background-color: #f0f7ff;
+}
+
+.cms-open .faq-card.is-selected-card {
+  border: 2px solid #1d4ed8;
+  background-color: #eff6ff;
+}
+
+.faq-q-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.faq-q-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1d4ed8;
+  background-color: #dbeafe;
+  padding: 2px 8px;
+  border-radius: 980px;
+  flex-shrink: 0;
+}
+
+.faq-question {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1d1d1f;
+}
+
+.faq-answer {
+  font-size: 13px;
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* Clinic Contacts & Address Preview (Flexbox) */
+.contacts-preview-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-row-card {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+}
+
+.contact-row-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.contact-row-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1d1d1f;
+}
+
+.contact-links-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.contact-link-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 980px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+}
+
+.contact-link-pill:hover {
+  background-color: #dbeafe;
+  border-color: #60a5fa;
+  text-decoration: none;
+}
+
 /* Right Staff CMS Side Panel */
 .cms-panel {
   width: 440px;
@@ -679,21 +901,22 @@ a:hover {
 .tab-bar {
   display: flex;
   flex-direction: row;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   padding: 4px;
   background-color: #f3f4f6;
   border-radius: 10px;
 }
 
 .tab-btn {
-  flex: 1;
-  padding: 8px 10px;
+  flex: 1 1 110px;
+  padding: 7px 8px;
   border-radius: 8px;
   border: 1px solid transparent;
   background-color: transparent;
   color: #4b5563;
   font-family: inherit;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -894,7 +1117,8 @@ a:hover {
     overflow-y: visible;
   }
 
-  .team-card {
+  .team-card,
+  .service-card {
     max-width: 100%;
   }
 }
