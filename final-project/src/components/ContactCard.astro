@@ -1,0 +1,20 @@
+---
+import { useT, loc, type Lang } from '../i18n';
+import { site, whatsappUrl } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const address = loc(site.address, lang);
+const hours = loc(site.hours, lang);
+---
+<div class="mm-contact">
+  {address && <div class="mm-contact__row"><Icon name="map-pin" /><div><p class="mm-contact__label">{t.common.address}</p><p class="mm-contact__value">{address}</p></div></div>}
+  {hours && <div class="mm-contact__row"><Icon name="clock" /><div><p class="mm-contact__label">{t.common.hours}</p><p class="mm-contact__value">{hours}</p></div></div>}
+  {site.phoneHref && <div class="mm-contact__row"><Icon name="phone" /><div><p class="mm-contact__label">{t.common.callReception}</p><p class="mm-contact__value"><a href={site.phoneHref} style="color:inherit">{site.phoneDisplay}</a></p></div></div>}
+  {site.email && <div class="mm-contact__row"><Icon name="mail" /><div><p class="mm-contact__label">{t.common.email}</p><p class="mm-contact__value"><a href={`mailto:${site.email}`} style="color:inherit">{site.email}</a></p></div></div>}
+  <div class="mm-contact__actions">
+    <a class="mm-btn mm-btn--whatsapp" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.common.write}</a>
+    {site.map2gisUrl && <a class="mm-btn mm-btn--quiet" href={site.map2gisUrl} target="_blank" rel="noopener"><Icon name="map-pin" />{t.common.directions}</a>}
+  </div>
+</div>

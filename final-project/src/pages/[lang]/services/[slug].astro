@@ -1,0 +1,126 @@
+---
+// One service: what it is, what a visit includes and who you will see, with booking always at hand.
+// Built for every service in services.json, in every language; the admin panel edits the texts.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import { useT, loc, href, langs, spokenCode, type Lang } from '../../../i18n';
+import { services, groups, initials, whatsappUrl, type Service } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) => services.map((s) => ({ params: { lang, slug: s.slug } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const s = services.find((x) => x.slug === Astro.params.slug) as Service;
+const t = useT(lang);
+const sp = t.servicesPage;
+const name = loc(s.name, lang);
+const desc = loc(s.desc, lang);
+const about = loc(s.about, lang);
+const includes = loc(s.includes, lang).split('\n').map((x) => x.trim()).filter(Boolean);
+const price = loc(s.price, lang);
+const group = groups.find((g) => g.id === s.group);
+const groupName = group ? loc(group.name, lang) : '';
+const related = services.filter((x) => x.group === s.group && x.slug !== s.slug);
+const book = `${href(lang, 'book')}?service=${s.slug}`;
+const ask = whatsappUrl(`${sp.askText} ${name}`);
+const art = !s.photo && s.art ? s.art : null;
+const faces = s.doctors.filter((p) => p.photo).slice(0, 4);
+---
+<Base lang={lang} page={`services/${s.slug}`} title={name} description={desc}>
+  <section class="mm-svc">
+    <div class="mm-container">
+      <nav class="mm-svc__crumbs" aria-label={sp.back}>
+        <a href={href(lang, 'services')}><Icon name="arrow-right" class="mm-svc__back" />{sp.back}</a>
+        {groupName && <><span aria-hidden="true">/</span><a href={`${href(lang, 'services')}#svc-${s.group}`}>{groupName}</a></>}
+      </nav>
+
+      <div class="mm-svc__layout">
+        <div class="mm-svc__main">
+          <header class="mm-svc__head">
+            <h1 class="mm-svc__title">{name}</h1>
+            {desc && <p class="mm-svc__lead">{desc}</p>}
+          </header>
+
+          <figure class={`mm-svc__visual${art ? ` mm-service--art mm-service--${art.bg}` : ''}`}>
+            {s.photo && <img src={s.photo} alt="" width="1280" height="960" decoding="async">}
+            {s.photo && s.credit && (s.creditUrl ? <a class="mm-photo-credit" href={s.creditUrl} target="_blank" rel="noopener">{s.credit}</a> : <span class="mm-photo-credit">{s.credit}</span>)}
+            {art && (
+              <div class="mm-art" aria-hidden="true">
+                <Icon name={art.main} class="mm-art__main" />
+                {art.extra.slice(0, 2).map((n, i) => <Icon name={n} class={`mm-art__extra mm-art__extra--${i + 1}`} />)}
+                <span class="mm-plus mm-art__plus mm-art__plus--1"></span>
+                <span class="mm-plus mm-art__plus mm-art__plus--2"></span>
+                <span class="mm-plus mm-art__plus mm-art__plus--3"></span>
+              </div>
+            )}
+          </figure>
+
+          {about && <p class="mm-svc__about">{about}</p>}
+
+          {includes.length > 0 && (
+            <section class="mm-svc__block" aria-labelledby="svc-inc">
+              <h2 class="mm-svc__h" id="svc-inc">{sp.includesTitle}</h2>
+              <ul class="mm-svc__checks">
+                {includes.map((x) => <li><span class="mm-svc__tick" aria-hidden="true"><Icon name="check" /></span>{x}</li>)}
+              </ul>
+            </section>
+          )}
+
+          <section class="mm-svc__block" aria-labelledby="svc-who">
+            <h2 class="mm-svc__h" id="svc-who">{sp.whoTitle}</h2>
+            {s.doctors.length > 0 ? (
+              <ul class="mm-svc__docs">
+                {s.doctors.map((p) => (
+                  <li class="mm-svc__doc">
+                    {p.photo ? <img src={p.photo} alt="" width="160" height="200" loading="lazy" decoding="async"> : <span class="mm-svc__ini" aria-hidden="true">{initials(p.name)}</span>}
+                    <div class="mm-svc__docbody">
+                      <h3>{p.name}</h3>
+                      <p class="mm-svc__role">{loc(p.role, lang)}</p>
+                      {p.languages.length > 0 && <p class="mm-svc__langs">{p.languages.map((l) => <span>{spokenCode[l] ?? l.toUpperCase()}</span>)}</p>}
+                      {loc(p.bio, lang) && <p class="mm-svc__bio">{loc(p.bio, lang)}</p>}
+                      {p.bookable && <a class="mm-svc__doclink" href={`${book}&doctor=${p.slug}`}>{sp.bookWith} {p.short}<Icon name="arrow-right" /></a>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="mm-svc__none"><Icon name="users" />{sp.whoNone}</p>
+            )}
+          </section>
+        </div>
+
+        <aside class="mm-svc__side">
+          <div class="mm-svc__card">
+            <p class="mm-svc__cardname">{name}</p>
+            {groupName && <p class="mm-svc__cardgroup">{groupName}</p>}
+            {(price || s.badge) && (
+              <p class="mm-svc__price">
+                {price && <span>{price}</span>}
+                {s.badge && <span class="mm-badge mm-badge--offer">{t.promo.big} · {t.promo.sticker}</span>}
+              </p>
+            )}
+            {faces.length > 0 && (
+              <div class="mm-svc__faces">
+                <span aria-hidden="true">{faces.map((p) => <img src={p.photo} alt="" width="64" height="64" loading="lazy">)}</span>
+                <small>{faces.map((p) => p.short).join(', ')}</small>
+              </div>
+            )}
+            <a class="mm-btn mm-btn--primary mm-btn--lg mm-btn--block" href={book}>{sp.book}</a>
+            <a class="mm-btn mm-btn--secondary mm-btn--block" href={ask} target="_blank" rel="noopener"><Icon name="whatsapp" />{sp.ask}</a>
+            <p class="mm-svc__note">{sp.note}</p>
+          </div>
+        </aside>
+      </div>
+
+      {related.length > 0 && (
+        <nav class="mm-svc__more" aria-label={sp.more}>
+          <h2 class="mm-svc__h">{sp.more}</h2>
+          <div class="mm-svc__chips">
+            {related.map((x) => <a href={href(lang, `services/${x.slug}`)}>{loc(x.name, lang)}<Icon name="chevron-right" /></a>)}
+          </div>
+        </nav>
+      )}
+    </div>
+  </section>
+</Base>

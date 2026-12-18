@@ -1,0 +1,33 @@
+---
+// The root address picks a language: Kyrgyz or Russian from the browser, otherwise English. Russian is the fallback.
+import '../styles/tokens.css';
+import '../styles/mm.css';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MercyMed</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="ky" href="https://mercymed.kg/ky/">
+  <link rel="alternate" hreflang="ru" href="https://mercymed.kg/ru/">
+  <link rel="alternate" hreflang="en" href="https://mercymed.kg/en/">
+  <script is:inline>
+    (function () {
+      var l = (navigator.languages && navigator.languages[0]) || navigator.language || 'ru';
+      l = l.slice(0, 2).toLowerCase();
+      var target = l === 'ky' ? 'ky' : l === 'ru' ? 'ru' : l === 'en' ? 'en' : 'ru';
+      try { var saved = localStorage.getItem('mm-lang'); if (saved) target = saved; } catch (e) {}
+      location.replace('./' + target + '/');
+    })();
+  </script>
+  <style>body{display:grid;place-items:center;min-height:100vh;gap:16px;text-align:center} .mm-lang a{min-width:72px;height:44px;font-size:15px}</style>
+</head>
+<body>
+  <div>
+    <img src="/images/logo/mercymed-logo-stacked.svg" alt="MercyMed" width="200" height="170" style="margin:0 auto 24px">
+    <nav class="mm-lang" aria-label="Language"><a href="./ky/" lang="ky">КР</a><a href="./ru/" lang="ru">РУ</a><a href="./en/" lang="en">EN</a></nav>
+  </div>
+</body>
+</html>

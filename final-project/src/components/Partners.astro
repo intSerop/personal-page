@@ -1,0 +1,46 @@
+---
+// Partner organisations as cards (data: src/data/partners.json, edited in the admin panel).
+// A logo that fails to load gives way to the organisation's kind icon, so a card never shows a broken image.
+import { useT, loc, type Lang } from '../i18n';
+import { partners, whatsappUrl } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = t.orgPage.partners;
+const kindIcon: Record<string, string> = { university: 'graduation-cap', lab: 'flask-conical', kindergarten: 'baby', school: 'school', hospital: 'hospital', company: 'building-2', embassy: 'globe' };
+const kindName = (k: string) => (p.kind as Record<string, string>)[k] ?? '';
+const statusName = (s: string) => (p.status as Record<string, string>)[s] ?? '';
+const anyUnconfirmed = partners.some((x) => x.status === 'example' || x.status === 'placeholder');
+---
+<div class="mm-partners">
+  <ul class="mm-partners__grid">
+    {partners.map((x) => {
+      const icon = kindIcon[x.kind] ?? 'building-2';
+      return (
+        <li class={`mm-pcard mm-pcard--${x.status}`}>
+          <div class="mm-pcard__top">
+            <span class={`mm-pcard__medal${x.emblem ? '' : ' is-broken'}`} data-img>
+              {x.emblem && <img src={x.emblem} alt="" loading="lazy" referrerpolicy="no-referrer" width="48" height="48">}
+              <span class="mm-pcard__fallback"><Icon name={icon} /></span>
+            </span>
+            {x.status !== 'partner' && statusName(x.status) && <span class={`mm-pcard__status is-${x.status}`}>{statusName(x.status)}</span>}
+          </div>
+          {kindName(x.kind) && <p class="mm-pcard__kind">{kindName(x.kind)}</p>}
+          <h3 class="mm-pcard__name">{loc(x.name, lang)}{x.short && <span> · {x.short}</span>}</h3>
+          <p class="mm-pcard__about">{loc(x.about, lang)}</p>
+          {x.url && <a class="mm-pcard__link" href={x.url} target="_blank" rel="noopener">{p.visit}<Icon name="arrow-right" /></a>}
+        </li>
+      );
+    })}
+    <li class="mm-pcard mm-pcard--slot">
+      <span class="mm-pcard__medal mm-pcard__medal--slot" aria-hidden="true"><span class="mm-plus"></span></span>
+      <div class="mm-pcard__slot-text">
+        <h3 class="mm-pcard__name">{p.slotTitle}</h3>
+        <p class="mm-pcard__about">{p.slotText}</p>
+      </div>
+      <a class="mm-btn mm-btn--whatsapp mm-pcard__cta" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />{p.slotButton}</a>
+    </li>
+  </ul>
+  {anyUnconfirmed && <p class="mm-partners__note">{p.note}</p>}
+</div>

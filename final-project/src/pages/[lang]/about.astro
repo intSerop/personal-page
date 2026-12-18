@@ -1,0 +1,89 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Mosaic from '../../components/vis/Mosaic.astro';
+import Pyramid from '../../components/vis/Pyramid.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Profile from '../../components/Profile.astro';
+import Icon from '../../components/Icon.astro';
+import { useT, href, staticLangPaths, type Lang } from '../../i18n';
+import { site, team, withPhoto, pickPeople } from '../../lib/content';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const p = t.aboutPage;
+const leaders = pickPeople(team.filter((x) => x.leader).map((x) => x.slug), team.filter((x) => x.leader).length, () => false, false);
+// One real picture per chapter of the story: the mobile clinics, the clinic, the team today
+const storyPics = [site.photos.mobileClinic.src, site.photos.ultrasound.src, ''];
+const values = p.values.split(/[,،、]\s*/).map((v) => v.replace(/\.$/, '').trim()).filter(Boolean).map((v) => v.charAt(0).toLocaleUpperCase(lang) + v.slice(1));
+---
+<Base lang={lang} page="about" title={t.nav.about} description={p.lead}>
+  <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} glow>
+    <Mosaic slot="aside" lang={lang} />
+  </PageHead>
+
+  <section class="mm-section mm-section--alt">
+    <div class="mm-container">
+      <SectionHead eyebrow={p.storyEyebrow} title={p.storyTitle} />
+      <ol class="mm-timeline">
+        {p.story.map((s, i) => (
+          <li class="mm-timeline__item">
+            <div class="mm-timeline__pic">
+              {storyPics[i]
+                ? <img src={storyPics[i]} alt="" width="640" height="480" loading="lazy" decoding="async">
+                : <span class="mm-timeline__faces">{withPhoto.slice(0, 6).map((x) => <img src={x.photo} alt="" width="80" height="80" loading="lazy">)}</span>}
+            </div>
+            <span class="mm-timeline__track" aria-hidden="true"><span class="mm-timeline__dot"></span></span>
+            <p class="mm-timeline__when">{s.when}</p>
+            <h3>{s.title}</h3>
+            <p class="mm-timeline__text">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="mm-section">
+    <div class="mm-container">
+      <div class="mm-pillars">
+        <article class="mm-pillar mm-pillar--brand mm-panel">
+          <p class="mm-pillar__label">{p.missionLabel}</p>
+          <p class="mm-pillar__text">{p.mission}</p>
+        </article>
+        <article class="mm-pillar">
+          <p class="mm-pillar__label">{p.visionLabel}</p>
+          <p class="mm-pillar__text">{p.vision}</p>
+        </article>
+        <article class="mm-pillar">
+          <p class="mm-pillar__label">{p.valuesLabel}</p>
+          <ul class="mm-pillar__values">{values.map((v) => <li><span class="mm-plus" aria-hidden="true"></span>{v}</li>)}</ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--dark">
+    <div class="mm-container mm-ebm">
+      <div class="mm-ebm__text">
+        <p class="mm-eyebrow"><span class="mm-plus" aria-hidden="true"></span>{t.nav.education}</p>
+        <h2 class="title-1">{p.ebmTitle}</h2>
+        <p class="lead">{t.eduPage.ebmText}</p>
+        <ul class="mm-ebm__points">
+          {p.ebmPoints.map((x) => <li><h3>{x.t}</h3><p>{x.d}</p></li>)}
+        </ul>
+        <a class="mm-btn mm-btn--link" href={href(lang, 'education')}>{t.eduPage.eyebrow}<Icon name="arrow-right" /></a>
+      </div>
+      <Pyramid lang={lang} dark />
+    </div>
+  </section>
+
+  {leaders.length > 0 && (
+    <section class="mm-section mm-section--alt">
+      <div class="mm-container">
+        <SectionHead title={p.leadersTitle} link={{ href: href(lang, 'doctors'), label: t.home.teamLink }} />
+        <div class="mm-team">{leaders.map((l) => <Profile person={l} lang={lang} />)}</div>
+      </div>
+    </section>
+  )}
+</Base>

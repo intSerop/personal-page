@@ -1,0 +1,11 @@
+---
+import { icons, filled } from './icons';
+interface Props { name: string; class?: string; style?: string }
+const { name, class: cls = 'mm-icon', style } = Astro.props;
+const extra: Record<string, string> = { x: '<path d="M18 6 6 18" /><path d="m6 6 12 12" />' };
+const body = icons[name] ?? extra[name] ?? '';
+const isFilled = filled.has(name);
+---
+{isFilled
+  ? <svg class={cls} style={style} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" set:html={body} />
+  : <svg class={cls} style={style} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={body} />}

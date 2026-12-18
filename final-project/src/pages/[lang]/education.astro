@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Pyramid from '../../components/vis/Pyramid.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Seal from '../../components/Seal.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import { useT, staticLangPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const p = t.eduPage;
+---
+<Base lang={lang} page="education" title={t.nav.education} description={p.lead}>
+  <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead}>
+    <Pyramid slot="aside" lang={lang} />
+  </PageHead>
+
+  <section class="mm-section mm-section--tight">
+    <div class="mm-container">
+      <ul class="mm-points mm-points--2">
+        {p.items.map((o) => <li><span class="mm-plus" aria-hidden="true"></span><div><h3>{o.t}</h3><p>{o.d}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="mm-section">
+    <div class="mm-container">
+      <div class="mm-panel mm-callout">
+        <h2>{p.ebmTitle}</h2>
+        <p>{p.ebmText}</p>
+        <Seal lang={lang} id="seal-edu" />
+      </div>
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--alt">
+    <div class="mm-container mm-split">
+      <SectionHead title={p.ctaTitle} lead={p.ctaText} />
+      <SocialLinks lang={lang} only={['whatsapp', 'phone']} />
+    </div>
+  </section>
+</Base>

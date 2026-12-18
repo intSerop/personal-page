@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Booking from '../../components/Booking.astro';
+import { useT, staticLangPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const p = t.bookPage;
+---
+<Base lang={lang} page="book" title={t.booking.title} description={p.lead}>
+  <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} class="mm-pagehead--book" />
+  <section class="mm-section mm-section--tight mm-section--book">
+    <div class="mm-container">
+      <Booking lang={lang} idPrefix="book" eager live />
+    </div>
+  </section>
+</Base>

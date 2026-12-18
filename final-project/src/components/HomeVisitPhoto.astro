@@ -1,0 +1,26 @@
+---
+// A doctor visiting a patient at home: stands for the mobile clinics. The photo is set in the admin panel (Home & photos);
+// the default is a stock photo (Nappy on Unsplash, free licence), credited on the image, until the clinic has its own.
+import { useT, type Lang } from '../i18n';
+import { site } from '../lib/content';
+interface Props { lang: Lang; eager?: boolean }
+const { lang, eager = false } = Astro.props;
+const t = useT(lang);
+const p = site.photos.homeVisit.src ? site.photos.homeVisit : site.photos.mobileClinic;
+// Unsplash photos come in any width: offer the browser a few
+const unsplash = p.src.includes('images.unsplash.com') ? p.src.replace(/([?&])w=\d+/, '$1').replace(/[?&]$/, '') : '';
+const sep = unsplash.includes('?') ? '&' : '?';
+---
+{p.src && (
+  <figure class="mm-story-photo" style="margin:0">
+    <img
+      src={unsplash ? `${unsplash}${sep}w=1200` : p.src}
+      srcset={unsplash ? [640, 960, 1400, 1920].map((w) => `${unsplash}${sep}w=${w} ${w}w`).join(', ') : undefined}
+      sizes={unsplash ? '(min-width: 900px) 50vw, 100vw' : undefined}
+      alt={t.mobilePage.homeVisitAlt} width="1400" height="1050" loading={eager ? 'eager' : 'lazy'} decoding="async" data-fallback>
+    <figcaption>{t.mobilePage.homeVisitCaption}</figcaption>
+    {p.credit && (p.creditUrl
+      ? <a class="mm-photo-credit" href={p.creditUrl} target="_blank" rel="noopener">{p.credit}</a>
+      : <span class="mm-photo-credit">{p.credit}</span>)}
+  </figure>
+)}

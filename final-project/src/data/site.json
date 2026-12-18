@@ -1,0 +1,66 @@
+{
+  "_readme": "Clinic contacts and site settings. The admin panel (/admin/) edits this file. Leave a field empty to hide it: an empty phoneDisplay hides every call button.",
+  "name": "MercyMed",
+  "domain": "https://mercymed.kg",
+  "whatsappNumber": "996770231813",
+  "phoneDisplay": "+996 770 231 813",
+  "instagramHandle": "mercymed.kg",
+  "instagramUrl": "https://www.instagram.com/mercymed.kg/",
+  "email": "",
+  "map2gisUrl": "https://2gis.kg/bishkek/firm/70000001080819179/center/74.681352,42.859336/zoom/16",
+  "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=MercyMed+Bishkek+Tunguch",
+  "address": {
+    "en": "Tunguch microdistrict, near Ayu Grand, Bishkek",
+    "ru": "мкр. Тунгуч, рядом с Ayu Grand, Бишкек",
+    "ky": "Тунгуч кичи району, Ayu Grand жанында, Бишкек"
+  },
+  "hours": {
+    "en": "Opening hours to be confirmed",
+    "ru": "Часы работы уточняются",
+    "ky": "Иштөө убактысы такталууда"
+  },
+  "home": {
+    "heroFront": "lukas-meyer-landholt",
+    "heroBack": "nancy-yau",
+    "heroFaces": [
+      "jonathan-williams",
+      "irina-pak",
+      "nasyikat-dononbaeva"
+    ],
+    "instagramPeople": [
+      "nancy-yau",
+      "madison-smith",
+      "mahabat-alieva"
+    ]
+  },
+  "promo": {
+    "show": true
+  },
+  "photos": {
+    "homeVisit": {
+      "src": "https://images.unsplash.com/photo-1666887360680-9dc27a1d2753?auto=format&fit=crop&q=80&w=1400",
+      "credit": "Photo: Nappy / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/a-doctor-checking-a-patients-blood-pressure-dcBO4nt4MRE"
+    },
+    "checkup": {
+      "src": "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&q=80&w=1400",
+      "credit": "Photo: NCI / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/doctor-talking-to-patient-in-clinic-tl447mekwuQ"
+    },
+    "ultrasound": {
+      "src": "/images/clinic/ultrasound-room.jpg",
+      "credit": "",
+      "creditUrl": ""
+    },
+    "mobileClinic": {
+      "src": "/images/clinic/mobile-clinic.jpg",
+      "credit": "",
+      "creditUrl": ""
+    },
+    "road": {
+      "src": "https://images.unsplash.com/photo-1652288246947-66e4a0aa7fad?auto=format&fit=crop&q=80&w=2000",
+      "credit": "Photo: Klara Kulikova / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/a-view-of-the-side-of-a-mountain-5kxA4iK3qS8"
+    }
+  }
+}

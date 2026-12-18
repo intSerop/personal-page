@@ -1,0 +1,19 @@
+---
+import { useT, loc, type Lang } from '../i18n';
+import { site, team, services as allServices } from '../lib/content';
+import { icons } from './icons';
+import BookingForm from './BookingForm';
+interface Props { lang: Lang; idPrefix?: string; eager?: boolean; live?: boolean }
+const { lang, idPrefix = 'bk', eager = false, live = false } = Astro.props;
+const t = useT(lang);
+const doctors = team.filter((p) => p.bookable).map((p) => ({ slug: p.slug, name: p.name, role: loc(p.role, lang), photo: p.photo }));
+const services = allServices.map((s) => ({ slug: s.slug, name: loc(s.name, lang), doctors: s.doctors.map((d) => d.slug) }));
+const props = {
+  t: { ...t.booking, callName: t.common.callReception },
+  doctors, services, live,
+  whatsappNumber: site.whatsappNumber, phoneHref: site.phoneHref, phoneSub: site.phoneDisplay, instagramUrl: site.instagramUrl,
+  emblemSrc: '/images/logo/mercymed-emblem.svg', idPrefix,
+  icons: { whatsapp: icons.whatsapp, instagram: icons.instagram, phone: icons.phone, arrow: icons['arrow-right'], check: icons.check, chevron: icons['chevron-down'], x: '<path d="M18 6 6 18" /><path d="m6 6 12 12" />' },
+};
+---
+{eager ? <BookingForm client:load {...props} /> : <BookingForm client:visible {...props} />}

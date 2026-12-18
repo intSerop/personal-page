@@ -1,0 +1,39 @@
+---
+import { useT, loc, href, spokenCode, type Lang } from '../i18n';
+import { initials, whatsappUrl, type Person } from '../lib/content';
+import Icon from './Icon.astro';
+
+interface Props { person: Person; lang: Lang; variant?: 'card' | 'front' | 'back'; nameOverride?: string; eager?: boolean; id?: string }
+const { person: p, lang, variant = 'card', nameOverride, eager = false, id } = Astro.props;
+const t = useT(lang);
+const cls = variant === 'back' ? 'mm-profile mm-profile--compact mm-stage__back' : variant === 'front' ? 'mm-profile mm-stage__front' : 'mm-profile';
+const bio = loc(p.bio, lang);
+// round flags of the doctor's countries: up to two circles, a third one shows how many more
+const region = (c: string) => { try { return new Intl.DisplayNames([lang], { type: 'region' }).of(c) ?? c; } catch { return c; } };
+const flags = p.countries.slice(0, 2);
+const moreFlags = p.countries.length - flags.length;
+---
+<article class={cls} id={id}>
+  {p.photo
+    ? <img src={p.photo} alt={p.name} width="480" height="600" loading={eager ? 'eager' : 'lazy'} decoding="async">
+    : <span class="mm-profile__initials" aria-hidden="true"><img src="/images/logo/mercymed-emblem-no-red.svg" alt="" width="64" height="70"><b>{initials(p.name)}</b></span>}
+  <div class="mm-profile__info">
+    <h3 class="mm-profile__name">{nameOverride ?? p.name}{flags.length > 0 && (
+      <span class="mm-flags" title={p.countries.map(region).join(', ')}>
+        {flags.map((c) => <img src={`/images/flags/${c.toLowerCase()}.svg`} alt={region(c)} width="20" height="20" loading="lazy">)}
+        {moreFlags > 0 && <span class="mm-flags__more">+{moreFlags}</span>}
+      </span>
+    )}</h3>
+    <p class="mm-profile__role">{loc(p.role, lang)}</p>
+    {variant !== 'back' && p.languages.length > 0 && <div class="mm-profile__langs">{p.languages.map((l) => <span>{spokenCode[l] ?? l.toUpperCase()}</span>)}</div>}
+    {variant === 'card' && bio && <p class="mm-profile__bio">{bio}</p>}
+    {variant === 'card' && (
+      <div class="mm-profile__actions">
+        {p.bookable
+          ? <a class="mm-btn mm-btn--light" href={`${href(lang, 'book')}?doctor=${p.slug}`}>{t.doctorsPage.bookWith} {p.short}</a>
+          : <a class="mm-btn mm-btn--light" href={whatsappUrl()} target="_blank" rel="noopener">{t.doctorsPage.askWhatsApp}</a>}
+        <a class="mm-btn mm-btn--glass mm-btn--icon" href={whatsappUrl()} target="_blank" rel="noopener" aria-label={`${t.common.writeWhatsApp}: ${p.short}`}><Icon name="whatsapp" /></a>
+      </div>
+    )}
+  </div>
+</article>

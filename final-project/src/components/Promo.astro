@@ -1,0 +1,25 @@
+---
+import { useT, href, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<aside class="mm-panel mm-promo">
+  <div class="mm-promo__art" aria-hidden="true">
+    <Icon name="test-tube-diagonal" class="mm-promo__ico mm-promo__ico--1" />
+    <Icon name="pill" class="mm-promo__ico mm-promo__ico--2" />
+    <Icon name="microscope" class="mm-promo__ico mm-promo__ico--3" />
+    <Icon name="dna" class="mm-promo__ico mm-promo__ico--4" />
+    <Icon name="test-tubes" class="mm-promo__ico mm-promo__ico--5" />
+    <span class="mm-plus mm-promo__plus mm-promo__plus--1"></span>
+    <span class="mm-plus mm-promo__plus mm-promo__plus--2"></span>
+    <span class="mm-plus mm-promo__plus mm-promo__plus--3"></span>
+  </div>
+  <div class="mm-coupon mm-glass mm-glass--deep">
+    <span class="mm-sticker">{t.promo.sticker}</span>
+    <div class="mm-coupon__top"><p class="mm-coupon__big">{t.promo.big}</p><p class="mm-coupon__what">{t.promo.what}</p></div>
+    <div class="mm-coupon__bottom">{t.promo.cond}</div>
+  </div>
+  <a class="mm-btn mm-btn--light" href={`${href(lang, 'book')}?service=laboratory`}>{t.promo.button}</a>
+</aside>

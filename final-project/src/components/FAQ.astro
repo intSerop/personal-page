@@ -1,0 +1,13 @@
+---
+interface Props { items: { q: string; a: string }[] }
+// A question needs both its question and its answer to show
+const items = Astro.props.items.filter((i) => i.q?.trim() && i.a?.trim());
+---
+<div class="mm-faq">
+  {items.map((i, n) => (
+    <details open={n === 0}>
+      <summary>{i.q}<span class="mm-plus" aria-hidden="true"></span></summary>
+      <div class="mm-faq__answer">{i.a}</div>
+    </details>
+  ))}
+</div>

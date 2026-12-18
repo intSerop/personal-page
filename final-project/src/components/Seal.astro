@@ -1,0 +1,15 @@
+---
+import { useT, type Lang } from '../i18n';
+interface Props { lang: Lang; id: string; class?: string }
+const { lang, id, class: cls = 'mm-seal' } = Astro.props;
+const t = useT(lang);
+---
+<svg class={cls} viewBox="0 0 120 120" role="img" aria-label={t.common.sealText.replaceAll('•', ',').replace(/,\s*$/, '')}>
+  <circle class="mm-seal__bg" cx="60" cy="60" r="60" />
+  <g class="mm-seal__ring">
+    <path id={id} d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0" fill="none" />
+    <text class="mm-seal__text"><textPath href={`#${id}`} textLength="280" lengthAdjust="spacing">{t.common.sealText}</textPath></text>
+  </g>
+  <rect class="mm-seal__plus" x="52" y="38" width="16" height="44" rx="3" />
+  <rect class="mm-seal__plus" x="38" y="52" width="44" height="16" rx="3" />
+</svg>

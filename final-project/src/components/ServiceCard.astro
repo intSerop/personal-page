@@ -1,0 +1,52 @@
+---
+// A service as a card: a real photo, or a brand illustration when there is no photo yet.
+// Shows who you will see (faces of the doctors who provide it). `size` lets the Services page lay cards out as a bento.
+import { useT, loc, href, type Lang } from '../i18n';
+import { initials, type Service } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props { service: Service; lang: Lang; size?: 'regular' | 'wide' | 'full'; eager?: boolean }
+const { service: s, lang, size = 'regular', eager = false } = Astro.props;
+const t = useT(lang);
+const art = !s.photo && s.art ? s.art : null;
+const faces = s.doctors.slice(0, 3);
+const more = s.doctors.length - faces.length;
+// One or two people: their names; more: the faces speak for themselves (with +N)
+const names = s.doctors.length <= 2 ? s.doctors.map((p) => p.short).join(', ') : '';
+const price = loc(s.price, lang);
+const cls = ['mm-service', art ? `mm-service--art mm-service--${art.bg}` : '', s.photo ? 'mm-service--photo' : '', size !== 'regular' ? `mm-service--${size}` : ''].filter(Boolean).join(' ');
+---
+<a class={cls} href={href(lang, `services/${s.slug}`)}>
+  {s.photo && <img src={s.photo} alt="" width="960" height="720" loading={eager ? 'eager' : 'lazy'} decoding="async">}
+  {art && (
+    <div class="mm-art" aria-hidden="true">
+      <Icon name={art.main} class="mm-art__main" />
+      {art.extra.slice(0, 2).map((n, i) => <Icon name={n} class={`mm-art__extra mm-art__extra--${i + 1}`} />)}
+      <span class="mm-plus mm-art__plus mm-art__plus--1"></span>
+      <span class="mm-plus mm-art__plus mm-art__plus--2"></span>
+      <span class="mm-plus mm-art__plus mm-art__plus--3"></span>
+    </div>
+  )}
+  {!s.photo && !art && <div class="mm-service__empty" aria-hidden="true"></div>}
+  {(s.badge || price) && (
+    <div class="mm-badges">
+      {s.badge && <span class="mm-badge mm-badge--offer">{t.promo.big} · {t.promo.sticker}</span>}
+      {price && <span class="mm-badge mm-badge--glass">{price}</span>}
+    </div>
+  )}
+  <div class="mm-service__info">
+    <div class="mm-service__body">
+      <h3 class="mm-service__title">{loc(s.name, lang)}</h3>
+      <p class="mm-service__text">{loc(s.desc, lang)}</p>
+      {faces.length > 0 && (
+        <span class="mm-service__who">
+          <span class="mm-service__faces" aria-hidden="true">
+            {faces.map((p) => (p.photo ? <img src={p.photo} alt="" width="64" height="64" loading="lazy"> : <i>{initials(p.name)}</i>))}
+            {more > 0 && <i class="mm-service__more">+{more}</i>}
+          </span>
+          {names && <span class="mm-service__names">{names}</span>}
+        </span>
+      )}
+    </div>
+    <span class="mm-service__go mm-glass"><Icon name="arrow-right" /></span>
+  </div>
+</a>

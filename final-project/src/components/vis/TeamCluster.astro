@@ -1,0 +1,159 @@
+---
+// Doctors: the team's faces as floating blobs around the head count. They keep circling it, push each other away when
+// they touch, and the one you point at stays put and shows who it is; clicking it jumps to that person's card.
+// Clicking the count gives them a push around the ring (nothing restarts). Still for people who prefer reduced motion.
+import { useT, loc, type Lang } from '../../i18n';
+import { team, teamLanguages, initials } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang).vis.team;
+// everyone on the team; people without a photo yet show their initials
+const faces = [...team.filter((p) => p.photo), ...team.filter((p) => !p.photo)].slice(0, 14);
+---
+<div class="mm-cluster" data-cluster style={`--n:${Math.max(faces.length, 1)}`}>
+  <button class="mm-cluster__center" type="button" data-cluster-spin aria-label={`${team.length} ${t.specialists}, ${teamLanguages.length} ${t.languages}`}>
+    <strong data-count={team.length}>{team.length}</strong><span>{t.specialists}</span><em>{teamLanguages.length} {t.languages}</em>
+  </button>
+  <div class="mm-cluster__orbit">
+    {faces.map((p, i) => (
+      <a class="mm-cluster__face" href={`#doc-${p.slug}`} style={`--i:${i}`} aria-label={`${p.name} · ${loc(p.role, lang)}`}>
+        <span class="mm-cluster__in">
+          {p.photo ? <img src={p.photo} alt="" width="120" height="120" loading="eager"> : <span class="mm-cluster__ini" aria-hidden="true">{initials(p.name)}</span>}
+          <span class="mm-cluster__tip" aria-hidden="true"><strong>{p.short}</strong><small>{loc(p.role, lang).split(',')[0]}</small></span>
+        </span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let stop: (() => void) | null = null;
+
+  function init() {
+    stop?.(); stop = null;
+    const root = document.querySelector<HTMLElement>('[data-cluster]');
+    if (!root) return;
+    const faces = [...root.querySelectorAll<HTMLAnchorElement>('.mm-cluster__face')];
+    const center = root.querySelector<HTMLElement>('[data-cluster-spin]');
+    const n = faces.length;
+    const cleanups: (() => void)[] = [];
+    const on = <T extends EventTarget>(el: T | null | undefined, ev: string, fn: (e: any) => void) => {
+      if (!el) return; el.addEventListener(ev, fn); cleanups.push(() => el.removeEventListener(ev, fn));
+    };
+
+    // The count runs up while the faces pop in
+    const num = root.querySelector<HTMLElement>('[data-count]');
+    const target = Number(num?.dataset.count ?? 0);
+    if (num && target && !reduce()) {
+      const t0 = performance.now(), dur = 900;
+      const tick = (now: number) => {
+        const k = Math.min(1, (now - t0) / dur);
+        num.textContent = String(Math.round(target * (1 - Math.pow(1 - k, 3))));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      num.textContent = '0';
+      requestAnimationFrame(tick);
+    }
+
+    // Clicking a face scrolls to the card and lights it up for a moment
+    faces.forEach((a) => on(a, 'click', (e: Event) => {
+      const card = document.querySelector<HTMLElement>(a.hash);
+      if (!card) return;
+      e.preventDefault();
+      card.classList.add('is-in');
+      card.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'center' });
+      card.classList.remove('is-flash'); void card.offsetWidth; card.classList.add('is-flash');
+      history.replaceState(null, '', a.hash);
+    }));
+
+    // ---- physics, in units of the container width (1 = full width, origin at its centre) ----
+    const S0 = root.clientWidth || 1;
+    const rf = (faces[0]?.offsetWidth ?? 0) / 2 / S0 || 0.11;
+    const rc = (center?.offsetWidth ?? 0) / 2 / S0 || 0.16;
+    const R0 = rc + rf + 0.012;          // preferred distance from the centre
+    const RMAX = 0.5 - rf + 0.03;        // stay inside the box
+    const RMIN = rc + rf * 0.98;
+    type B = { x: number; y: number; vx: number; vy: number };
+    const b: B[] = faces.map((_, i) => {
+      const a = (Math.PI * 2 * i) / n - Math.PI / 2, r = R0 + (i % 2 ? 0.02 : 0);
+      return { x: Math.cos(a) * r, y: Math.sin(a) * r, vx: 0, vy: 0 };
+    });
+    let boost = 0, held = -1;
+    const IDLE = 0.2;                     // rad/s
+
+    const step = (dt: number) => {
+      const w = IDLE + boost;
+      for (let i = 0; i < n; i++) {
+        const p = b[i];
+        if (i === held) { p.vx *= 0.8; p.vy *= 0.8; }
+        const r = Math.hypot(p.x, p.y) || 1e-4;
+        const nx = p.x / r, ny = p.y / r, tx = -ny, ty = nx;
+        let ax = 0, ay = 0;
+        if (i !== held) {                  // keep circling
+          const at = 3 * (w * r - (p.vx * tx + p.vy * ty));
+          ax += tx * at; ay += ty * at;
+        }
+        const ar = 26 * (R0 - r) - 5 * (p.vx * nx + p.vy * ny); // stay near the ring
+        ax += nx * ar; ay += ny * ar;
+        for (let j = 0; j < n; j++) {      // bounce off each other
+          if (j === i) continue;
+          const q = b[j];
+          const dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1e-4, o = 2 * rf - d;
+          if (o > 0) {
+            const ux = dx / d, uy = dy / d, rel = (p.vx - q.vx) * ux + (p.vy - q.vy) * uy;
+            const f = 260 * o - (rel < 0 ? 7 * rel : 0);
+            ax += ux * f; ay += uy * f;
+          }
+        }
+        p.vx += ax * dt; p.vy += ay * dt;
+        const damp = Math.exp(-0.9 * dt); p.vx *= damp; p.vy *= damp;
+      }
+      for (const p of b) {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        const r = Math.hypot(p.x, p.y) || 1e-4, c = Math.min(Math.max(r, RMIN), RMAX);
+        if (c !== r) {
+          const k = c / r; p.x *= k; p.y *= k;
+          const nx = p.x / c, ny = p.y / c, vn = p.vx * nx + p.vy * ny;
+          if ((c === RMIN && vn < 0) || (c === RMAX && vn > 0)) { p.vx -= 1.6 * vn * nx; p.vy -= 1.6 * vn * ny; }
+        }
+      }
+      boost *= Math.exp(-0.7 * dt);
+    };
+    const draw = () => {
+      const S = root.clientWidth;
+      faces.forEach((el, i) => { el.style.transform = `translate3d(${b[i].x * S}px, ${b[i].y * S}px, 0)`; });
+    };
+
+    if (reduce()) { for (let k = 0; k < 160; k++) step(1 / 60); draw(); stop = () => cleanups.forEach((f) => f()); return; }
+
+    faces.forEach((a, i) => {
+      on(a, 'pointerenter', () => { held = i; });
+      on(a, 'pointerleave', () => { if (held === i) held = -1; });
+      on(a, 'focus', () => { held = i; });
+      on(a, 'blur', () => { if (held === i) held = -1; });
+    });
+    // Clicking the count pushes everyone around the ring
+    on(center, 'click', () => {
+      boost = Math.min(boost + 2.4, 5);
+      center?.animate([{ scale: 1 }, { scale: 0.92, offset: 0.35 }, { scale: 1.05, offset: 0.7 }, { scale: 1 }], { duration: 600, easing: 'cubic-bezier(.3, 1.4, .5, 1)' });
+    });
+
+    let raf = 0, last = 0, visible = true;
+    const frame = (t: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min((t - (last || t)) / 1000, 1 / 30); last = t;
+      step(dt / 2); step(dt / 2); draw();
+    };
+    const start = () => { if (!raf && visible && !document.hidden) { last = 0; raf = requestAnimationFrame(frame); } };
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; };
+    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : halt(); });
+    io.observe(root);
+    on(document, 'visibilitychange', () => (document.hidden ? halt() : start()));
+    draw(); start();
+    stop = () => { halt(); io.disconnect(); cleanups.forEach((f) => f()); };
+  }
+
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', () => { stop?.(); stop = null; });
+</script>

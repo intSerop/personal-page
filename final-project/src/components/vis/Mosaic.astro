@@ -1,0 +1,23 @@
+---
+// About: a few real photos from the clinic and the team (the leaders, set in the admin panel).
+import { useT, loc, type Lang } from '../../i18n';
+import { site, team, pickPeople } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang).vis.mosaic;
+const [j, m] = pickPeople(team.filter((p) => p.leader).map((p) => p.slug), 2);
+const tiles = [
+  { src: site.photos.ultrasound.src, cap: t.clinic, cls: 'a' },
+  j && { src: j.photo, cap: j.short, sub: loc(j.role, lang), cls: 'b' },
+  m && { src: m.photo, cap: m.short, sub: loc(m.role, lang), cls: 'c' },
+  { src: site.photos.mobileClinic.src, cap: t.mobile, cls: 'd' },
+].filter((x): x is { src: string; cap: string; sub?: string; cls: string } => !!x && !!x.src);
+---
+<div class="mm-mosaic" aria-hidden="true">
+  {tiles.map((x) => (
+    <figure class={`mm-mosaic__tile mm-mosaic__tile--${x.cls}`}>
+      <img src={x.src} alt="" loading="eager">
+      <figcaption><strong>{x.cap}</strong>{x.sub && <span>{x.sub}</span>}</figcaption>
+    </figure>
+  ))}
+</div>

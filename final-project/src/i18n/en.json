@@ -1,0 +1,597 @@
+{
+  "langName": "English",
+  "meta": {
+    "suffix": "MercyMed, family clinic in Bishkek",
+    "homeTitle": "MercyMed: family medicine with international doctors in Bishkek",
+    "homeDesc": "Private family clinic in Bishkek. Local and international doctors, evidence-based medicine, pediatrics, family medicine, gynecology, ultrasound and lab tests. English, Russian and Kyrgyz spoken."
+  },
+  "nav": {
+    "home": "Home",
+    "services": "Services",
+    "doctors": "Doctors",
+    "international": "International patients",
+    "organisations": "For organisations",
+    "about": "About",
+    "contact": "Contact",
+    "mobile": "Mobile clinics",
+    "education": "Medical education",
+    "book": "Book",
+    "menu": "Menu",
+    "close": "Close",
+    "language": "Language"
+  },
+  "common": {
+    "ticker": "Bishkek family clinic",
+    "bookAppointment": "Book an appointment",
+    "meetTeam": "Meet the team",
+    "allServices": "All services",
+    "learnMore": "Learn more",
+    "callReception": "Call reception",
+    "writeWhatsApp": "Write on WhatsApp",
+    "write": "Write",
+    "directions": "Directions",
+    "address": "Address",
+    "hours": "Opening hours",
+    "skip": "Skip to content",
+    "instagram": "Instagram",
+    "whatsapp": "WhatsApp",
+    "map": "2GIS map",
+    "sealText": "EVIDENCE-BASED MEDICINE • INTERNATIONAL TEAM •",
+    "mercyTeam": "MercyMed team",
+    "email": "Email"
+  },
+  "social": {
+    "igSub": "News, team and patient stories",
+    "waSub": "Questions and bookings",
+    "phoneSub": "Talk to us directly",
+    "mapSub": "Tunguch, near Ayu Grand"
+  },
+  "footer": {
+    "tagline": "Private medical centre.",
+    "patients": "Patients",
+    "clinic": "Clinic",
+    "contact": "Contact",
+    "rights": "MercyMed Medical Center"
+  },
+  "hero": {
+    "kicker": "Family clinic in Bishkek",
+    "before": "Family ",
+    "mRest": "edicine",
+    "after": " with international doctors",
+    "lead": "Doctors from Kyrgyzstan and abroad, one team practising evidence-based care for children, adults and pregnancy. In Kyrgyz, Russian, English and more.",
+    "note": "Speaks German and French",
+    "team": "Our team",
+    "noteBack": "Speaks Chinese and English"
+  },
+  "promo": {
+    "sticker": "For our patients",
+    "big": "−30%",
+    "what": "on every laboratory test",
+    "cond": "At Express Lab, the laboratory inside our clinic, after your consultation.",
+    "button": "Book a consultation",
+    "tear": "Tear off your coupon",
+    "hint": "Pull or tap",
+    "done": "Saved! The discount applies after your consultation.",
+    "coupon": "Coupon",
+    "use": "Use my discount",
+    "couponReady": "Coupon EL-0030 is yours"
+  },
+  "home": {
+    "servicesEyebrow": "Services",
+    "servicesTitle": "Care for every age, <em>in one place.</em>",
+    "servicesLead": "Consultations, check-ups, ultrasound and lab tests for children, adults and pregnancy.",
+    "valuesEyebrow": "How we work",
+    "valuesTitle": "Why families choose <em>MercyMed</em>",
+    "values": [
+      {
+        "t": "The whole family, one clinic.",
+        "d": "Adults, children, teenagers and pregnant patients are seen in one place, so you do not have to visit many specialists."
+      },
+      {
+        "t": "Only what you need.",
+        "d": "Evidence-based medicine: treatment based on current research, without unnecessary tests or medicines."
+      },
+      {
+        "t": "Local and international doctors.",
+        "d": "Doctors from Kyrgyzstan and abroad work together and learn from each other."
+      },
+      {
+        "t": "A place to learn.",
+        "d": "We train doctors and medical students alongside our daily work."
+      }
+    ],
+    "file": {
+      "label": "MercyMed · Patient file",
+      "tabs": [
+        "Family",
+        "Evidence",
+        "Doctors",
+        "Learning"
+      ],
+      "fields": [
+        "Who we see",
+        "Your plan",
+        "Languages",
+        "Who learns here"
+      ],
+      "items": [
+        [
+          "Adults",
+          "Children",
+          "Teenagers",
+          "Pregnancy"
+        ],
+        [
+          "Consultation",
+          "The tests you need",
+          "-IV drip “just in case”",
+          "-Antibiotics for a cold"
+        ],
+        [
+          "Kyrgyz",
+          "Russian",
+          "English",
+          "German",
+          "French",
+          "Chinese"
+        ],
+        [
+          "Medical students",
+          "Doctors"
+        ]
+      ],
+      "captions": [
+        "All ages",
+        "Based on research",
+        "Bishkek",
+        "Every day"
+      ],
+      "stamps": [
+        "One clinic",
+        "Evidence based",
+        "Global team",
+        "Teaching clinic"
+      ]
+    },
+    "teamEyebrow": "Our team",
+    "teamTitle": "Doctors who speak <em>your language.</em>",
+    "teamLead": "Pediatricians, family doctors and specialists from Kyrgyzstan and abroad.",
+    "teamLink": "Meet the whole team",
+    "mobileEyebrow": "Mobile clinics",
+    "mobileTitle": "The heart of MercyMed",
+    "mobileText": "For over ten years our team has travelled to villages across Kyrgyzstan with consultations and medicines, wherever we are invited. The clinic in Bishkek grew out of this work.",
+    "mobileLink": "About our mobile clinics",
+    "igHint": "Move your cursor over this block",
+    "igTitle": "Follow us on Instagram",
+    "igText": "News, our team and patient stories. This is where we post most often.",
+    "igButton": "Open Instagram",
+    "faqEyebrow": "Questions",
+    "faqTitle": "Good to know",
+    "bookEyebrow": "Book",
+    "bookTitle": "Book in <em>one minute.</em>",
+    "bookLead": "Send a request and reception confirms your time on WhatsApp.",
+    "mobileStats": [
+      {
+        "n": "10+",
+        "t": "years on the road"
+      },
+      {
+        "n": "7",
+        "t": "regions of Kyrgyzstan"
+      }
+    ],
+    "igJoin": "Join our Instagram"
+  },
+  "faq": [
+    {
+      "q": "Do your doctors speak English?",
+      "a": "Yes. We consult in Kyrgyz, Russian and English, and some doctors also in Chinese, German and French."
+    },
+    {
+      "q": "Can I choose a specific doctor?",
+      "a": "Yes, choose a doctor in the booking form. Or leave \"Any available doctor\" and reception will find the right one by age and need."
+    },
+    {
+      "q": "Can I book an ultrasound or lab test directly?",
+      "a": "We see you for a consultation first, then the doctor arranges the tests you really need."
+    },
+    {
+      "q": "Where do I see my lab results?",
+      "a": "Express Lab gives you a QR code to see your results. Send them to us on WhatsApp and your doctor adds them to your record."
+    },
+    {
+      "q": "Do you prepare travel and insurance documents?",
+      "a": "Yes, medical documents for travel, insurance, school and employment."
+    }
+  ],
+  "booking": {
+    "live": "Reception replies on WhatsApp",
+    "title": "Book an appointment",
+    "sub": "Takes one minute. We confirm your exact time in a message.",
+    "who": "Who is the appointment for?",
+    "adult": "Adult",
+    "child": "Child",
+    "pregnancy": "Pregnancy",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "dob": "Date of birth",
+    "dobHint": "For a child, enter the child's date.",
+    "phone": "Phone (WhatsApp)",
+    "doctor": "Doctor",
+    "anyDoctor": "Any available doctor",
+    "optional": "(optional)",
+    "reason": "Reason for visit",
+    "reasonPh": "A few words, and a preferred day",
+    "submit": "Send request on WhatsApp",
+    "note": "Your details go only to MercyMed reception.",
+    "or": "or reach us another way",
+    "igName": "Message us on Instagram",
+    "igSub": "See our team and clinic",
+    "errFirstName": "Enter your first name.",
+    "errLastName": "Enter your last name.",
+    "errDob": "Enter the date of birth.",
+    "errPhone": "Enter all 9 digits, for example 555 123 456.",
+    "summary": "Fill in the highlighted fields to send.",
+    "reception": "MercyMed Reception",
+    "waStatus": "WhatsApp",
+    "successHint": "WhatsApp is open with this message. Press send to finish.",
+    "openAgain": "Open WhatsApp again",
+    "newRequest": "Make another request",
+    "msgTitle": "New appointment request (website)",
+    "msgFor": "For",
+    "msgName": "Name",
+    "msgDob": "Date of birth",
+    "msgPhone": "Phone",
+    "msgDoctor": "Doctor",
+    "msgReason": "Reason",
+    "msgService": "Service",
+    "successTitle": "Almost done",
+    "clear": "Remove",
+    "phoneHint": "A number from abroad? Start with + and the country code.",
+    "otherDoctors": "Other doctors",
+    "previewLabel": "Your message to reception",
+    "typing": "typing…",
+    "today": "Today",
+    "messagePh": "Message",
+    "previewHint": "WhatsApp opens with this message. Nothing is sent until you press send.",
+    "couponApplied": "Your coupon is applied",
+    "couponValue": "−30% on every laboratory test",
+    "msgCoupon": "Coupon",
+    "callPrefer": "Prefer to call?",
+    "chatPrefer": "Or just open a chat on WhatsApp"
+  },
+  "doctorsPage": {
+    "eyebrow": "Our team",
+    "title": "The people you will <em>meet.</em>",
+    "lead": "Doctors, nurses and specialists from Kyrgyzstan and abroad, working as one team. Choose someone you know, or let reception find the right person.",
+    "bookWith": "Book with",
+    "askWhatsApp": "Ask on WhatsApp",
+    "helpTitle": "Not sure who you need?",
+    "helpText": "Write to reception. We will find the right doctor by age and need."
+  },
+  "servicesPage": {
+    "eyebrow": "Services",
+    "title": "Everything your family needs, <em>under one roof.</em>",
+    "lead": "Start with a consultation. Your doctor then arranges only the tests and procedures you need.",
+    "featured": "Most asked for",
+    "all": "All services",
+    "note": "Reception confirms your exact time on WhatsApp.",
+    "other": "Other",
+    "featuredLead": "What families come to us for most often. Tap a service to book it.",
+    "back": "All services",
+    "includesTitle": "What's included",
+    "whoTitle": "Who you'll see",
+    "whoNone": "Done at the clinic by our team. Reception picks a convenient time with you.",
+    "book": "Book this service",
+    "ask": "Ask a question",
+    "askText": "Hello! I have a question about",
+    "bookWith": "Book with",
+    "more": "Also in this section"
+  },
+  "intlPage": {
+    "eyebrow": "International patients",
+    "title": "A doctor in Bishkek <em>who speaks your language.</em>",
+    "lead": "For expats, travellers and visitors. Our international and local doctors work together, so you get care you understand.",
+    "langsTitle": "Languages we consult in",
+    "langsText": "Kyrgyz, Russian and English every day; some doctors also speak Chinese, German and French.",
+    "helpTitle": "How we can help",
+    "help": [
+      {
+        "t": "Consultations",
+        "d": "For adults and children, when you are ill or for a check-up."
+      },
+      {
+        "t": "Short-term care while travelling",
+        "d": "When something happens far from your usual doctor."
+      },
+      {
+        "t": "Documents and insurance letters",
+        "d": "Medical certificates and reports for travel and insurance, in several languages."
+      },
+      {
+        "t": "Care for the whole family",
+        "d": "Pediatrics, family medicine and pregnancy care in one place."
+      }
+    ],
+    "findTitle": "How to find us",
+    "findText": "We are in the east of Bishkek, in the Tunguch microdistrict near Ayu Grand and Ala-Too University."
+  },
+  "orgPage": {
+    "eyebrow": "For organisations",
+    "title": "Health checks for <em>your people.</em>",
+    "lead": "We work with schools, universities, companies and embassies on regular check-ups for staff and students.",
+    "offers": [
+      {
+        "t": "Yearly staff check-ups",
+        "d": "Consultation, lab tests and EKG for your team, planned around your schedule.",
+        "tab": "Companies",
+        "items": [
+          "Doctor's consultation",
+          "Lab tests at Express Lab",
+          "EKG"
+        ],
+        "chip": "Around your schedule"
+      },
+      {
+        "t": "Offers for students",
+        "d": "Special conditions for schools and universities and their students.",
+        "tab": "Students",
+        "items": [
+          "Check-up at the start of the year",
+          "Certificates for studies and sports",
+          "Special conditions for students"
+        ],
+        "chip": "Schools & universities"
+      },
+      {
+        "t": "Embassies and international teams",
+        "d": "Care in English and other languages, documents for travel and insurance.",
+        "tab": "Embassies",
+        "items": [
+          "Doctors who speak English, German, French and Chinese",
+          "Documents for travel and insurance",
+          "One contact for the whole team"
+        ],
+        "chip": "EN · DE · FR · 中文"
+      }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      {
+        "t": "Write to us",
+        "d": "Tell us about your organisation and how many people need check-ups."
+      },
+      {
+        "t": "We agree a plan",
+        "d": "Together we choose the examinations, dates and conditions."
+      },
+      {
+        "t": "Your people come in",
+        "d": "Staff or students visit the clinic at the agreed times."
+      }
+    ],
+    "ctaTitle": "Let's talk about your team",
+    "ctaText": "Write to us on WhatsApp and we will send you our offer.",
+    "ctaButton": "Write on WhatsApp",
+    "partners": {
+      "eyebrow": "Partners",
+      "title": "Organisations <em>we work with.</em>",
+      "lead": "Universities, laboratories, kindergartens, schools and hospitals that care for people together with MercyMed.",
+      "status": {
+        "partner": "Partner",
+        "toConfirm": "Details to be confirmed",
+        "example": "Example · not confirmed",
+        "placeholder": "Placeholder"
+      },
+      "note": "Organisations marked \"Example\" or \"Placeholder\" show the kind of partners MercyMed works with; they are not confirmed partners. Logos belong to their owners.",
+      "visit": "Website",
+      "kind": {
+        "university": "University",
+        "lab": "Laboratory",
+        "kindergarten": "Kindergarten",
+        "school": "School",
+        "hospital": "Hospital",
+        "company": "Company",
+        "embassy": "Embassy"
+      },
+      "slotTitle": "Your organisation here",
+      "slotText": "Check-ups for staff, students or children, planned around your schedule.",
+      "slotButton": "Become a partner"
+    },
+    "checkPhotoAlt": "A doctor in a white coat talks with a patient during a check-up.",
+    "ddCheckups": "Check-ups for your team",
+    "ddPartners": "Partner organisations",
+    "passTag": "Yearly",
+    "passWhenLabel": "When",
+    "passWhen": "Around your schedule",
+    "passItems": [
+      "Doctor's consultation",
+      "Lab tests",
+      "EKG"
+    ],
+    "deckHint": "Tap a card to see the next offer",
+    "deckDays": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+    ],
+    "deckSticky": "Back to school",
+    "deckPassport": "International"
+  },
+  "mobilePage": {
+    "eyebrow": "Mobile clinics",
+    "title": "Medicine that <em>travels.</em>",
+    "lead": "MercyMed began with mobile clinics more than ten years ago, and they are still the heart of our work.",
+    "story": "Our team drives out to villages in every region of Kyrgyzstan where medical care is hard to reach. We stay for one day or for a whole week, give consultations and medicines and recommend next steps. The clinic in Bishkek lets us do this with a steady team, our own medical licence and a place where patients can come for follow-up.",
+    "howTitle": "How a trip works",
+    "how": [
+      {
+        "t": "A village invites us",
+        "d": "A health centre or a local community asks us to come and prepares a place for the clinic."
+      },
+      {
+        "t": "The team travels",
+        "d": "Usually four or five doctors, a nurse, a receptionist and someone for the pharmacy, with medicines and tests."
+      },
+      {
+        "t": "We see patients",
+        "d": "Consultations, medicines and recommendations, for one day or several."
+      }
+    ],
+    "map": {
+      "title": "Where our mobile clinics go",
+      "sub": "Visiting villages across Kyrgyzstan",
+      "clinic": "MercyMed clinic, Bishkek",
+      "trips": "Selected mobile clinic trips",
+      "bishkek": "Bishkek",
+      "regions": {
+        "talas": "Talas",
+        "issykkul": "Issyk-Kul region",
+        "naryn": "Naryn",
+        "jalalabad": "Jalal-Abad",
+        "osh": "Osh",
+        "batken": "Batken"
+      },
+      "visited": "Regions we visit"
+    },
+    "homeVisitAlt": "A doctor checks an older man's blood pressure at his home.",
+    "homeVisitCaption": "Care that comes to your home.",
+    "photoCaption": "A MercyMed mobile clinic in the regions.",
+    "inviteTitle": "Invite us to your village",
+    "inviteText": "If your community needs medical care, write to us. We plan trips together with local partners.",
+    "inviteButton": "Write on WhatsApp"
+  },
+  "eduPage": {
+    "eyebrow": "Medical education",
+    "title": "A clinic where <em>doctors learn.</em>",
+    "lead": "Training is one of the reasons MercyMed exists. Local and international doctors learn from each other every day.",
+    "items": [
+      {
+        "t": "Medical students",
+        "d": "Students have joined us for several weeks to learn in a real outpatient clinic."
+      },
+      {
+        "t": "Residents",
+        "d": "We would like to train resident doctors. Contact us if you are interested."
+      },
+      {
+        "t": "Our own doctors",
+        "d": "Our team trains together in evidence-based medicine."
+      }
+    ],
+    "ebmTitle": "What is evidence-based medicine?",
+    "ebmText": "Our decisions are based on current research and international experience, not only on \"the way it has always been done\". That also means we avoid tests and medicines that do not really help, so patients do not pay for what they do not need.",
+    "ctaTitle": "Want to learn with us?",
+    "ctaText": "Write to us about placements for students and residents."
+  },
+  "aboutPage": {
+    "eyebrow": "About MercyMed",
+    "title": "Care for the <em>whole family.</em>",
+    "lead": "A private medical centre in Bishkek with local and international doctors, evidence-based medicine and a charitable heart.",
+    "storyTitle": "From village trips <em>to a clinic for the whole family.</em>",
+    "story": [
+      {
+        "when": "More than ten years ago",
+        "title": "Mobile clinics in the villages",
+        "text": "MercyMed began more than ten years ago, when our chief doctor Jonathan and our director Mahabat, a Kyrgyz nurse, started mobile clinics in villages across Kyrgyzstan."
+      },
+      {
+        "when": "October 2023",
+        "title": "The clinic opens in Bishkek",
+        "text": "In October 2023 we opened the clinic in Bishkek: a place for patients to come back for follow-up, a steady team for the mobile clinics, and our own medical licence."
+      },
+      {
+        "when": "Today",
+        "title": "Care for the whole family",
+        "text": "Today we are an outpatient clinic for the whole family, from pregnancy to babies, children, teenagers and adults."
+      }
+    ],
+    "missionLabel": "Mission",
+    "mission": "To improve the quality of life of our patients through competent, compassionate and comprehensive medical care.",
+    "visionLabel": "Vision",
+    "vision": "To change the way healthcare is delivered in Kyrgyzstan through a holistic approach to body and spirit.",
+    "valuesLabel": "Values",
+    "values": "Compassion, holistic care, integrity, trust, sustainability.",
+    "ebmTitle": "Evidence-based medicine",
+    "leadersTitle": "Who leads MercyMed",
+    "storyEyebrow": "Our story",
+    "ebmPoints": [
+      {
+        "t": "Based on research",
+        "d": "Decisions follow current research and international experience."
+      },
+      {
+        "t": "Nothing unnecessary",
+        "d": "No tests or medicines that do not really help."
+      },
+      {
+        "t": "Doctors who keep learning",
+        "d": "Local and international doctors learn from each other every day."
+      }
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "Contact",
+    "title": "Come and <em>see us.</em>",
+    "lead": "Write, call or visit us in Tunguch, near Ayu Grand.",
+    "channels": "Our channels"
+  },
+  "bookPage": {
+    "eyebrow": "Book",
+    "title": "Book an <em>appointment.</em>",
+    "lead": "Four fields, one minute. Reception confirms your exact time on WhatsApp."
+  },
+  "vis": {
+    "who": {
+      "title": "Who speaks it",
+      "all": "All languages",
+      "count": "{n} in our team",
+      "hint": "Tap a language to see who speaks it.",
+      "spotAll": "one team",
+      "speak": "Speaks it:"
+    },
+    "pyramid": {
+      "title": "How strong is the evidence?",
+      "up": "Stronger evidence",
+      "levels": [
+        "Systematic reviews",
+        "Randomised trials",
+        "Cohort studies",
+        "Case reports",
+        "Expert opinion"
+      ]
+    },
+    "services": "services in one clinic",
+    "team": {
+      "specialists": "specialists",
+      "languages": "languages"
+    },
+    "steps": [
+      {
+        "t": "Fill in the form",
+        "d": "Name, date of birth, phone"
+      },
+      {
+        "t": "WhatsApp opens",
+        "d": "Your message is ready to send"
+      },
+      {
+        "t": "We confirm the time",
+        "d": "Reception replies with your appointment"
+      }
+    ],
+    "map": {
+      "label": "MercyMed · Tunguch, near Ayu Grand",
+      "title": "MercyMed on the map"
+    },
+    "mosaic": {
+      "clinic": "Our clinic in Bishkek",
+      "mobile": "Mobile clinics"
+    },
+    "bento": {
+      "inClinic": "In our clinic, after a consultation"
+    }
+  }
+}

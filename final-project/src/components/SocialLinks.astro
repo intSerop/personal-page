@@ -1,0 +1,26 @@
+---
+import { useT, loc, type Lang } from '../i18n';
+import { site, whatsappUrl } from '../lib/content';
+import Icon from './Icon.astro';
+type Id = 'instagram' | 'whatsapp' | 'phone' | 'map';
+interface Props { lang: Lang; only?: Id[] }
+const { lang, only } = Astro.props;
+const t = useT(lang);
+const items = [
+  { id: 'instagram', href: site.instagramUrl, name: t.common.instagram, sub: t.social.igSub, icon: 'instagram', ext: true },
+  { id: 'whatsapp', href: whatsappUrl(), name: t.common.whatsapp, sub: t.social.waSub, icon: 'whatsapp', ext: true },
+  { id: 'phone', href: site.phoneHref, name: t.common.callReception, sub: site.phoneDisplay, icon: 'phone', ext: false },
+  { id: 'map', href: site.map2gisUrl, name: t.common.map, sub: loc(site.address, lang), icon: 'map-pin', ext: true },
+].filter((i) => i.href && (!only || only.includes(i.id as Id)));
+---
+<div class="mm-social">
+  {items.map((i) => (
+    <a class="mm-social__link" href={i.href} target={i.ext ? '_blank' : undefined} rel={i.ext ? 'noopener' : undefined}>
+      {i.id === 'map'
+        ? <img class="mm-social__tile mm-social__tile--map" src="/images/brands/2gis.svg" alt="" width="44" height="44" />
+        : <span class={`mm-social__tile mm-social__tile--${i.id}`}><Icon name={i.icon} /></span>}
+      <span class="mm-social__main"><span class="mm-social__name">{i.name}</span><span class="mm-social__sub">{i.sub}</span></span>
+      <Icon name="arrow-right" />
+    </a>
+  ))}
+</div>

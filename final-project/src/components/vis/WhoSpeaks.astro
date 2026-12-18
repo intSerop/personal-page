@@ -1,0 +1,76 @@
+---
+// International: pick a language, see who on the team speaks it. Data: team.json.
+import { useT, spokenName, spokenHello, spokenCode, type Lang } from '../../i18n';
+import SectionHead from '../SectionHead.astro';
+import Icon from '../Icon.astro';
+import { team, withPhoto, teamLanguages, initials } from '../../lib/content';
+interface Props { lang: Lang; title: string; lead: string }
+const { lang, title, lead } = Astro.props;
+const v = useT(lang).vis;
+const t = v.who;
+// Every language someone on the team speaks, local ones first
+const order = ['ky', 'ru', 'en', 'zh', 'de', 'fr'];
+const langs: [string, string, string][] = [...teamLanguages]
+  .sort((a, b) => (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99))
+  .map((c) => [c, spokenName[c] ?? c.toUpperCase(), spokenHello[c] ?? '']);
+const allLangs = teamLanguages.length;
+---
+<div class="mm-who" data-who data-count={t.count} data-all-hi={`${allLangs} ${v.team.languages}`} data-all-sub={t.spotAll}>
+  <div class="mm-who__left">
+    <SectionHead title={title} lead={lead} />
+    <div class="mm-who__chips" role="group" aria-label={t.title}>
+      <button type="button" class="mm-who__chip" aria-pressed="true" data-l="all">{t.all}</button>
+      {langs.map(([code, name, hi]) => <button type="button" class="mm-who__chip" aria-pressed="false" data-l={code} data-hi={hi} data-name={name} lang={code}>{name}</button>)}
+    </div>
+    <div class="mm-who__spot" aria-live="polite">
+      <span class="mm-who__spot-icon" aria-hidden="true"><Icon name="message-circle" /></span>
+      <span class="mm-who__spot-hi" data-spot-hi>{allLangs} {v.team.languages}</span>
+      <span class="mm-who__spot-sub" data-spot-sub>{t.spotAll}</span>
+      <span class="mm-who__spot-faces" data-spot-faces aria-hidden="true">{withPhoto.map((p) => <img src={p.photo} alt="" width="56" height="56" loading="lazy">)}</span>
+      <span class="mm-who__spot-names"><b>{t.speak}</b> <span data-spot-names>{team.map((p) => p.short).join(', ')}</span></span>
+    </div>
+  </div>
+  <div class="mm-who__card">
+    <p class="mm-who__head"><strong>{t.title}</strong><span data-who-count>{t.count.replace('{n}', String(team.length))}</span></p>
+    <ul class="mm-who__grid">
+      {team.map((p) => (
+        <li class="mm-who__person" data-langs={p.languages.join(' ')} data-name={p.short}>
+          {p.photo ? <img src={p.photo} alt="" width="96" height="96" loading="lazy"> : <span class="mm-who__init">{initials(p.name)}</span>}
+          <span class="mm-who__nm">{p.short}</span>
+          <span class="mm-who__codes">{p.languages.map((c) => spokenCode[c] ?? c.toUpperCase()).join(' · ')}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mm-who__hint">{t.hint}</p>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLElement>('[data-who]').forEach((root) => {
+      const chips = root.querySelectorAll<HTMLButtonElement>('.mm-who__chip');
+      const people = root.querySelectorAll<HTMLElement>('.mm-who__person');
+      const out = root.querySelector('[data-who-count]');
+      const hi = root.querySelector<HTMLElement>('[data-spot-hi]');
+      const sub = root.querySelector<HTMLElement>('[data-spot-sub]');
+      const names = root.querySelector<HTMLElement>('[data-spot-names]');
+      const spot = root.querySelector<HTMLElement>('.mm-who__spot');
+      const faces = root.querySelector<HTMLElement>('[data-spot-faces]');
+      const pick = (chip: HTMLButtonElement) => {
+        const l = chip.dataset.l ?? 'all';
+        const who: string[] = [];
+        const srcs: string[] = [];
+        people.forEach((p) => { const on = l === 'all' || (p.dataset.langs ?? '').split(' ').includes(l); p.classList.toggle('is-off', !on); if (on) { who.push(p.dataset.name ?? ''); const im = p.querySelector('img'); if (im) srcs.push(im.getAttribute('src') ?? ''); } });
+        if (faces) faces.replaceChildren(...srcs.map((src, i) => { const im = document.createElement('img'); im.src = src; im.alt = ''; im.style.setProperty('--i', String(i)); return im; }));
+        chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+        if (out) out.textContent = (root.dataset.count ?? '{n}').replace('{n}', String(who.length));
+        if (hi) { hi.textContent = l === 'all' ? (root.dataset.allHi ?? '') : (chip.dataset.hi ?? ''); hi.lang = l === 'all' ? '' : l; }
+        if (sub) sub.textContent = l === 'all' ? (root.dataset.allSub ?? '') : (chip.dataset.name ?? '');
+        if (names) names.textContent = who.join(', ');
+        spot?.classList.remove('is-new'); void spot?.offsetWidth; spot?.classList.add('is-new');
+      };
+      chips.forEach((c) => c.addEventListener('click', () => pick(c)));
+      chips.forEach((c) => c.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) pick(c); }));
+    });
+  });
+</script>

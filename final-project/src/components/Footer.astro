@@ -1,0 +1,50 @@
+---
+import { href, useT, loc, type Lang } from '../i18n';
+import { site, whatsappUrl } from '../lib/content';
+import LangSwitch from './LangSwitch.astro';
+interface Props { lang: Lang; page: string }
+const { lang, page } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+---
+<footer class="mm-footer">
+  <div class="mm-band" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="mm-container">
+    <div class="mm-footer__grid">
+      <div class="mm-footer__brand">
+        <img src="/images/logo/mercymed-logo-horizontal.svg" alt="MercyMed" width="186" height="58" loading="lazy">
+        <p>{t.footer.tagline}<br>{loc(site.address, lang)}</p>
+      </div>
+      <div>
+        <p class="mm-footer__title">{t.footer.patients}</p>
+        <ul>
+          <li><a href={href(lang, 'services')}>{t.nav.services}</a></li>
+          <li><a href={href(lang, 'doctors')}>{t.nav.doctors}</a></li>
+          <li><a href={href(lang, 'book')}>{t.nav.book}</a></li>
+          <li><a href={href(lang, 'international')}>{t.nav.international}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mm-footer__title">{t.footer.clinic}</p>
+        <ul>
+          <li><a href={href(lang, 'about')}>{t.nav.about}</a></li>
+          <li><a href={href(lang, 'mobile-clinics')}>{t.nav.mobile}</a></li>
+          <li><a href={href(lang, 'education')}>{t.nav.education}</a></li>
+          <li><a href={href(lang, 'organisations')}>{t.nav.organisations}</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="mm-footer__title">{t.footer.contact}</p>
+        <ul>
+          {site.instagramUrl && <li><a href={site.instagramUrl} target="_blank" rel="noopener">Instagram</a></li>}
+          <li><a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></li>
+          {site.phoneHref && <li><a href={site.phoneHref}>{site.phoneDisplay}</a></li>}
+          {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+          {site.map2gisUrl && <li><a href={site.map2gisUrl} target="_blank" rel="noopener">{t.common.map}</a></li>}
+          <li><a href={href(lang, 'contact')}>{t.nav.contact}</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="mm-footer__legal"><span>© {year} {t.footer.rights}</span><LangSwitch lang={lang} page={page} /></div>
+  </div>
+</footer>

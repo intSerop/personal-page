@@ -1,0 +1,47 @@
+---
+// International: doctors saying hello in the languages they speak, drawn as Instagram direct messages
+// (grey received bubbles, grouped corners, small avatar on the last bubble, sender name above). They arrive one by one.
+// The three people are chosen from the team so that together they cover the most languages.
+import { withPhoto, type Person } from '../../lib/content';
+import { spokenHello } from '../../i18n';
+
+const picked: { p: Person; langs: string[] }[] = [];
+const covered = new Set<string>();
+for (let k = 0; k < 3; k++) {
+  const best = withPhoto
+    .filter((p) => !picked.some((x) => x.p === p))
+    .map((p) => ({ p, langs: p.languages.filter((l) => !covered.has(l) && spokenHello[l]) }))
+    .sort((a, b) => b.langs.length - a.langs.length)[0];
+  if (!best || !best.langs.length) break;
+  best.langs.forEach((l) => covered.add(l));
+  picked.push(best);
+}
+// Slots on the stage: a (big, three messages), c (two), b (one)
+const bySize = [...picked].sort((a, b) => b.langs.length - a.langs.length);
+const slots = ['a', 'c', 'b'];
+const caps: Record<string, number> = { a: 3, c: 2, b: 1 };
+const docs = bySize.map((x, i) => ({ p: x.p, cls: slots[i], msgs: x.langs.slice(0, caps[slots[i]]).map((l) => [spokenHello[l], l]) }));
+const order = ['a0', 'b0', 'c0', 'a1', 'c1', 'a2'];
+---
+{docs.length > 0 && (
+  <div class="mm-greet" aria-hidden="true">
+    <span class="mm-greet__bg"></span>
+    {docs.map(({ p, cls }) => (
+      <div class={`mm-greet__doc mm-greet__doc--${cls}`}>
+        <img src={p.photo} alt="" width="240" height="240">
+        <span class="mm-greet__name">{p.short}</span>
+      </div>
+    ))}
+    {docs.map(({ p, cls, msgs }) => (
+      <div class={`mm-dm mm-dm--${cls}`}>
+        <span class="mm-dm__sender" style={`--d:${Math.max(order.indexOf(cls + '0'), 0) * 0.7}s`}>{p.short}</span>
+        {msgs.map(([text, l], i) => (
+          <span class={`mm-dm__row${i === msgs.length - 1 ? ' is-last' : ''}`} style={`--d:${Math.max(order.indexOf(cls + i), 0) * 0.7}s`}>
+            <span class="mm-dm__ava">{i === msgs.length - 1 && <img src={p.photo} alt="" />}</span>
+            <span class={`mm-dm__bubble${msgs.length > 1 ? (i === 0 ? ' is-first' : i === msgs.length - 1 ? ' is-end' : ' is-mid') : ''}`} lang={l}>{text}</span>
+          </span>
+        ))}
+      </div>
+    ))}
+  </div>
+)}

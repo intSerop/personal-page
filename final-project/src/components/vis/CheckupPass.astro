@@ -1,0 +1,35 @@
+---
+// Organisations: the offers as passes stacked like cards in Apple Wallet. The front pass is the yearly staff check-up
+// with what it includes; the two behind are the other offers. Text comes from the page copy (admin panel: Texts).
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = useT(lang).orgPage;
+const [main, ...rest] = p.offers;
+// A fixed pattern of squares that reads as a code on a pass (decoration only)
+const cells = Array.from({ length: 49 }, (_, i) => ((i * 7919) % 11) % 3 !== 0 || [0, 6, 42, 48, 8, 12, 36, 40].includes(i));
+---
+<div class="mm-pass" aria-hidden="true">
+  {rest.slice(0, 2).reverse().map((o, i) => (
+    <div class={`mm-pass__card mm-pass__card--back mm-pass__card--back-${2 - i}`}>
+      <div class="mm-pass__top"><img src="/images/logo/mercymed-emblem.svg" alt="" width="28" height="31"><strong>{o.t}</strong></div>
+    </div>
+  ))}
+  {main && (
+    <div class="mm-pass__card mm-pass__card--front mm-panel">
+      <div class="mm-pass__top">
+        <span class="mm-pass__logo"><img src="/images/logo/mercymed-emblem.svg" alt="" width="28" height="31"></span>
+        <span class="mm-pass__brand">MercyMed</span>
+        <span class="mm-pass__tag">{p.passTag}</span>
+      </div>
+      <p class="mm-pass__title">{main.t}</p>
+      <ul class="mm-pass__list">
+        {p.passItems.map((x) => <li><span class="mm-pass__tick"></span>{x}</li>)}
+      </ul>
+      <div class="mm-pass__foot">
+        <span><small>{p.passWhenLabel}</small>{p.passWhen}</span>
+        <span class="mm-pass__code">{cells.map((on) => <i class={on ? 'is-on' : undefined}></i>)}</span>
+      </div>
+    </div>
+  )}
+</div>

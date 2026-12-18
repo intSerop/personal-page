@@ -1,0 +1,26 @@
+---
+// The admin panel (in Russian, for clinic staff). The page itself is static; it talks to /api/admin/*.
+import '../../styles/tokens.css';
+import '../../styles/mm.css';
+import '../../styles/site.css';
+import '../../styles/ambient.css';
+import '../../styles/pages.css';
+import '../../admin/ui/admin.css';
+import AdminApp from '../../admin/ui/AdminApp';
+---
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5f5f7">
+  <title>Админ-панель · MercyMed</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="adm-body no-bookbar">
+  <AdminApp client:only="react" />
+  <noscript><p style="padding:24px">Для админ-панели нужен включённый JavaScript.</p></noscript>
+</body>
+</html>

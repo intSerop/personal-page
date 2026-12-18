@@ -1,0 +1,113 @@
+{
+  "_readme": "Partner organisations on the For organisations page, in this order. The admin panel (/admin/) edits this file. status: 'partner' (confirmed), 'toConfirm' (details still being agreed), 'example' (shown as an example, not a confirmed partner) or 'placeholder'. kind: university, lab, kindergarten, school, hospital, company or embassy. emblem: the logo (a file in public/images/partners or a web address). 'hidden' keeps it here without showing it.",
+  "partners": [
+    {
+      "slug": "express-lab",
+      "kind": "lab",
+      "status": "partner",
+      "name": {
+        "en": "Express Lab",
+        "ru": "Express Lab (Экспресс Плюс)",
+        "ky": "Express Lab (Экспресс Плюс)"
+      },
+      "about": {
+        "en": "The laboratory inside our clinic: tests on the spot, 30% off for MercyMed patients after a consultation.",
+        "ru": "Лаборатория внутри нашей клиники: анализы на месте и скидка 30% для пациентов MercyMed после консультации.",
+        "ky": "Клиниканын ичиндеги лаборатория: анализдер ошол жерде, консультациядан кийин MercyMed бейтаптарына 30% арзандатуу."
+      },
+      "url": "https://expresslab.kg/",
+      "emblem": "https://expresslab.kg/img/favicon.png",
+      "hidden": false
+    },
+    {
+      "slug": "auca",
+      "kind": "university",
+      "status": "toConfirm",
+      "name": {
+        "en": "American University of Central Asia",
+        "ru": "Американский университет в Центральной Азии",
+        "ky": "Борбордук Азиядагы Америка университети"
+      },
+      "short": "AUCA",
+      "about": {
+        "en": "University in Bishkek. The partnership details are being agreed with MercyMed.",
+        "ru": "Университет в Бишкеке. Детали партнёрства согласовываются с MercyMed.",
+        "ky": "Бишкектеги университет. Өнөктөштүктүн чоо-жайы MercyMed менен макулдашылууда."
+      },
+      "url": "https://auca.kg/",
+      "emblem": "https://www.auca.kg/apple-touch-icon.png",
+      "hidden": false
+    },
+    {
+      "slug": "kgma",
+      "kind": "university",
+      "status": "example",
+      "name": {
+        "en": "Kyrgyz State Medical Academy",
+        "ru": "Кыргызская государственная медицинская академия",
+        "ky": "Кыргыз мамлекеттик медициналык академиясы"
+      },
+      "short": "KSMA",
+      "about": {
+        "en": "Example: placements for medical students and residents at the clinic.",
+        "ru": "Пример: практика студентов-медиков и ординаторов в клинике.",
+        "ky": "Мисал: медициналык студенттер жана ординаторлор үчүн клиникада практика."
+      },
+      "url": "https://kgma.kg/",
+      "emblem": "https://kgma.kg/images/icons/kgma_logo.png?v=2",
+      "hidden": false
+    },
+    {
+      "slug": "bis",
+      "kind": "school",
+      "status": "example",
+      "name": {
+        "en": "Bishkek International School",
+        "ru": "Bishkek International School",
+        "ky": "Bishkek International School"
+      },
+      "about": {
+        "en": "Example: health checks for pupils before the school year and sports.",
+        "ru": "Пример: медосмотры учеников перед учебным годом и спортом.",
+        "ky": "Мисал: окуу жылы жана спорт алдында окуучуларды медициналык текшерүү."
+      },
+      "url": "https://www.bis.kg/",
+      "emblem": "https://www.bis.kg/school/wp-content/uploads/2019/08/1BIS-logo.png",
+      "hidden": false
+    },
+    {
+      "slug": "neomed",
+      "kind": "hospital",
+      "status": "example",
+      "name": {
+        "en": "Neomed medical centre",
+        "ru": "Медицинский центр Neomed",
+        "ky": "Neomed медициналык борбору"
+      },
+      "about": {
+        "en": "Example: referrals for tests and inpatient treatment that a family clinic does not do.",
+        "ru": "Пример: направления на обследования и стационарное лечение, которых нет в семейной клинике.",
+        "ky": "Мисал: үй-бүлөлүк клиникада жок текшерүүлөргө жана стационардык дарылоого жолдомо."
+      },
+      "url": "https://neomed.kg/",
+      "emblem": "https://neomed.kg/wp-content/themes/gtm/images/logo.svg",
+      "hidden": false
+    },
+    {
+      "slug": "kindergarten",
+      "kind": "kindergarten",
+      "status": "placeholder",
+      "name": {
+        "en": "Kindergarten in Bishkek",
+        "ru": "Детский сад в Бишкеке",
+        "ky": "Бишкектеги бала бакча"
+      },
+      "about": {
+        "en": "Example: regular check-ups for children and advice for parents and staff.",
+        "ru": "Пример: регулярные осмотры детей и консультации для родителей и воспитателей.",
+        "ky": "Мисал: балдарды үзгүлтүксүз текшерүү жана ата-энелерге, тарбиячыларга кеңеш."
+      },
+      "hidden": false
+    }
+  ]
+}

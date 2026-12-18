@@ -1,0 +1,624 @@
+{
+  "_readme": "All services, grouped. The admin panel (/admin/) edits this file. 'featured' (1, 2, 3...) puts a service in Most asked for, in that order; the first three also appear on the home page. 'doctors' lists the team members (slugs from team.json) who provide it. 'price' is optional text per language. 'photo' is a path under public/images; without one, 'art' draws a brand illustration (bg: brand, dark, yellow or orange; main and extra: icon names). 'hidden' keeps a service here without showing it.",
+  "groups": [
+    {
+      "id": "consultations",
+      "name": {
+        "en": "Consultations",
+        "ru": "Консультации",
+        "ky": "Консультациялар"
+      }
+    },
+    {
+      "id": "checkups",
+      "name": {
+        "en": "Check-ups",
+        "ru": "Профилактические осмотры",
+        "ky": "Алдын алуу текшерүүлөрү"
+      }
+    },
+    {
+      "id": "diagnostics",
+      "name": {
+        "en": "Diagnostics",
+        "ru": "Диагностика",
+        "ky": "Диагностика"
+      }
+    },
+    {
+      "id": "lab",
+      "name": {
+        "en": "Laboratory",
+        "ru": "Лаборатория",
+        "ky": "Лаборатория"
+      }
+    },
+    {
+      "id": "pregnancy",
+      "name": {
+        "en": "Pregnancy",
+        "ru": "Беременность",
+        "ky": "Кош бойлуулук"
+      }
+    },
+    {
+      "id": "documents",
+      "name": {
+        "en": "Documents",
+        "ru": "Документы",
+        "ky": "Документтер"
+      }
+    }
+  ],
+  "services": [
+    {
+      "slug": "pediatrics",
+      "group": "consultations",
+      "featured": 1,
+      "photo": "https://images.unsplash.com/photo-1758691462322-be12d399df01?auto=format&fit=crop&q=80&w=1400",
+      "name": {
+        "en": "Pediatrics",
+        "ru": "Педиатрия",
+        "ky": "Педиатрия"
+      },
+      "desc": {
+        "en": "Babies, children and teenagers, from check-ups to illness.",
+        "ru": "Малыши, дети и подростки: от осмотров до лечения.",
+        "ky": "Ымыркайлар, балдар жана өспүрүмдөр: текшерүүдөн дарылоого чейин."
+      },
+      "art": {
+        "bg": "yellow",
+        "main": "baby",
+        "extra": [
+          "thermometer",
+          "bandage"
+        ]
+      },
+      "doctors": [
+        "nancy-yau",
+        "lukas-meyer-landholt",
+        "irina-pak",
+        "nabat-gasimova",
+        "jonathan-williams"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Our paediatricians see children from the first weeks of life to 18. A visit covers anything from a fever or a rash to sleep, feeding and growth questions. The doctor explains what is going on in plain words and only orders tests the child actually needs.",
+        "ru": "Наши педиатры принимают детей с первых недель жизни до 18 лет. С чем угодно: температура, сыпь, кашель, вопросы сна, питания и роста. Врач спокойно объяснит, что происходит, и назначит только те анализы, которые действительно нужны.",
+        "ky": "Биздин педиатрлар балдарды төрөлгөндөн 18 жашка чейин кабыл алышат. Ысытма, исиркек, жөтөл, уйку, тамактануу жана өсүү боюнча суроолор менен келсеңиз болот. Дарыгер эмне болуп жатканын жөнөкөй тил менен түшүндүрөт жана чындап керек анализдерди гана жазат."
+      },
+      "includes": {
+        "en": "Talk about symptoms, history and your questions\nFull examination of the child\nA clear plan: treatment, tests if needed, when to come back\nFollow-up questions answered on WhatsApp",
+        "ru": "Разговор о жалобах, истории и ваших вопросах\nПолный осмотр ребёнка\nПонятный план: лечение, анализы при необходимости, когда прийти снова\nОтветы на вопросы после приёма в WhatsApp",
+        "ky": "Даттануулар, тарых жана сиздин суроолоруңуз тууралуу сүйлөшүү\nБаланы толук текшерүү\nТүшүнүктүү план: дарылоо, керек болсо анализдер, кайра качан келүү\nКабыл алуудан кийинки суроолорго WhatsAppта жооп"
+      },
+      "credit": "Photo: Vitaly Gariev / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/boy-in-doctors-coat-listens-to-teddy-bear-zzUkskBxJMM"
+    },
+    {
+      "slug": "family-medicine",
+      "group": "consultations",
+      "featured": 2,
+      "photo": "https://images.unsplash.com/photo-1757926068119-b2001d25dc9a?auto=format&fit=crop&q=80&w=1400",
+      "name": {
+        "en": "Family medicine",
+        "ru": "Семейная медицина",
+        "ky": "Үй-бүлөлүк медицина"
+      },
+      "desc": {
+        "en": "Adults of every age, and the whole family in one place.",
+        "ru": "Взрослые любого возраста и вся семья в одном месте.",
+        "ky": "Ар кандай курактагы чоңдор жана бүт үй-бүлө бир жерде."
+      },
+      "art": {
+        "bg": "brand",
+        "main": "users",
+        "extra": [
+          "stethoscope",
+          "heart-pulse"
+        ]
+      },
+      "doctors": [
+        "irina-pak",
+        "nasyikat-dononbaeva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "A family doctor looks after adults of any age and can see the whole family in one place. Come with a new complaint, a long-term condition, or for a check that everything is fine. If you need a specialist, the doctor tells you who and why.",
+        "ru": "Семейный врач ведёт взрослых любого возраста и может принимать всю семью в одном месте. Приходите с новой жалобой, хроническим заболеванием или просто проверить, что всё в порядке. Если нужен узкий специалист, врач скажет, к кому и зачем.",
+        "ky": "Үй-бүлөлүк дарыгер ар кандай курактагы чоңдорду кабыл алат жана бүт үй-бүлөнү бир жерде карай алат. Жаңы даттануу, өнөкөт оору менен же баары жайындабы деп текшерүү үчүн келиңиз. Тар адис керек болсо, дарыгер кимге жана эмне үчүн экенин айтат."
+      },
+      "includes": {
+        "en": "Consultation and examination\nReview of earlier results and medicines\nTests or referrals only when needed\nA written plan you can take home",
+        "ru": "Консультация и осмотр\nРазбор прошлых анализов и лекарств\nАнализы и направления только при необходимости\nПисьменный план, который можно забрать с собой",
+        "ky": "Консультация жана текшерүү\nМурунку анализдерди жана дарыларды карап чыгуу\nАнализдер жана жолдомолор керек болгондо гана\nУйга алып кете турган жазуу түрүндөгү план"
+      },
+      "credit": "Photo: Luc Gassmann / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/a-happy-family-with-a-baby-on-a-couch-zDqzhbjtrO0"
+    },
+    {
+      "slug": "gynecology",
+      "group": "consultations",
+      "featured": 3,
+      "photo": "https://images.unsplash.com/photo-1590781829813-d54dcd4eef49?auto=format&fit=crop&q=80&w=1400",
+      "name": {
+        "en": "Gynecology",
+        "ru": "Гинекология",
+        "ky": "Гинекология"
+      },
+      "desc": {
+        "en": "Women's health, check-ups and pregnancy care.",
+        "ru": "Женское здоровье, осмотры и ведение беременности.",
+        "ky": "Аялдардын ден соолугу, текшерүү жана кош бойлуулук."
+      },
+      "art": {
+        "bg": "dark",
+        "main": "hand-heart",
+        "extra": [
+          "heart-pulse",
+          "stethoscope"
+        ]
+      },
+      "doctors": [
+        "simbat-sadyrbaeva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "A gynaecologist for women's health at every age: routine check-ups, cycle problems, contraception, planning a pregnancy and looking after you while you are pregnant. Appointments are calm and private, and the doctor explains every step before it happens.",
+        "ru": "Гинеколог для женского здоровья в любом возрасте: плановые осмотры, нарушения цикла, контрацепция, планирование и ведение беременности. Приём спокойный и конфиденциальный, врач заранее объясняет каждый шаг.",
+        "ky": "Ар кандай курактагы аялдардын ден соолугу үчүн гинеколог: пландуу текшерүү, цикл бузулушу, контрацепция, кош бойлуулукту пландоо жана көзөмөлдөө. Кабыл алуу тынч жана купуя, дарыгер ар бир кадамды алдын ала түшүндүрөт."
+      },
+      "includes": {
+        "en": "Consultation and gynaecological examination\nUltrasound or lab tests if needed, in the same clinic\nPregnancy planning and pregnancy care\nAdvice on contraception",
+        "ru": "Консультация и гинекологический осмотр\nУЗИ или анализы при необходимости, в той же клинике\nПланирование и ведение беременности\nПодбор контрацепции",
+        "ky": "Консультация жана гинекологиялык текшерүү\nКерек болсо УЗИ же анализдер, ошол эле клиникада\nКош бойлуулукту пландоо жана көзөмөлдөө\nКонтрацепция боюнча кеңеш"
+      },
+      "credit": "Photo: Jonathan Borba / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/person-in-white-pants-showing-left-hand-GGE642PaQtA"
+    },
+    {
+      "slug": "pulmonology",
+      "group": "consultations",
+      "photo": "team/nasyikat-dononbaeva.jpg",
+      "name": {
+        "en": "Pulmonology",
+        "ru": "Пульмонология",
+        "ky": "Пульмонология"
+      },
+      "desc": {
+        "en": "Coughs, asthma and other lung conditions in adults.",
+        "ru": "Кашель, астма и другие заболевания лёгких у взрослых.",
+        "ky": "Чоңдордогу жөтөл, астма жана башка өпкө оорулары."
+      },
+      "doctors": [
+        "nasyikat-dononbaeva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "For adults with a cough that will not go away, shortness of breath, asthma, bronchitis or other lung conditions. The doctor listens to your lungs, looks at earlier results and sets up treatment you can follow at home.",
+        "ru": "Для взрослых с затяжным кашлем, одышкой, астмой, бронхитом и другими заболеваниями лёгких. Врач послушает лёгкие, посмотрит прошлые результаты и подберёт лечение, которое удобно соблюдать дома.",
+        "ky": "Узак жөтөл, демигүү, астма, бронхит жана башка өпкө оорулары бар чоңдор үчүн. Дарыгер өпкөнү угуп, мурунку жыйынтыктарды карап, үйдө аткарууга ыңгайлуу дарылоону тандайт."
+      },
+      "includes": {
+        "en": "Consultation and examination of the lungs\nReview of X-rays and earlier tests\nTreatment plan, including inhaler technique\nFollow-up visit to check progress",
+        "ru": "Консультация и осмотр лёгких\nРазбор рентгена и прошлых анализов\nПлан лечения, в том числе как правильно пользоваться ингалятором\nПовторный приём, чтобы проверить результат",
+        "ky": "Консультация жана өпкөнү текшерүү\nРентгенди жана мурунку анализдерди карап чыгуу\nДарылоо планы, ингаляторду туура колдонуу менен\nНатыйжаны текшерүү үчүн кайра кабыл алуу"
+      }
+    },
+    {
+      "slug": "pediatric-oncology",
+      "group": "consultations",
+      "photo": "team/lukas-meyer-landholt.jpg",
+      "name": {
+        "en": "Pediatric oncology and hematology",
+        "ru": "Детская онкология и гематология",
+        "ky": "Балдар онкологиясы жана гематологиясы"
+      },
+      "desc": {
+        "en": "Children with blood and oncological conditions.",
+        "ru": "Дети с заболеваниями крови и онкологией.",
+        "ky": "Кан жана онкологиялык оорулары бар балдар."
+      },
+      "doctors": [
+        "lukas-meyer-landholt"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Consultations for children with blood disorders and cancer, and for families who want a second opinion. The doctor reviews the diagnosis and treatment so far, answers the family's questions and helps plan the next steps together with the child's other doctors.",
+        "ru": "Консультации для детей с заболеваниями крови и онкологией, а также для семей, которым нужно второе мнение. Врач разберёт диагноз и лечение, ответит на вопросы семьи и поможет спланировать дальнейшие шаги вместе с другими врачами ребёнка.",
+        "ky": "Кан жана онкологиялык оорулары бар балдар үчүн жана экинчи пикир керек болгон үй-бүлөлөр үчүн консультациялар. Дарыгер диагнозду жана дарылоону карап чыгып, үй-бүлөнүн суроолоруна жооп берет жана баланын башка дарыгерлери менен бирге кийинки кадамдарды пландайт."
+      },
+      "includes": {
+        "en": "Unhurried consultation with the family\nReview of results and medical records\nSecond opinion on diagnosis and treatment\nConsultation in English, German or French if you prefer",
+        "ru": "Неспешная консультация с семьёй\nРазбор анализов и медицинских документов\nВторое мнение по диагнозу и лечению\nКонсультация на английском, немецком или французском при желании",
+        "ky": "Үй-бүлө менен шашылбай консультация\nАнализдерди жана медициналык документтерди карап чыгуу\nДиагноз жана дарылоо боюнча экинчи пикир\nКааласаңыз, англис, немис же француз тилинде консультация"
+      }
+    },
+    {
+      "slug": "physiotherapy",
+      "group": "consultations",
+      "photo": "team/madison-smith.jpg",
+      "name": {
+        "en": "Physiotherapy",
+        "ru": "Физиотерапия",
+        "ky": "Физиотерапия"
+      },
+      "desc": {
+        "en": "Recovery, movement and strength for children and adults.",
+        "ru": "Восстановление, движение и сила для детей и взрослых.",
+        "ky": "Балдар жана чоңдор үчүн калыбына келүү жана кыймыл."
+      },
+      "doctors": [
+        "madison-smith"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Physiotherapy helps children and adults recover after an injury, an operation or a long illness, and helps with back and joint pain. The therapist assesses how you move and gives you exercises to do in the clinic and at home.",
+        "ru": "Физиотерапия помогает детям и взрослым восстановиться после травмы, операции или долгой болезни, а также при болях в спине и суставах. Специалист оценит, как вы двигаетесь, и подберёт упражнения в клинике и для дома.",
+        "ky": "Физиотерапия балдарга жана чоңдорго жаракаттан, операциядан же узак оорудан кийин калыбына келүүгө, ошондой эле бел жана муун ооруларында жардам берет. Адис кыймылыңызды баалап, клиникада жана үйдө жасоочу көнүгүүлөрдү тандайт."
+      },
+      "includes": {
+        "en": "Assessment of movement, strength and pain\nExercise sessions in the clinic\nA home exercise programme\nProgress checks along the way",
+        "ru": "Оценка движений, силы и боли\nЗанятия с упражнениями в клинике\nПрограмма упражнений для дома\nПроверка прогресса по ходу",
+        "ky": "Кыймылды, күчтү жана ооруну баалоо\nКлиникада көнүгүү сабактары\nҮйдө жасоочу көнүгүү программасы\nЖол жүрүшүндө прогрессти текшерүү"
+      }
+    },
+    {
+      "slug": "child-checkups",
+      "group": "checkups",
+      "name": {
+        "en": "Growth and development check-ups",
+        "ru": "Осмотры роста и развития",
+        "ky": "Өсүү жана өнүгүү текшерүүсү"
+      },
+      "desc": {
+        "en": "Regular check-ups for babies and children.",
+        "ru": "Регулярные осмотры малышей и детей.",
+        "ky": "Ымыркайлар жана балдар үчүн үзгүлтүксүз текшерүү."
+      },
+      "doctors": [
+        "nancy-yau",
+        "irina-pak",
+        "nabat-gasimova"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Regular check-ups from the first month on, to make sure your child is growing and developing well. The doctor measures height and weight, checks development for the child's age and answers your questions about feeding, sleep and vaccinations.",
+        "ru": "Регулярные осмотры с первого месяца, чтобы убедиться, что ребёнок хорошо растёт и развивается. Врач измерит рост и вес, проверит развитие по возрасту и ответит на вопросы о питании, сне и прививках.",
+        "ky": "Бала жакшы өсүп-өнүгүп жатканына ишенүү үчүн биринчи айдан баштап үзгүлтүксүз текшерүүлөр. Дарыгер бойду жана салмакты өлчөп, курагына жараша өнүгүүнү текшерет жана тамактануу, уйку жана эмдөөлөр боюнча суроолорго жооп берет."
+      },
+      "includes": {
+        "en": "Height, weight and head growth on a chart\nDevelopment check for the child's age\nAdvice on feeding, sleep and vaccinations\nWhen to come for the next check-up",
+        "ru": "Рост, вес и окружность головы на графике\nПроверка развития по возрасту\nСоветы по питанию, сну и прививкам\nКогда прийти на следующий осмотр",
+        "ky": "Бой, салмак жана баш айланасы графикте\nКурагына жараша өнүгүүнү текшерүү\nТамактануу, уйку жана эмдөөлөр боюнча кеңештер\nКийинки текшерүүгө качан келүү"
+      },
+      "art": {
+        "bg": "orange",
+        "main": "baby",
+        "extra": [
+          "activity",
+          "heart-pulse"
+        ]
+      }
+    },
+    {
+      "slug": "women-checkup",
+      "group": "checkups",
+      "name": {
+        "en": "Women's check-up",
+        "ru": "Обследование для женщин",
+        "ky": "Аялдар үчүн текшерүү"
+      },
+      "desc": {
+        "en": "Consultation, lab tests and EKG.",
+        "ru": "Консультация, анализы и ЭКГ.",
+        "ky": "Консультация, анализдер жана ЭКГ."
+      },
+      "doctors": [
+        "simbat-sadyrbaeva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "A yearly check-up for women in one visit: a consultation with the gynaecologist, the main lab tests and an EKG. You get your results explained and a clear list of what, if anything, needs attention.",
+        "ru": "Ежегодное обследование для женщин за один визит: консультация гинеколога, основные анализы и ЭКГ. Вам объяснят результаты и дадут понятный список того, на что стоит обратить внимание.",
+        "ky": "Аялдар үчүн жылдык текшерүү бир келүүдө: гинекологдун консультациясы, негизги анализдер жана ЭКГ. Жыйынтыктарды түшүндүрүп, эмнеге көңүл буруу керектигинин түшүнүктүү тизмесин беришет."
+      },
+      "includes": {
+        "en": "Consultation with the gynaecologist\nMain blood and urine tests\nEKG\nResults explained, with next steps",
+        "ru": "Консультация гинеколога\nОсновные анализы крови и мочи\nЭКГ\nРазбор результатов и следующие шаги",
+        "ky": "Гинекологдун консультациясы\nКандын жана заранын негизги анализдери\nЭКГ\nЖыйынтыктарды талдоо жана кийинки кадамдар"
+      },
+      "art": {
+        "bg": "dark",
+        "main": "hand-heart",
+        "extra": [
+          "test-tube-diagonal",
+          "activity"
+        ]
+      }
+    },
+    {
+      "slug": "men-checkup",
+      "group": "checkups",
+      "name": {
+        "en": "Men's check-up",
+        "ru": "Обследование для мужчин",
+        "ky": "Эркектер үчүн текшерүү"
+      },
+      "desc": {
+        "en": "Consultation, lab tests and EKG.",
+        "ru": "Консультация, анализы и ЭКГ.",
+        "ky": "Консультация, анализдер жана ЭКГ."
+      },
+      "doctors": [
+        "nasyikat-dononbaeva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "A yearly check-up for men in one visit: a consultation with the doctor, the main lab tests and an EKG. A good way to catch problems early, even if you feel fine.",
+        "ru": "Ежегодное обследование для мужчин за один визит: консультация врача, основные анализы и ЭКГ. Хороший способ заметить проблемы рано, даже если вы чувствуете себя хорошо.",
+        "ky": "Эркектер үчүн жылдык текшерүү бир келүүдө: дарыгердин консультациясы, негизги анализдер жана ЭКГ. Өзүңүздү жакшы сезсеңиз да, көйгөйлөрдү эрте байкоонун жакшы жолу."
+      },
+      "includes": {
+        "en": "Consultation with the doctor\nMain blood and urine tests\nEKG\nResults explained, with next steps",
+        "ru": "Консультация врача\nОсновные анализы крови и мочи\nЭКГ\nРазбор результатов и следующие шаги",
+        "ky": "Дарыгердин консультациясы\nКандын жана заранын негизги анализдери\nЭКГ\nЖыйынтыктарды талдоо жана кийинки кадамдар"
+      },
+      "art": {
+        "bg": "dark",
+        "main": "shield-check",
+        "extra": [
+          "test-tube-diagonal",
+          "heart-pulse"
+        ]
+      }
+    },
+    {
+      "slug": "ultrasound",
+      "group": "diagnostics",
+      "featured": 4,
+      "photo": "https://images.unsplash.com/photo-1687360844749-76cd4043d92d?auto=format&fit=crop&q=80&w=1400",
+      "name": {
+        "en": "Ultrasound",
+        "ru": "УЗИ",
+        "ky": "УЗИ"
+      },
+      "desc": {
+        "en": "Pregnancy, abdomen and more, after a consultation.",
+        "ru": "Беременность, брюшная полость и другое, после консультации.",
+        "ky": "Кош бойлуулук, ич көңдөйү жана башкалар, консультациядан кийин."
+      },
+      "doctors": [
+        "nargiza-islamova"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Ultrasound for pregnancy, the abdomen, kidneys, thyroid and more. It is painless and safe for children and pregnant women. We do it after a consultation, so the scan answers the doctor's actual question.",
+        "ru": "УЗИ при беременности, органов брюшной полости, почек, щитовидной железы и другое. Это безболезненно и безопасно для детей и беременных. Делаем после консультации, чтобы исследование отвечало на конкретный вопрос врача.",
+        "ky": "Кош бойлуулукта, ич көңдөйүнүн органдарын, бөйрөктү, калкан безин жана башкаларды УЗИ. Ооруткан жок жана балдар менен кош бойлуу аялдар үчүн коопсуз. Изилдөө дарыгердин так суроосуна жооп бериши үчүн консультациядан кийин жасайбыз."
+      },
+      "includes": {
+        "en": "Consultation first, then the scan\nPregnancy, abdominal, kidney and thyroid ultrasound\nThe doctor explains what they see\nA written report for you",
+        "ru": "Сначала консультация, затем исследование\nУЗИ при беременности, брюшной полости, почек и щитовидной железы\nВрач объясняет, что видит\nПисьменное заключение на руки",
+        "ky": "Адегенде консультация, андан кийин изилдөө\nКош бойлуулук, ич көңдөйү, бөйрөк жана калкан бези УЗИси\nДарыгер эмнени көрүп жатканын түшүндүрөт\nКолго жазуу түрүндөгү корутунду"
+      },
+      "credit": "Photo: Melanie Rosillo Galvan / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/a-man-and-a-woman-holding-up-a-picture-of-a-breast-0Sxaye8EA7M"
+    },
+    {
+      "slug": "ekg",
+      "group": "diagnostics",
+      "name": {
+        "en": "EKG",
+        "ru": "ЭКГ",
+        "ky": "ЭКГ"
+      },
+      "desc": {
+        "en": "A quick check of the heart's rhythm.",
+        "ru": "Быстрая проверка сердечного ритма.",
+        "ky": "Жүрөктүн ыргагын тез текшерүү."
+      },
+      "doctors": [],
+      "hidden": false,
+      "about": {
+        "en": "An EKG records the electrical activity of the heart in a few minutes. It is painless and helps the doctor check the heart's rhythm, for example with chest pain, palpitations, before sports or as part of a check-up.",
+        "ru": "ЭКГ за несколько минут записывает электрическую активность сердца. Это безболезненно и помогает врачу проверить ритм, например при болях в груди, сердцебиении, перед спортом или в рамках обследования.",
+        "ky": "ЭКГ бир нече мүнөттө жүрөктүн электр активдүүлүгүн жазат. Ооруткан жок жана дарыгерге жүрөктүн ыргагын текшерүүгө жардам берет, мисалы, көкүрөк ооруганда, жүрөк тез сокканда, спорттон мурун же текшерүүнүн бөлүгү катары."
+      },
+      "includes": {
+        "en": "Recording takes a few minutes\nThe doctor reads and explains it\nOften part of a check-up or a consultation",
+        "ru": "Запись занимает несколько минут\nВрач расшифрует и объяснит результат\nЧасто входит в обследование или консультацию",
+        "ky": "Жазуу бир нече мүнөт алат\nДарыгер жыйынтыкты окуп, түшүндүрөт\nКөбүнчө текшерүүнүн же консультациянын бөлүгү"
+      },
+      "art": {
+        "bg": "brand",
+        "main": "activity",
+        "extra": [
+          "heart-pulse",
+          "stethoscope"
+        ]
+      }
+    },
+    {
+      "slug": "vision",
+      "group": "diagnostics",
+      "name": {
+        "en": "Vision testing",
+        "ru": "Проверка зрения",
+        "ky": "Көрүүнү текшерүү"
+      },
+      "desc": {
+        "en": "For children and adults.",
+        "ru": "Для детей и взрослых.",
+        "ky": "Балдар жана чоңдор үчүн."
+      },
+      "doctors": [],
+      "hidden": false,
+      "about": {
+        "en": "A vision check for children and adults: for school, a driving licence, work, or because things have started to look blurry. If something needs closer attention, we tell you which specialist to see.",
+        "ru": "Проверка зрения для детей и взрослых: для школы, водительских прав, работы или если стало хуже видно. Если что-то требует внимания, подскажем, к какому специалисту обратиться.",
+        "ky": "Балдар жана чоңдор үчүн көрүүнү текшерүү: мектеп, айдоочулук күбөлүк, жумуш үчүн же начар көрө баштасаңыз. Бир нерсе көңүл бурууну талап кылса, кайсы адиске кайрылууну айтабыз."
+      },
+      "includes": {
+        "en": "Eye chart test for each eye\nSuitable for children\nResult for school, work or documents",
+        "ru": "Проверка по таблице для каждого глаза\nПодходит для детей\nРезультат для школы, работы или документов",
+        "ky": "Ар бир көз үчүн таблица менен текшерүү\nБалдарга ылайыктуу\nМектеп, жумуш же документтер үчүн жыйынтык"
+      },
+      "art": {
+        "bg": "yellow",
+        "main": "eye",
+        "extra": [
+          "users",
+          "check"
+        ]
+      }
+    },
+    {
+      "slug": "audiometry",
+      "group": "diagnostics",
+      "name": {
+        "en": "Hearing test (audiometry)",
+        "ru": "Проверка слуха (аудиометрия)",
+        "ky": "Угууну текшерүү (аудиометрия)"
+      },
+      "desc": {
+        "en": "For children and adults.",
+        "ru": "Для детей и взрослых.",
+        "ky": "Балдар жана чоңдор үчүн."
+      },
+      "doctors": [],
+      "hidden": false,
+      "about": {
+        "en": "A hearing test (audiometry) for children and adults. You listen to quiet sounds through headphones and signal when you hear them. It is quick, painless, and useful for school, work documents or if you have noticed hearing changes.",
+        "ru": "Проверка слуха (аудиометрия) для детей и взрослых. Вы слушаете тихие звуки в наушниках и сигнализируете, когда слышите их. Это быстро и безболезненно, нужно для школы, документов на работу или если слух изменился.",
+        "ky": "Балдар жана чоңдор үчүн угууну текшерүү (аудиометрия). Кулакчын аркылуу акырын үндөрдү угуп, укканда белги бересиз. Тез жана ооруткан жок, мектеп, жумуш документтери үчүн же угууңуз өзгөрсө керек."
+      },
+      "includes": {
+        "en": "Test of each ear with headphones\nSuitable for children\nResult explained by the doctor",
+        "ru": "Проверка каждого уха в наушниках\nПодходит для детей\nВрач объяснит результат",
+        "ky": "Ар бир кулакты кулакчын менен текшерүү\nБалдарга ылайыктуу\nДарыгер жыйынтыкты түшүндүрөт"
+      },
+      "art": {
+        "bg": "orange",
+        "main": "ear",
+        "extra": [
+          "activity",
+          "users"
+        ]
+      }
+    },
+    {
+      "slug": "laboratory",
+      "group": "lab",
+      "featured": 5,
+      "photo": "https://images.unsplash.com/photo-1599556147783-7edf67c327e0?auto=format&fit=crop&q=80&w=1400",
+      "badge": true,
+      "name": {
+        "en": "Laboratory tests",
+        "ru": "Лабораторные анализы",
+        "ky": "Лабораториялык анализдер"
+      },
+      "desc": {
+        "en": "Express Lab, right inside the clinic. Results by QR code.",
+        "ru": "Лаборатория Express Lab прямо в клинике, результаты по QR-коду.",
+        "ky": "Клиниканын ичиндеги Express Lab лабораториясы, жыйынтыгы QR-код менен."
+      },
+      "art": {
+        "bg": "brand",
+        "main": "test-tubes",
+        "extra": [
+          "microscope",
+          "dna"
+        ]
+      },
+      "doctors": [],
+      "hidden": false,
+      "about": {
+        "en": "Express Lab works right inside the clinic, so you give blood and other samples in the same building as your doctor's visit. Results come by QR code, and your doctor can look at them straight away.",
+        "ru": "Лаборатория Express Lab работает прямо в клинике: кровь и другие анализы сдаются в том же здании, где проходит приём. Результаты приходят по QR-коду, и врач может сразу их посмотреть.",
+        "ky": "Express Lab лабораториясы клиниканын ичинде иштейт: кан жана башка анализдерди кабыл алуу болгон имаратта эле тапшырасыз. Жыйынтыктар QR-код менен келет жана дарыгер аларды дароо көрө алат."
+      },
+      "includes": {
+        "en": "Blood, urine and other common tests\nSamples taken in the clinic\nResults by QR code\nDiscount on lab tests (see the offer)",
+        "ru": "Кровь, моча и другие распространённые анализы\nЗабор материала в клинике\nРезультаты по QR-коду\nСкидка на анализы (см. акцию)",
+        "ky": "Кан, заара жана башка кеңири таралган анализдер\nМатериалды клиникада алуу\nЖыйынтыктар QR-код менен\nАнализдерге арзандатуу (акцияны караңыз)"
+      },
+      "credit": "Photo: Testalize.me / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/white-and-orange-plastic-tube-KWb_41kG0GE"
+    },
+    {
+      "slug": "doula",
+      "group": "pregnancy",
+      "featured": 6,
+      "photo": "",
+      "name": {
+        "en": "Doula care and birth preparation",
+        "ru": "Доула и подготовка к родам",
+        "ky": "Доула жана төрөткө даярдык"
+      },
+      "desc": {
+        "en": "Courses and support from our certified doula.",
+        "ru": "Курсы и поддержка нашей сертифицированной доулы.",
+        "ky": "Сертификаттуу доуланын курстары жана колдоосу."
+      },
+      "art": {
+        "bg": "orange",
+        "main": "heart-handshake",
+        "extra": [
+          "baby",
+          "hand-heart"
+        ]
+      },
+      "doctors": [
+        "mahabat-alieva"
+      ],
+      "hidden": false,
+      "about": {
+        "en": "Our certified doula helps you prepare for birth and supports you and your partner through pregnancy, birth and the first weeks. Courses cover what happens during labour, breathing and positions, breastfeeding and caring for a newborn.",
+        "ru": "Наша сертифицированная доула помогает подготовиться к родам и поддерживает вас и партнёра во время беременности, родов и первых недель. На курсах: что происходит в родах, дыхание и позы, грудное вскармливание и уход за новорождённым.",
+        "ky": "Биздин сертификаттуу доула төрөткө даярданууга жардам берет жана кош бойлуулук, төрөт жана алгачкы жумалар учурунда сизди жана жубайыңызды колдойт. Курстарда: төрөттө эмне болот, дем алуу жана абалдар, эмчек эмизүү жана жаңы төрөлгөн баланы кароо."
+      },
+      "includes": {
+        "en": "Birth preparation courses\nPersonal support during pregnancy\nHelp with breastfeeding\nSupport in the first weeks with the baby",
+        "ru": "Курсы подготовки к родам\nЛичная поддержка во время беременности\nПомощь с грудным вскармливанием\nПоддержка в первые недели с малышом",
+        "ky": "Төрөткө даярдоо курстары\nКош бойлуулук учурунда жеке колдоо\nЭмчек эмизүүгө жардам\nБала менен алгачкы жумаларда колдоо"
+      },
+      "credit": "Photo: Febe Vanermen / Unsplash",
+      "creditUrl": "https://unsplash.com/photos/a-man-and-a-woman-sitting-on-a-couch-lCxP9YvylGY"
+    },
+    {
+      "slug": "documents",
+      "group": "documents",
+      "name": {
+        "en": "Medical documents and certificates",
+        "ru": "Медицинские справки и документы",
+        "ky": "Медициналык маалымкаттар жана документтер"
+      },
+      "desc": {
+        "en": "For travel, insurance, school and employment.",
+        "ru": "Для поездок, страховки, школы и работы.",
+        "ky": "Саякат, камсыздандыруу, мектеп жана жумуш үчүн."
+      },
+      "doctors": [],
+      "hidden": false,
+      "about": {
+        "en": "Medical certificates and forms for school and kindergarten, sports, travel, insurance and work. Tell reception which document you need and we will arrange the examinations it requires.",
+        "ru": "Медицинские справки и формы для школы и детского сада, спорта, поездок, страховки и работы. Скажите регистратуре, какой документ нужен, и мы организуем все необходимые осмотры.",
+        "ky": "Мектеп жана бала бакча, спорт, саякат, камсыздандыруу жана жумуш үчүн медициналык маалымкаттар жана формалар. Каттоо бөлүмүнө кайсы документ керек экенин айтыңыз, биз керектүү текшерүүлөрдү уюштурабыз."
+      },
+      "includes": {
+        "en": "Certificates for school, kindergarten and sports\nForms for travel and insurance\nPre-employment medical checks\nAll examinations arranged in one place",
+        "ru": "Справки для школы, детского сада и спорта\nФормы для поездок и страховки\nМедосмотр при трудоустройстве\nВсе осмотры организуем в одном месте",
+        "ky": "Мектеп, бала бакча жана спорт үчүн маалымкаттар\nСаякат жана камсыздандыруу үчүн формалар\nЖумушка орношуудагы медициналык текшерүү\nБардык текшерүүлөрдү бир жерде уюштурабыз"
+      },
+      "art": {
+        "bg": "dark",
+        "main": "file-text",
+        "extra": [
+          "shield-check",
+          "calendar-check"
+        ]
+      }
+    }
+  ]
+}

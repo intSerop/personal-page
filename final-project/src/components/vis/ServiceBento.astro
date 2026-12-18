@@ -1,0 +1,41 @@
+---
+// Services page head: four facts as a bento, all from real data. How many services and in which groups,
+// the ultrasound room, the lab offer, and the people you will see.
+import { useT, loc, href, type Lang } from '../../i18n';
+import { groups, services, service, site, team, withPhoto, teamLanguages } from '../../lib/content';
+import Icon from '../Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const v = t.vis;
+const us = service('ultrasound');
+const lab = service('laboratory');
+const photo = us?.photo || site.photos.ultrasound.src;
+const counts = groups.map((g) => ({ id: g.id, name: loc(g.name, lang), n: services.filter((s) => s.group === g.id).length })).filter((g) => g.n);
+const faces = withPhoto.slice(0, 4);
+---
+<div class="mm-bento">
+  <a class="mm-bento__tile mm-bento__count" href="#all">
+    <span class="mm-bento__big">{services.length}</span>
+    <span class="mm-bento__label">{v.services}</span>
+    <span class="mm-bento__groups">{counts.map((g) => <span>{g.name}</span>)}</span>
+  </a>
+  {photo && (
+    <a class="mm-bento__tile mm-bento__photo" href={href(lang, `services/${us?.slug ?? 'ultrasound'}`)}>
+      <img src={photo} alt="" width="640" height="480" loading="eager" decoding="async">
+      <span class="mm-bento__cap"><strong>{us ? loc(us.name, lang) : ''}</strong><span>{v.bento.inClinic}</span></span>
+    </a>
+  )}
+  {lab && (
+    <a class="mm-bento__tile mm-bento__offer mm-panel" href={`${href(lang, 'book')}?service=${lab.slug}`}>
+      {site.promo.show && lab.badge
+        ? <><span class="mm-sticker">{t.promo.big}</span><span class="mm-bento__offer-text">{t.promo.what}</span></>
+        : <><Icon name="test-tubes" /><span class="mm-bento__offer-text">{loc(lab.name, lang)}</span></>}
+    </a>
+  )}
+  <a class="mm-bento__tile mm-bento__team" href={href(lang, 'doctors')}>
+    <span class="mm-bento__faces" aria-hidden="true">{faces.map((p) => <img src={p.photo} alt="" width="64" height="64">)}</span>
+    <span class="mm-bento__team-text"><strong>{team.length} {v.team.specialists}</strong><span>{teamLanguages.length} {v.team.languages}</span></span>
+    <Icon name="arrow-right" class="mm-icon mm-bento__go" />
+  </a>
+</div>

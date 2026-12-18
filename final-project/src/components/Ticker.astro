@@ -1,0 +1,15 @@
+---
+// A slowly moving band of words (services, languages, partner kinds). The list is drawn twice so the loop is seamless;
+// the copy is hidden from screen readers. Stops for people who prefer reduced motion.
+interface Props { items: string[]; variant?: 'brand' | 'outline' | 'soft'; label?: string; reverse?: boolean }
+const { items, variant = 'brand', label, reverse = false } = Astro.props;
+---
+<div class={`mm-ticker mm-ticker--${variant}${reverse ? ' mm-ticker--reverse' : ''}`} role={label ? 'region' : undefined} aria-label={label}>
+  <div class="mm-ticker__track">
+    {[false, true].map((hidden) => (
+      <ul class="mm-ticker__list" aria-hidden={hidden ? 'true' : undefined}>
+        {items.map((i) => <li><span>{i}</span><span class="mm-plus" aria-hidden="true"></span></li>)}
+      </ul>
+    ))}
+  </div>
+</div>

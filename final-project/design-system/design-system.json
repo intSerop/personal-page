@@ -1,0 +1,355 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-03T13:02:36Z"
+  },
+  "title": "MercyMed",
+  "namespace": "MercyMed",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Logos",
+    "Photos",
+    "Icons"
+  ],
+  "assetGroups": {
+    "Logos": {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "mercymed-logo-horizontal.svg",
+        "mercymed-logo-stacked.svg",
+        "mercymed-emblem.svg",
+        "mercymed-wordmark.svg",
+        "mercymed-logo-black.svg",
+        "mercymed-logo-white.svg"
+      ],
+      "files": {
+        "mercymed-logo-horizontal.svg": {
+          "name": "mercymed-logo-horizontal.svg",
+          "blob": "c654a7cc8f579a0156a273f77b544565",
+          "size": 13316,
+          "type": "image/svg+xml"
+        },
+        "mercymed-logo-stacked.svg": {
+          "name": "mercymed-logo-stacked.svg",
+          "blob": "e7544d18a7909311d71d97ec6ea5248e",
+          "size": 13554,
+          "type": "image/svg+xml"
+        },
+        "mercymed-emblem.svg": {
+          "name": "mercymed-emblem.svg",
+          "blob": "54073a5e7f1b47205b1042f662e6541f",
+          "size": 4597,
+          "type": "image/svg+xml"
+        },
+        "mercymed-wordmark.svg": {
+          "name": "mercymed-wordmark.svg",
+          "blob": "4d9dfcedb44b83de73c2631ec5a6c11f",
+          "size": 9076,
+          "type": "image/svg+xml"
+        },
+        "mercymed-logo-black.svg": {
+          "name": "mercymed-logo-black.svg",
+          "blob": "38491f404bdb053c3ce1007c5a7ca588",
+          "size": 12954,
+          "type": "image/svg+xml"
+        },
+        "mercymed-logo-white.svg": {
+          "name": "mercymed-logo-white.svg",
+          "blob": "4fbec77fe3471eb69a23fb12ce1ecec4",
+          "size": 12885,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "xs",
+      "order": [
+        "calendar-check.svg",
+        "phone.svg",
+        "whatsapp.svg",
+        "message-circle.svg",
+        "map-pin.svg",
+        "clock.svg",
+        "instagram.svg",
+        "stethoscope.svg",
+        "baby.svg",
+        "heart-pulse.svg",
+        "activity.svg",
+        "eye.svg",
+        "ear.svg",
+        "flask-conical.svg",
+        "file-text.svg",
+        "users.svg",
+        "globe.svg",
+        "building-2.svg",
+        "truck.svg",
+        "graduation-cap.svg",
+        "shield-check.svg",
+        "arrow-right.svg",
+        "chevron-down.svg",
+        "check.svg",
+        "circle-alert.svg",
+        "menu.svg",
+        "chevron-right.svg"
+      ],
+      "files": {
+        "calendar-check.svg": {
+          "name": "calendar-check.svg",
+          "blob": "1f8ff29ea18d9e16c72cbd6208265cc3",
+          "size": 445,
+          "type": "image/svg+xml"
+        },
+        "phone.svg": {
+          "name": "phone.svg",
+          "blob": "2317447791408531b291917e1048f4fd",
+          "size": 586,
+          "type": "image/svg+xml"
+        },
+        "whatsapp.svg": {
+          "name": "whatsapp.svg",
+          "blob": "70a89c7f7291f6a71b1a558bc43b0673",
+          "size": 1216,
+          "type": "image/svg+xml"
+        },
+        "message-circle.svg": {
+          "name": "message-circle.svg",
+          "blob": "13381342f7b589cefe936170633dc3c7",
+          "size": 340,
+          "type": "image/svg+xml"
+        },
+        "map-pin.svg": {
+          "name": "map-pin.svg",
+          "blob": "987e8e62de0e5cbc27c8d62a49e2c5d5",
+          "size": 438,
+          "type": "image/svg+xml"
+        },
+        "clock.svg": {
+          "name": "clock.svg",
+          "blob": "fa0882f4b49b84679fdf55e543b7ffe7",
+          "size": 362,
+          "type": "image/svg+xml"
+        },
+        "instagram.svg": {
+          "name": "instagram.svg",
+          "blob": "98ee8a8db0073d5b92e53c0d0c17a0d6",
+          "size": 2101,
+          "type": "image/svg+xml"
+        },
+        "stethoscope.svg": {
+          "name": "stethoscope.svg",
+          "blob": "63376efac1ebc302bb2a5cd6c3578bbf",
+          "size": 482,
+          "type": "image/svg+xml"
+        },
+        "baby.svg": {
+          "name": "baby.svg",
+          "blob": "cbc45370c2eb388364cb3bec366cb1c9",
+          "size": 543,
+          "type": "image/svg+xml"
+        },
+        "heart-pulse.svg": {
+          "name": "heart-pulse.svg",
+          "blob": "7533665662c38a22802f42449a0d278d",
+          "size": 499,
+          "type": "image/svg+xml"
+        },
+        "activity.svg": {
+          "name": "activity.svg",
+          "blob": "9df0885fd487dc9086930b0cf1c73d67",
+          "size": 426,
+          "type": "image/svg+xml"
+        },
+        "eye.svg": {
+          "name": "eye.svg",
+          "blob": "030369caf9a283d253917d3eb1968e30",
+          "size": 435,
+          "type": "image/svg+xml"
+        },
+        "ear.svg": {
+          "name": "ear.svg",
+          "blob": "4b32a8f24595ea251fdc4750dbe01188",
+          "size": 412,
+          "type": "image/svg+xml"
+        },
+        "flask-conical.svg": {
+          "name": "flask-conical.svg",
+          "blob": "9f84be9bcdee04c2895f108e040105cc",
+          "size": 475,
+          "type": "image/svg+xml"
+        },
+        "file-text.svg": {
+          "name": "file-text.svg",
+          "blob": "7441e49d706173d8c1baa790d76ce0e3",
+          "size": 473,
+          "type": "image/svg+xml"
+        },
+        "users.svg": {
+          "name": "users.svg",
+          "blob": "ce85aa5b817c3a18e8d19e4fcf1b4827",
+          "size": 458,
+          "type": "image/svg+xml"
+        },
+        "globe.svg": {
+          "name": "globe.svg",
+          "blob": "4c2639e3ec5eb6e373bbc798ea2fafa0",
+          "size": 408,
+          "type": "image/svg+xml"
+        },
+        "building-2.svg": {
+          "name": "building-2.svg",
+          "blob": "aed59a3390664374876c5ac14ba61a95",
+          "size": 553,
+          "type": "image/svg+xml"
+        },
+        "truck.svg": {
+          "name": "truck.svg",
+          "blob": "270daa8f5b43dd635e852b784027021a",
+          "size": 545,
+          "type": "image/svg+xml"
+        },
+        "graduation-cap.svg": {
+          "name": "graduation-cap.svg",
+          "blob": "c36571c96cdabdc25412c072d19d9baf",
+          "size": 498,
+          "type": "image/svg+xml"
+        },
+        "shield-check.svg": {
+          "name": "shield-check.svg",
+          "blob": "5ecde14a716ad4853f55db0fe4355ff5",
+          "size": 499,
+          "type": "image/svg+xml"
+        },
+        "arrow-right.svg": {
+          "name": "arrow-right.svg",
+          "blob": "90a26f0741caf40155e32d6f34d6fc0a",
+          "size": 344,
+          "type": "image/svg+xml"
+        },
+        "chevron-down.svg": {
+          "name": "chevron-down.svg",
+          "blob": "b022b127522718b677914a25ea580f98",
+          "size": 320,
+          "type": "image/svg+xml"
+        },
+        "check.svg": {
+          "name": "check.svg",
+          "blob": "703d4645e2f2a58f6d96abba4b1c0b03",
+          "size": 316,
+          "type": "image/svg+xml"
+        },
+        "circle-alert.svg": {
+          "name": "circle-alert.svg",
+          "blob": "835c4c41a584750abebfa0cba517baf7",
+          "size": 416,
+          "type": "image/svg+xml"
+        },
+        "menu.svg": {
+          "name": "menu.svg",
+          "blob": "830bb0e617c92afe45e22c38715942e5",
+          "size": 408,
+          "type": "image/svg+xml"
+        },
+        "chevron-right.svg": {
+          "name": "chevron-right.svg",
+          "blob": "682354d187cac7d6ed00637bab1284a5",
+          "size": 322,
+          "type": "image/svg+xml"
+        }
+      }
+    },
+    "Photos": {
+      "name": "Photos",
+      "tile": "m",
+      "order": [
+        "lukas-meyer-landholt.jpg",
+        "nancy-yau.jpg",
+        "jonathan-williams.jpg",
+        "irina-pak.jpg",
+        "mahabat-alieva.jpg",
+        "nasyikat-dononbaeva.jpg",
+        "nabat-gasimova.jpg",
+        "madison-smith.jpg",
+        "simbat-sadyrbaeva.jpg",
+        "ultrasound-room.jpg"
+      ],
+      "files": {
+        "lukas-meyer-landholt.jpg": {
+          "name": "lukas-meyer-landholt.jpg",
+          "blob": "ba930208a7074dc5881dfbd0b95f8008",
+          "size": 45967,
+          "type": "image/jpeg"
+        },
+        "nancy-yau.jpg": {
+          "name": "nancy-yau.jpg",
+          "blob": "edae50f52bb5a2e9530f9281899d3cd7",
+          "size": 34146,
+          "type": "image/jpeg"
+        },
+        "jonathan-williams.jpg": {
+          "name": "jonathan-williams.jpg",
+          "blob": "d60ef102a066796dd445e916b67863de",
+          "size": 40667,
+          "type": "image/jpeg"
+        },
+        "irina-pak.jpg": {
+          "name": "irina-pak.jpg",
+          "blob": "37ad98299a24bd5199b0d5cac68c53d7",
+          "size": 37759,
+          "type": "image/jpeg"
+        },
+        "mahabat-alieva.jpg": {
+          "name": "mahabat-alieva.jpg",
+          "blob": "1929b428be46b6dd4cc35df10a0ee42e",
+          "size": 36192,
+          "type": "image/jpeg"
+        },
+        "nasyikat-dononbaeva.jpg": {
+          "name": "nasyikat-dononbaeva.jpg",
+          "blob": "f28d88b3e982bdd1e628cbd238d56d08",
+          "size": 28238,
+          "type": "image/jpeg"
+        },
+        "nabat-gasimova.jpg": {
+          "name": "nabat-gasimova.jpg",
+          "blob": "67fee2fb45022d30bdfd007d9d4c5fb6",
+          "size": 40014,
+          "type": "image/jpeg"
+        },
+        "madison-smith.jpg": {
+          "name": "madison-smith.jpg",
+          "blob": "8fc0014fcc890de7400e3600dc423d27",
+          "size": 39728,
+          "type": "image/jpeg"
+        },
+        "simbat-sadyrbaeva.jpg": {
+          "name": "simbat-sadyrbaeva.jpg",
+          "blob": "f154e4a16a9fc611bcd3921dbe0fb133",
+          "size": 33057,
+          "type": "image/jpeg"
+        },
+        "ultrasound-room.jpg": {
+          "name": "ultrasound-room.jpg",
+          "blob": "e4d231e50f36818a2c3a945504f39d7b",
+          "size": 39633,
+          "type": "image/jpeg"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Almanbet Mamaev",
+    "at": "2026-11-03T13:38:47Z",
+    "via": "Claude",
+    "note": "Bolder look: saturated red-orange brand, black Book buttons, real WhatsApp green, glass and grid panels, team photos, new Hero stage with seal, coupon promo, message preview."
+  }
+}

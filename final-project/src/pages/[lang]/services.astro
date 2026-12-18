@@ -1,0 +1,49 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ServiceBento from '../../components/vis/ServiceBento.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ServiceList from '../../components/ServiceList.astro';
+import Promo from '../../components/Promo.astro';
+import { useT, href, staticLangPaths, type Lang } from '../../i18n';
+import { featuredServices, site } from '../../lib/content';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+// Bento rhythm on desktop: wide + regular, then regular + wide, and so on; a lone last card takes the whole row.
+const sizes = featuredServices.map((_, i) => {
+  if (i === featuredServices.length - 1 && i % 2 === 0) return 'full' as const;
+  const row = Math.floor(i / 2), pos = i % 2;
+  return (row % 2 === 0) === (pos === 0) ? ('wide' as const) : ('regular' as const);
+});
+---
+<Base lang={lang} page="services" title={t.nav.services} description={t.servicesPage.lead}>
+  <PageHead eyebrow={t.servicesPage.eyebrow} title={t.servicesPage.title} lead={t.servicesPage.lead} glow>
+    <div class="mm-hero__actions"><a class="mm-btn mm-btn--primary mm-btn--lg" href={href(lang, 'book')}>{t.common.bookAppointment}</a></div>
+    <ServiceBento slot="aside" lang={lang} />
+  </PageHead>
+
+  {featuredServices.length > 0 && (
+    <section class="mm-section mm-section--tight">
+      <div class="mm-container">
+        <SectionHead title={t.servicesPage.featured} lead={t.servicesPage.featuredLead} />
+        <div class="mm-bentogrid">{featuredServices.map((s, i) => <ServiceCard service={s} lang={lang} size={sizes[i]} eager={i < 2} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="mm-section mm-section--alt" id="all">
+    <div class="mm-container">
+      <SectionHead title={t.servicesPage.all} lead={t.servicesPage.note} />
+      <ServiceList lang={lang} />
+    </div>
+  </section>
+
+  {site.promo.show && (
+    <section class="mm-section">
+      <div class="mm-container"><Promo lang={lang} /></div>
+    </section>
+  )}
+</Base>

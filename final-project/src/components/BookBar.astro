@@ -1,0 +1,13 @@
+---
+import { href, useT, type Lang } from '../i18n';
+import { site, whatsappUrl } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<div class="mm-bookbar" data-bookbar transition:animate="none">
+  <a class="mm-btn mm-btn--primary mm-bookbar__book" href={href(lang, 'book')}>{t.common.bookAppointment}</a>
+  {site.phoneHref && <a class="mm-bookbar__icon" href={site.phoneHref} aria-label={t.common.callReception}><Icon name="phone" /></a>}
+  <a class="mm-bookbar__icon mm-bookbar__icon--whatsapp" href={whatsappUrl()} target="_blank" rel="noopener" aria-label={t.common.writeWhatsApp}><Icon name="whatsapp" /></a>
+</div>

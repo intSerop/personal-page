@@ -1,0 +1,155 @@
+---
+// "How we work" as a patient file: a manila folder with four index tabs (01–04). Each sheet is filled in like a
+// clinic form: the value, a few ticked boxes (or lines struck out in red pen), a clipped photo and a rubber stamp.
+// The tabs turn by themselves every few seconds while the folder is on screen, even with the mouse over it; a tab
+// opened by hand stays a little longer. Keyboard focus and reduced motion stop the turning. Without JavaScript the first sheet stays open.
+import { useT, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const values = t.home.values.slice(0, 4);
+const f = t.home.file;
+const colors = ['var(--logo-red)', 'var(--logo-orange-4)', 'var(--logo-orange-3)', 'var(--logo-orange-2)'];
+const around: [string, number, number][] = [['us', 16, 30], ['de', 36, 14], ['ch', 66, 16], ['fr', 85, 36], ['cn', 80, 76]];
+const tick = 'M3 13c2.5 1.6 4.3 3.8 6 7 3-7 7.6-12.4 13-17';
+const strike = 'M2 12 C40 8 70 14 110 10 S170 8 198 11';
+---
+<div class="mm-file" data-file>
+  <div class="mm-file__tabs" role="tablist" aria-label={t.home.valuesEyebrow}>
+    {values.map((_, i) => (
+      <button class="mm-file__tab" type="button" role="tab" id={`mm-file-tab-${i}`} aria-controls={`mm-file-page-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} style={`--c:${colors[i]}`} data-file-tab={i}>
+        <b>0{i + 1}</b><span>{f.tabs[i]}</span><i class="mm-file__timer" aria-hidden="true"></i>
+      </button>
+    ))}
+  </div>
+  <div class="mm-file__folder">
+    <span class="mm-file__under mm-file__under--2" aria-hidden="true"></span>
+    <span class="mm-file__under" aria-hidden="true"></span>
+    <div class="mm-file__stack">
+      {values.map((v, i) => (
+        <article class:list={['mm-file__page', i === 0 && 'is-on']} role="tabpanel" id={`mm-file-page-${i}`} aria-labelledby={`mm-file-tab-${i}`}
+          data-file-page={i} inert={i === 0 ? undefined : true} style={`--c:${colors[i]}`}>
+          <p class="mm-file__meta" aria-hidden="true"><span>{f.label}</span><span>№ 0{i + 1} / 0{values.length}</span></p>
+          <div class="mm-file__main">
+            <h3>{v.t}</h3>
+            <p class="mm-file__text">{v.d}</p>
+            <div class="mm-file__field">
+              <span class="mm-file__label">{f.fields[i]}</span>
+              <ul class="mm-file__form">
+                {(f.items[i] ?? []).map((item, k) => {
+                  const no = item.startsWith('-');
+                  return (
+                    <li class:list={[no && 'is-no']} style={`--k:${k}`}>
+                      <i aria-hidden="true">{!no && <svg viewBox="0 0 24 24"><path pathLength="1" d={tick} /></svg>}</i>
+                      {no ? <s>{item.slice(1)}</s> : item}
+                      {no && <svg class="mm-file__strike" viewBox="0 0 200 22" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d={strike} /></svg>}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </div>
+          <div class="mm-file__side" aria-hidden="true">
+            <figure class="mm-file__photo">
+              <span class="mm-file__clip"></span>
+              <div class={`mm-file__pic mm-file__pic--${i}`}>
+                {i === 0 && <>
+                  <span class="mm-file__p" style="--h:64%;--c:var(--logo-red)"></span>
+                  <span class="mm-file__p" style="--h:59%;--c:var(--logo-orange-4)"><i></i></span>
+                  <span class="mm-file__p" style="--h:48%;--c:var(--logo-orange-3)"></span>
+                  <span class="mm-file__p" style="--h:34%;--c:var(--logo-orange-2)"></span>
+                </>}
+                {i === 1 && <>
+                  {[38, 56, 47, 80].map((h, k) => <span class="mm-file__bar" style={`--v:${h}%;--k:${k};--c:${colors[k]}`}></span>)}
+                  <svg class="mm-file__trend" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M8 70 L36 52 L62 58 L92 18" /></svg>
+                </>}
+                {i === 2 && <>
+                  <svg class="mm-file__routes" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    {around.map(([, x, y]) => <path vector-effect="non-scaling-stroke" d={`M50 54 Q${(50 + x) / 2 + (y < 50 ? -6 : 6)} ${(54 + y) / 2 - 8} ${x} ${y}`} />)}
+                  </svg>
+                  {around.map(([c, x, y], k) => <img class="mm-file__flag" src={`/images/flags/${c}.svg`} alt="" style={`left:${x}%;top:${y}%;--k:${k}`} loading="lazy" decoding="async" />)}
+                  <img class="mm-file__flag mm-file__flag--kg" src="/images/flags/kg.svg" alt="" style="left:50%;top:54%" loading="lazy" decoding="async" />
+                </>}
+                {i === 3 && <>
+                  <span class="mm-file__badge" style="--c:var(--logo-orange-2);--r:9deg"><i></i></span>
+                  <span class="mm-file__badge" style="--c:var(--logo-red);--r:-7deg"><i></i></span>
+                </>}
+              </div>
+              <figcaption>{f.captions[i]}</figcaption>
+            </figure>
+            <span class="mm-file__stamp"><span>{f.stamps[i]}</span></span>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</div>
+
+<script>
+  // Turns the tabs on a timer. The active tab shows a thin bar filling up until the next one opens.
+  const EVERY = 3500;   // time on each sheet
+  const HOLD = 6000;    // a sheet opened by hand stays this long before the turning goes on
+  let cleanups: (() => void)[] = [];
+
+  function setup() {
+    document.querySelectorAll<HTMLElement>('[data-file]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = '1';
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-file-tab]')];
+      const pages = [...root.querySelectorAll<HTMLElement>('[data-file-page]')];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const outTimers = new Map<HTMLElement, number>();
+      let cur = 0, timer = 0, visible = false, focused = false;
+
+      const running = () => !reduce && visible && !focused;
+      const schedule = (wait = EVERY) => {
+        clearTimeout(timer);
+        root.style.setProperty('--every', `${wait}ms`);
+        root.classList.toggle('is-paused', !running());
+        if (running()) timer = window.setTimeout(() => show((cur + 1) % pages.length), wait);
+      };
+      const show = (n: number, focus = false, wait = EVERY) => {
+        if (n !== cur) {
+          const out = pages[cur], next = pages[n];
+          clearTimeout(outTimers.get(next));
+          next.classList.remove('is-out');
+          out.classList.remove('is-on');
+          out.inert = true;
+          if (!reduce) {
+            out.classList.add('is-out');
+            outTimers.set(out, window.setTimeout(() => out.classList.remove('is-out'), 360));
+          }
+          next.inert = false;
+          next.classList.add('is-on');
+          tabs[cur].setAttribute('aria-selected', 'false'); tabs[cur].tabIndex = -1;
+          tabs[n].setAttribute('aria-selected', 'true'); tabs[n].tabIndex = 0;
+          cur = n;
+        }
+        if (focus) tabs[n].focus();
+        schedule(wait);
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => { if (i !== cur) show(i, false, HOLD); });
+        tab.addEventListener('keydown', (e) => {
+          const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (step) { e.preventDefault(); show((cur + step + tabs.length) % tabs.length, true, HOLD); }
+          else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); show(e.key === 'Home' ? 0 : tabs.length - 1, true, HOLD); }
+        });
+      });
+      root.addEventListener('focusin', (e) => { focused = (e.target as HTMLElement).matches(':focus-visible'); schedule(); });
+      root.addEventListener('focusout', (e) => { if (!root.contains(e.relatedTarget as Node)) { focused = false; schedule(); } });
+
+      const io = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (visible) root.classList.add('is-live');
+        schedule();
+      }, { threshold: 0.3 });
+      io.observe(root);
+      cleanups.push(() => { io.disconnect(); clearTimeout(timer); outTimers.forEach((t) => clearTimeout(t)); });
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => { cleanups.forEach((c) => c()); cleanups = []; });
+</script>

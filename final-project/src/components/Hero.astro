@@ -1,0 +1,44 @@
+---
+import { useT, href, type Lang } from '../i18n';
+import { site, pickPeople } from '../lib/content';
+import Profile from './Profile.astro';
+import Seal from './Seal.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// Who appears in the hero is set in the admin panel (Home); anyone who left is replaced by the next person with a photo.
+const [front, back] = pickPeople([site.home.heroFront, site.home.heroBack], 2);
+const faces = pickPeople(site.home.heroFaces, 3, (p) => p !== front && p !== back);
+---
+<section class="mm-hero">
+  <div class="mm-hero__inner">
+    <div>
+      <p class="mm-eyebrow mm-hero__kicker"><span class="mm-plus" aria-hidden="true"></span>{t.hero.kicker}</p>
+      <h1 class="display mm-hero__title">{t.hero.before}<span class="mm-m" aria-hidden="true"><img src="/images/logo/mercymed-emblem-no-red.svg" alt="" width="145" height="160"></span><span class="mm-sr">{lang === 'en' ? 'M' : 'М'}</span>{t.hero.mRest}{t.hero.after} {faces.length > 0 && <span class="mm-faces" aria-hidden="true">{faces.map((f) => <img src={f.photo} alt="" width="96" height="96">)}</span>}</h1>
+      <p class="lead mm-hero__lead">{t.hero.lead}</p>
+      <div class="mm-hero__actions">
+        <a class="mm-btn mm-btn--primary mm-btn--lg" href={href(lang, 'book')}>{t.common.bookAppointment}</a>
+        <a class="mm-btn mm-btn--link" href={href(lang, 'doctors')}>{t.common.meetTeam}<Icon name="arrow-right" /></a>
+      </div>
+    </div>
+    <div class="mm-stage" aria-label={t.hero.team}>
+      <div class="mm-panel" aria-hidden="true"></div>
+      {back && <Profile person={back} lang={lang} variant="back" eager />}
+      {front && <Profile person={front} lang={lang} variant="front" nameOverride={front.short} eager />}
+      {t.hero.note && front && (
+        <div class="mm-stage__note mm-stage__note--front">
+          <span class="mm-note-hand">{t.hero.note}</span>
+          <svg class="mm-arrow" viewBox="0 0 64 84" aria-hidden="true"><path d="M8 6 C 40 2, 56 20, 38 34 S 18 60, 40 76" /><path d="M30 70 L41 78 L46 65" /></svg>
+        </div>
+      )}
+      {t.hero.noteBack && back && (
+        <div class="mm-stage__note mm-stage__note--back">
+          <svg class="mm-arrow" viewBox="0 0 64 70" aria-hidden="true"><path d="M14 66 C -2 54, 6 36, 26 36 S 54 26, 46 8" /><path d="M36 14 L46 5 L54 16" /></svg>
+          <span class="mm-note-hand">{t.hero.noteBack}</span>
+        </div>
+      )}
+      <Seal lang={lang} id="seal-hero" />
+    </div>
+  </div>
+</section>

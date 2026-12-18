@@ -1,0 +1,280 @@
+---
+// The lab discount as a printed paper coupon from Express Lab. Pull the stub (or tap it): the perforation rips as you pull,
+// paper bits fly, the stub swings off and falls, a "−30%" stamp lands and the booking button appears.
+// Without JavaScript the stub is just a button and the booking link is still in the page.
+import { useT, href, type Lang } from '../i18n';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+// a fixed, made-up barcode (same on every build)
+const bars: [number, number][] = [];
+let x = 0, seed = 30;
+while (x < 132) { seed = (seed * 9301 + 49297) % 233280; const w = 1 + (seed % 3); bars.push([x, w]); x += w + 1 + ((seed >> 3) % 3); }
+---
+<aside class="mm-tk" data-coupon aria-label={`${t.promo.big} ${t.promo.what}`}>
+  <div class="mm-tk__main">
+    <!-- a printed coupon on cream paper: double red frame, a "COUPON" tab, the offer in slightly uneven ink,
+         a halftone screen, a typewriter serial and a faint fold. The paper texture is laid over it in CSS. -->
+    <svg class="mm-tk__defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="tk-ink" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.1" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="11" result="s" />
+        <feColorMatrix in="s" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 0 0 7.6" result="holes" />
+        <feComposite in="d" in2="holes" operator="in" />
+      </filter>
+    </svg>
+    <div class="mm-tk__card">
+      <span class="mm-tk__tab mm-tk__ink">{t.promo.coupon}</span>
+      <div class="mm-tk__text">
+        <p class="mm-tk__meta mm-tk__ink">{t.promo.sticker}</p>
+        <p class="mm-tk__big"><strong class="mm-tk__ink">{t.promo.big}</strong> <span class="mm-tk__ink">{t.promo.what}</span></p>
+      </div>
+      <span class="mm-tk__dots" aria-hidden="true"></span>
+      <span class="mm-tk__serial mm-tk__ink">№ EL-0030</span>
+      <span class="mm-tk__crease" aria-hidden="true"></span>
+    </div>
+  </div>
+
+  <div class="mm-tk__slot">
+    <div class="mm-tk__reveal">
+      <span class="mm-tk__stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="tk-ring" d="M50 50m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0" /></defs>
+          <circle cx="50" cy="50" r="46" class="mm-tk__stamp-o" />
+          <circle cx="50" cy="50" r="30" class="mm-tk__stamp-i" />
+          <text class="mm-tk__stamp-ring"><textPath href="#tk-ring" textLength="220" lengthAdjust="spacing">MERCYMED ✚ EXPRESS LAB ✚</textPath></text>
+          <text x="50" y="55.5" text-anchor="middle" class="mm-tk__stamp-big">{t.promo.big}</text>
+        </svg>
+      </span>
+      <span class="mm-tk__done mm-sr" aria-live="polite" data-coupon-done hidden>{t.promo.couponReady}</span>
+      <a class="mm-btn mm-btn--primary mm-btn--lg mm-tk__btn" href={`${href(lang, 'book')}?service=laboratory&coupon=EL-0030`}>{t.promo.use}<Icon name="arrow-right" /></a>
+    </div>
+
+    <button class="mm-tk__stub" type="button" data-coupon-stub>
+      <span class="mm-tk__stub-top"><span>{t.promo.coupon}</span><span>EL-0030</span></span>
+      <span class="mm-tk__stub-big">{t.promo.big}</span>
+      <svg class="mm-tk__barcode" viewBox="0 0 132 24" preserveAspectRatio="none" aria-hidden="true">
+        {bars.map(([bx, w]) => <rect x={bx} y="0" width={w} height="24" />)}
+      </svg>
+      <span class="mm-tk__stub-tear"><Icon name="scissors" />{t.promo.tear}</span>
+      <span class="mm-tk__stub-hint">{t.promo.hint}</span>
+    </button>
+
+    <span class="mm-tk__perf" aria-hidden="true"><Icon name="scissors" class="mm-tk__scissors" /></span>
+    <span class="mm-tk__zip" aria-hidden="true"></span>
+  </div>
+</aside>
+
+<script>
+  // Tear-off coupon. Pulling the stub rips the perforation little by little (paper bits fly off the rip);
+  // let go early and it springs back, pull far enough (or just tap) and the rest of the seam rips at once,
+  // the stub swings off and falls, a stamp lands with a thump and confetti, and the booking button appears.
+  const BRAND = ['#e2300a', '#ffd84d', '#ffffff', '#ff8a5c'];
+
+  function setup() {
+    document.querySelectorAll<HTMLElement>('[data-coupon]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = '1';
+      const stub = root.querySelector<HTMLButtonElement>('[data-coupon-stub]')!;
+      const done = root.querySelector<HTMLElement>('[data-coupon-done]')!;
+      const slot = root.querySelector<HTMLElement>('.mm-tk__slot')!;
+      const stamp = root.querySelector<HTMLElement>('.mm-tk__stamp')!;
+      const perf = root.querySelector<HTMLElement>('.mm-tk__perf')!;
+      const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const stacked = () => window.matchMedia('(max-width: 734px)').matches;
+
+      let sx = 0, sy = 0, dx = 0, dy = 0, dragging = false, moved = false, rip = 0, lastBit = 0, busy = false;
+
+      // ---- little paper bits flying off the rip ----
+      const bit = (x: number, y: number, n = 1, big = false) => {
+        if (reduce()) return;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement('i');
+          el.className = 'mm-tk__bit';
+          const s = (big ? 5 : 3) + Math.random() * (big ? 6 : 4);
+          el.style.cssText = `left:${x}px;top:${y}px;width:${s}px;height:${s * (0.5 + Math.random())}px;background:${Math.random() < .6 ? '#fff6dc' : '#ffd84d'}`;
+          root.appendChild(el);
+          const a = (stacked() ? -Math.PI / 2 : 0) + (Math.random() - 0.5) * 2.4;
+          const v = (big ? 70 : 34) + Math.random() * (big ? 90 : 40);
+          el.animate([
+            { transform: 'translate(-50%,-50%) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(a) * v}px), calc(-50% + ${Math.sin(a) * v * 0.6 + 60}px)) rotate(${(Math.random() - .5) * 720}deg)`, opacity: 0 },
+          ], { duration: 700 + Math.random() * 500, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => el.remove();
+        }
+      };
+      // where the seam is, in coordinates of the coupon, and a point at progress p (0..1) along it
+      const seam = (p: number) => {
+        const r = root.getBoundingClientRect(), s = slot.getBoundingClientRect();
+        return stacked() ? [s.left - r.left + 14 + (s.width - 28) * p, s.top - r.top] : [s.left - r.left, s.top - r.top + 14 + (s.height - 28) * p];
+      };
+      const setRip = (p: number) => {
+        rip = Math.max(0, Math.min(1, p));
+        root.style.setProperty('--rip', rip.toFixed(3));
+      };
+
+      // ---- the full tear ----
+      const finish = async () => {
+        if (busy || root.classList.contains('is-torn')) return;
+        busy = true;
+        if (reduce()) {
+          try { sessionStorage.setItem('mm-coupon', 'EL-0030'); } catch { /* storage blocked */ }
+          root.classList.add('is-torn', 'is-stamped'); stub.hidden = true; done.hidden = false; return;
+        }
+        try { sessionStorage.setItem('mm-coupon', 'EL-0030'); } catch { /* storage blocked */ }
+        root.classList.add('is-ripping');
+        // 1. the rest of the seam rips, bits fly along it
+        const from = rip, t0 = performance.now(), dur = 380 * (1 - from) + 80;
+        await new Promise<void>((res) => {
+          const step = (now: number) => {
+            const k = Math.min(1, (now - t0) / dur);
+            const p = from + (1 - from) * k;
+            setRip(p);
+            const [bx, by] = seam(p); bit(bx, by, 2);
+            k < 1 ? requestAnimationFrame(step) : res();
+          };
+          requestAnimationFrame(step);
+        });
+        // 2. torn edges; the stub comes off and flutters down like a piece of paper
+        root.classList.add('is-torn');
+        stub.style.translate = ''; stub.style.rotate = '';
+        drop();
+        const [ex, ey] = seam(0.5); bit(ex, ey, 10, true);
+        // 3. the stamp lands while the stub is still falling
+        setTimeout(() => {
+          root.classList.add('is-stamped');
+          stamp.animate([
+            { transform: 'scale(2.4) rotate(-40deg)', opacity: 0 },
+            { transform: 'scale(.86) rotate(-10deg)', opacity: 1, offset: .62 },
+            { transform: 'scale(1.06) rotate(-13deg)', offset: .82 },
+            { transform: 'scale(1) rotate(-12deg)', opacity: 1 },
+          ], { duration: 520, easing: 'cubic-bezier(.3,0,.3,1)', fill: 'both' });
+          setTimeout(() => {
+            root.animate([{ translate: '0 0' }, { translate: '0 3px' }, { translate: '0 -1px' }, { translate: '0 0' }], { duration: 260 });
+            confetti();
+            done.hidden = false;
+          }, 330);
+        }, 420);
+      };
+
+      // The torn-off stub falls like paper: a copy of it is lifted out of the page (so nothing clips it),
+      // pushed the way it was pulled, then drifts down while swinging side to side, tilting into each swing,
+      // slowing at the ends of a swing and dropping faster through the middle, until it leaves the screen.
+      const drop = () => {
+        const r = stub.getBoundingClientRect();
+        const ghost = document.createElement('div');
+        ghost.className = 'mm-tk is-torn mm-tk__ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+        const copy = stub.cloneNode(true) as HTMLElement;
+        copy.removeAttribute('data-coupon-stub'); copy.tabIndex = -1;
+        copy.style.cssText = '';
+        ghost.appendChild(copy);
+        document.body.appendChild(ghost);
+        stub.hidden = true;
+
+        const tapped = Math.hypot(dx, dy) < 10;
+        const dir = tapped ? (stacked() ? (Math.random() < .5 ? -1 : 1) : 1) : (dx >= 0 ? 1 : -1);
+        let x = 0, y = 0;
+        let vx = tapped ? dir * 60 : Math.max(-150, Math.min(150, dx * 2));
+        let vy = tapped ? -110 : Math.max(-160, Math.min(240, dy * 2.4)) - 40;
+        let rz = 0, wz = dir * 35;                              // a slow turn (deg, deg/s)
+        let phase = 0;
+        const omega = 5.2 + Math.random() * 1.2;               // ~1 swing a second
+        const t0 = performance.now(); let last = t0;
+        const step = (now: number) => {
+          if (!ghost.isConnected) { busy = false; return; }
+          const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+          const t = (now - t0) / 1000;
+          // gravity with air drag: the paper quickly reaches a slow falling speed
+          vy += (1500 - 3.2 * vy) * dt;
+          vx *= Math.exp(-2.2 * dt);
+          wz *= Math.exp(-1.6 * dt);
+          phase += omega * dt;
+          const swing = Math.min(1, t / 0.45);                 // the flutter builds up after the release
+          const glide = 0.5 + 0.5 * Math.abs(Math.cos(phase)); // slow at the ends of a swing, faster in between
+          y += vy * (1 - swing * (1 - glide)) * dt;
+          x += vx * dt;
+          rz += wz * dt;
+          const sway = swing * 46 * Math.sin(phase);
+          const tilt = swing * 16 * Math.cos(phase);           // leans into the direction it swings
+          const flip = swing * 30 * Math.sin(phase * 0.9 + 0.6);
+          const bottom = r.top + y + r.height * 0.3;
+          const fade = Math.max(0, Math.min(1, (window.innerHeight + 40 - bottom) / 140, (2.9 - t) / 0.5));
+          ghost.style.transform = `perspective(900px) translate3d(${x + sway}px, ${y}px, 0) rotate(${rz + tilt}deg) rotateX(${flip}deg) rotateY(${flip * 0.35}deg)`;
+          ghost.style.opacity = String(fade);
+          if (fade <= 0) { ghost.remove(); busy = false; return; }
+          requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+
+      const confetti = () => {
+        const r = root.getBoundingClientRect(), s = stamp.getBoundingClientRect();
+        const cx = s.left - r.left + s.width / 2, cy = s.top - r.top + s.height / 2;
+        for (let i = 0; i < 26; i++) {
+          const el = document.createElement('i');
+          el.className = 'mm-tk__confetti' + (i % 3 === 0 ? ' mm-tk__confetti--plus' : '');
+          el.style.cssText = `left:${cx}px;top:${cy}px;--c:${BRAND[i % BRAND.length]}`;
+          root.appendChild(el);
+          const a = Math.random() * Math.PI * 2, v = 50 + Math.random() * 110;
+          el.animate([
+            { transform: 'translate(-50%,-50%) scale(.4) rotate(0deg)', opacity: 1 },
+            { transform: `translate(calc(-50% + ${Math.cos(a) * v}px), calc(-50% + ${Math.sin(a) * v}px)) scale(1) rotate(${Math.random() * 360}deg)`, opacity: 1, offset: .55 },
+            { transform: `translate(calc(-50% + ${Math.cos(a) * v * 1.2}px), calc(-50% + ${Math.sin(a) * v + 70}px)) scale(.8) rotate(${Math.random() * 720}deg)`, opacity: 0 },
+          ], { duration: 1000 + Math.random() * 500, easing: 'cubic-bezier(.15,.7,.4,1)' }).onfinish = () => el.remove();
+        }
+      };
+
+      // ---- pulling ----
+      const TEAR = 110;
+      // the pull can start on the stub itself or on the scissors / dotted seam; the stub then follows the pointer
+      const start = (e: PointerEvent) => {
+        if (busy || root.classList.contains('is-torn')) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        e.preventDefault();
+        dragging = true; moved = false; sx = e.clientX; sy = e.clientY; dx = dy = 0;
+        stub.setPointerCapture(e.pointerId);
+        root.classList.add('is-pulling');
+      };
+      stub.addEventListener('pointerdown', start);
+      perf.addEventListener('pointerdown', start);
+      stub.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - sx; dy = e.clientY - sy;
+        const d = Math.hypot(dx, dy);
+        if (d > 4) moved = true;
+        // paper resists: follows a little, tilts toward the pull, and the seam rips from the top down
+        const k = Math.min(d, TEAR) / (d || 1);
+        stub.style.translate = `${dx * k * 0.35}px ${dy * k * 0.35}px`;
+        stub.style.rotate = `${Math.max(-10, Math.min(10, (stacked() ? dx : dy) * 0.08))}deg`;
+        const p = Math.min(d / TEAR, 1);
+        if (p > rip) {
+          setRip(p);
+          const now = performance.now();
+          if (now - lastBit > 45) { lastBit = now; const [bx, by] = seam(rip); bit(bx, by, 1); }
+        }
+        if (d > TEAR) { dragging = false; root.classList.remove('is-pulling'); finish(); }
+      });
+      const release = (cancel = false) => {
+        if (!dragging) return;
+        dragging = false;
+        root.classList.remove('is-pulling');
+        stub.style.translate = ''; stub.style.rotate = '';
+        // a tap (on the stub or on the scissors) tears it off straight away
+        if (!moved && !cancel) { finish(); return; }
+        // not far enough: the seam "un-rips" back
+        if (!reduce()) {
+          const from = rip, t0 = performance.now();
+          const back = (now: number) => { const k = Math.min(1, (now - t0) / 260); setRip(from * (1 - k)); if (k < 1 && !busy) requestAnimationFrame(back); };
+          requestAnimationFrame(back);
+        } else setRip(0);
+      };
+      stub.addEventListener('pointerup', () => release());
+      stub.addEventListener('pointercancel', () => release(true));
+      stub.addEventListener('click', () => { if (!moved) finish(); moved = false; });
+    });
+  }
+  document.addEventListener('astro:page-load', setup);
+</script>

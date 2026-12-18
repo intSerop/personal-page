@@ -1,0 +1,13 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; title: string; lead?: string; link?: { href: string; label: string }; center?: boolean }
+const { eyebrow, title, lead, link, center = false } = Astro.props;
+---
+<div class={link ? 'mm-sechead__row' : undefined} style={link ? undefined : 'display:contents'}>
+  <div class={`mm-sechead${center ? ' mm-sechead--center' : ''}`}>
+    {eyebrow && <p class="mm-eyebrow"><span class="mm-plus" aria-hidden="true"></span>{eyebrow}</p>}
+    <h2 class="title-2" set:html={title} />
+    {lead && <p class="lead mm-sechead__lead">{lead}</p>}
+  </div>
+  {link && <a class="mm-btn mm-btn--link" href={link.href}>{link.label}<Icon name="arrow-right" /></a>}
+</div>

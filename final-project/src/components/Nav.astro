@@ -1,0 +1,135 @@
+---
+import { href, useT, loc, type Lang } from '../i18n';
+import LangSwitch from './LangSwitch.astro';
+import Icon from './Icon.astro';
+import SocialLinks from './SocialLinks.astro';
+import { groups as serviceGroups, services, withPhoto } from '../lib/content';
+interface Props { lang: Lang; page: string }
+const { lang, page } = Astro.props;
+const t = useT(lang);
+
+const groups = serviceGroups.map((g) => ({
+  id: g.id,
+  name: loc(g.name, lang),
+  items: services.filter((s) => s.group === g.id).slice(0, 3).map((s) => ({ name: loc(s.name, lang), href: href(lang, `services/${s.slug}`) })),
+})).filter((g) => g.items.length);
+const people = withPhoto.slice(0, 6);
+const aboutLinks = [
+  { p: 'about', label: t.nav.about, sub: t.aboutPage.lead },
+  { p: 'mobile-clinics', label: t.nav.mobile, sub: t.home.mobileTitle },
+  { p: 'education', label: t.nav.education, sub: t.eduPage.ebmTitle },
+  { p: 'contact', label: t.nav.contact, sub: t.contactPage.lead },
+];
+const all = [
+  ['', t.nav.home], ['doctors', t.nav.doctors], ['international', t.nav.international], ['organisations', t.nav.organisations],
+  ['about', t.nav.about], ['mobile-clinics', t.nav.mobile], ['education', t.nav.education], ['contact', t.nav.contact],
+] as const;
+---
+<header class="mm-nav" transition:animate="none">
+  <div class="mm-container mm-nav__inner">
+    <a class="mm-nav__logo" href={href(lang)} aria-label="MercyMed"><img src="/images/logo/mercymed-logo-horizontal.svg" alt="MercyMed" width="186" height="58"></a>
+    <ul class="mm-nav__links">
+      <li class="mm-dd">
+        <a class="mm-dd__top" href={href(lang, 'services')} aria-current={page === 'services' ? 'page' : undefined}>{t.nav.services}<Icon name="chevron-down" class="mm-dd__chev" /></a>
+        <div class="mm-dd__panel mm-dd__panel--start"><div class="mm-dd__clip"><div class="mm-dd__card mm-dd__card--services">
+          <div class="mm-dd__groups">
+            {groups.map((g) => (
+              <div class="mm-dd__group">
+                <p class="mm-dd__label">{g.name}</p>
+                {g.items.map((i) => <a class="mm-dd__link" href={i.href}>{i.name}</a>)}
+              </div>
+            ))}
+          </div>
+          <div class="mm-dd__promo mm-panel">
+            <span class="mm-sticker">{t.promo.big}</span>
+            <p class="mm-dd__promo-title">{t.promo.what}</p>
+            <a class="mm-btn mm-btn--light mm-btn--sm" href={href(lang, 'book')}>{t.common.bookAppointment}</a>
+            <a class="mm-dd__all" href={href(lang, 'services')}>{t.common.allServices}<Icon name="arrow-right" /></a>
+          </div>
+        </div></div></div>
+      </li>
+      <li class="mm-dd">
+        <a class="mm-dd__top" href={href(lang, 'doctors')} aria-current={page === 'doctors' ? 'page' : undefined}>{t.nav.doctors}<Icon name="chevron-down" class="mm-dd__chev" /></a>
+        <div class="mm-dd__panel"><div class="mm-dd__clip"><div class="mm-dd__card mm-dd__card--team">
+          <div class="mm-dd__people">
+            {people.map((p) => (
+              <a class="mm-dd__person" href={p.bookable ? `${href(lang, 'book')}?doctor=${p.slug}` : href(lang, 'doctors')}>
+                <img src={p.photo} alt="" width="56" height="56" loading="lazy">
+                <span><strong>{p.name}</strong><small>{loc(p.role, lang)}</small></span>
+              </a>
+            ))}
+          </div>
+          <a class="mm-dd__all" href={href(lang, 'doctors')}>{t.home.teamLink}<Icon name="arrow-right" /></a>
+        </div></div></div>
+      </li>
+      <li><a class="mm-dd__top" href={href(lang, 'international')} aria-current={page === 'international' ? 'page' : undefined}>{t.nav.international}</a></li>
+      <li class="mm-dd">
+        <a class="mm-dd__top" href={href(lang, 'organisations')} aria-current={page === 'organisations' ? 'page' : undefined}>{t.nav.organisations}<Icon name="chevron-down" class="mm-dd__chev" /></a>
+        <div class="mm-dd__panel"><div class="mm-dd__clip"><div class="mm-dd__card mm-dd__card--about">
+          <a class="mm-dd__row" href={href(lang, 'organisations')}><span class="mm-plus" aria-hidden="true"></span><span><strong>{t.orgPage.ddCheckups}</strong><small>{t.orgPage.lead}</small></span></a>
+          <a class="mm-dd__row" href={`${href(lang, 'organisations')}#partners`}><span class="mm-plus" aria-hidden="true"></span><span><strong>{t.orgPage.ddPartners}</strong><small>{t.orgPage.partners.lead}</small></span></a>
+        </div></div></div>
+      </li>
+      <li class="mm-dd">
+        <a class="mm-dd__top" href={href(lang, 'about')} aria-current={['about', 'mobile-clinics', 'education', 'contact'].includes(page) ? 'page' : undefined}>{t.nav.about}<Icon name="chevron-down" class="mm-dd__chev" /></a>
+        <div class="mm-dd__panel mm-dd__panel--end"><div class="mm-dd__clip"><div class="mm-dd__card mm-dd__card--about">
+          {aboutLinks.map((l) => (
+            <a class="mm-dd__row" href={href(lang, l.p)}><span class="mm-plus" aria-hidden="true"></span><span><strong>{l.label}</strong><small>{l.sub}</small></span></a>
+          ))}
+        </div></div></div>
+      </li>
+    </ul>
+    <div class="mm-nav__actions">
+      {page !== 'book' && <a class="mm-btn mm-btn--primary mm-btn--sm" href={href(lang, 'book')}>{t.nav.book}</a>}
+      <LangSwitch lang={lang} page={page} />
+      <button class="mm-btn mm-btn--quiet mm-btn--sm mm-btn--icon mm-nav__menu" type="button" aria-label={t.nav.menu} aria-haspopup="dialog" data-menu-open><Icon name="menu" /></button>
+    </div>
+  </div>
+  <span class="mm-progress" aria-hidden="true"></span>
+</header>
+
+<dialog class="mm-sheet" id="menu" aria-label={t.nav.menu}>
+  <div class="mm-sheet__inner">
+    <div class="mm-sheet__top">
+      <img src="/images/logo/mercymed-logo-horizontal.svg" alt="MercyMed" width="186" height="58">
+      <div class="mm-sheet__actions">
+        <LangSwitch lang={lang} page={page} />
+        <button class="mm-btn mm-btn--quiet mm-btn--sm mm-btn--icon" type="button" aria-label={t.nav.close} data-menu-close><Icon name="x" /></button>
+      </div>
+    </div>
+    <ul class="mm-sheet__links">
+      <li>
+        <details class="mm-sheet__acc">
+          <summary>{t.nav.services}<Icon name="chevron-down" /></summary>
+          <div class="mm-sheet__sub">
+            {groups.map((g) => <a href={`${href(lang, 'services')}#svc-${g.id}`}>{g.name}</a>)}
+            <a class="mm-sheet__suball" href={href(lang, 'services')}>{t.common.allServices}<Icon name="arrow-right" /></a>
+          </div>
+        </details>
+      </li>
+      {all.map(([p, label]) => (<>
+        <li><a href={href(lang, p)} aria-current={page === p ? 'page' : undefined}>{label}<Icon name="chevron-right" /></a></li>
+        {p === 'organisations' && <li><a class="mm-sheet__subitem" href={`${href(lang, 'organisations')}#partners`}>{t.orgPage.ddPartners}<Icon name="chevron-right" /></a></li>}
+      </>))}
+    </ul>
+    <a class="mm-btn mm-btn--primary mm-btn--lg mm-btn--block" href={href(lang, 'book')}>{t.common.bookAppointment}</a>
+    <SocialLinks lang={lang} />
+  </div>
+</dialog>
+
+<script>
+  // Runs on first load and after every in-place page swap.
+  document.addEventListener('astro:page-load', () => {
+    const dialog = document.getElementById('menu') as HTMLDialogElement | null;
+    document.querySelector('[data-menu-open]')?.addEventListener('click', () => dialog?.showModal());
+    document.querySelector('[data-menu-close]')?.addEventListener('click', () => dialog?.close());
+    dialog?.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    onScroll();
+  });
+  // Brand-coloured reading progress line under the header
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    document.querySelector<HTMLElement>('.mm-progress')?.style.setProperty('--p', String(max > 0 ? window.scrollY / max : 0));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>

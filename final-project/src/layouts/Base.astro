@@ -1,0 +1,152 @@
+---
+import '../styles/tokens.css';
+import '../styles/mm.css';
+import '../styles/site.css';
+import '../styles/motion.css';
+import '../styles/ambient.css';
+import '../styles/vis.css';
+import '../styles/pages.css';
+import { langs, href, htmlLang, useT, loc, type Lang } from '../i18n';
+import { site, team } from '../lib/content';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import BookBar from '../components/BookBar.astro';
+import { ClientRouter } from 'astro:transitions';
+
+interface Props { lang: Lang; page: string; title?: string; description?: string }
+const { lang, page, title, description } = Astro.props;
+const t = useT(lang);
+const fullTitle = title ? `${title} | ${t.meta.suffix}` : t.meta.homeTitle;
+const desc = description ?? t.meta.homeDesc;
+const canonical = new URL(href(lang, page), Astro.site).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  name: 'MercyMed',
+  url: site.domain,
+  logo: new URL('/images/logo/mercymed-logo-stacked.svg', Astro.site).toString(),
+  address: { '@type': 'PostalAddress', streetAddress: site.address.en, addressLocality: 'Bishkek', addressCountry: 'KG' },
+  ...(site.phoneHref ? { telephone: site.phoneHref.replace('tel:', '') } : {}),
+  ...(site.instagramUrl ? { sameAs: [site.instagramUrl] } : {}),
+  medicalSpecialty: ['Pediatrics', 'Family medicine', 'Gynecology', 'Pulmonology'],
+  availableLanguage: [...new Set(['ky', 'ru', 'en', ...team.flatMap((p) => p.languages)])],
+};
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{fullTitle}</title>
+  <meta name="description" content={desc}>
+  <link rel="canonical" href={canonical}>
+  {langs.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, page), Astro.site).toString()}>)}
+  <link rel="alternate" hreflang="x-default" href={new URL(href('ru', page), Astro.site).toString()}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={desc}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content={lang === 'en' ? 'en' : `${lang}_KG`}>
+  <ClientRouter fallback="swap" />
+  {page === '' && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+</head>
+<body class={page === 'book' ? 'no-bookbar' : ''}>
+  <a class="mm-skip" href="#main">{t.common.skip}</a>
+  <Nav lang={lang} page={page} />
+  <main id="main"><slot /></main>
+  <Footer lang={lang} page={page} />
+  {page !== 'book' && <BookBar lang={lang} />}
+  <script>
+    import { navigate } from 'astro:transitions/client';
+    // Pages swap in place (Astro client router) instead of reloading. A language switch keeps the scroll position
+    // and skips the load animations, so only the words change.
+    const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let langSwap: { y: number } | null = null;
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('.mm-lang a');
+      if (!a) return;
+      try { localStorage.setItem('mm-lang', a.lang); } catch { /* storage blocked */ }
+      if (a.getAttribute('aria-current') === 'true') { e.preventDefault(); return; }
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const nav = a.closest<HTMLElement>('.mm-lang');
+      nav?.style.setProperty('--i', a.dataset.i ?? '0');
+      nav?.querySelectorAll('a').forEach((x) => x.removeAttribute('aria-current'));
+      a.setAttribute('aria-current', 'true');
+      (document.getElementById('menu') as HTMLDialogElement | null)?.close();
+      langSwap = { y: window.scrollY };
+      setTimeout(() => navigate(a.href, { history: 'replace' }), reduce() ? 0 : 240);
+    }, { capture: true });
+
+    document.addEventListener('astro:before-swap', (e) => {
+      e.newDocument.documentElement.classList.toggle('mm-langswap', !!langSwap);
+    });
+    document.addEventListener('astro:after-swap', () => {
+      if (langSwap) window.scrollTo({ top: langSwap.y, behavior: 'instant' });
+    });
+
+    // Scroll reveal: elements rise in as they come into view. It starts a little before an element reaches the screen
+    // and is quick, so a grid never looks empty while you scroll. Cards in a grid start together row by row.
+    const rules: [string, string, boolean][] = [
+      ['.mm-sechead, .mm-sechead__row', 'up', false],
+      ['.mm-grid > *, .mm-bentogrid > *, .mm-partners__grid > li, .mm-team > *, .mm-steps-list > li, .mm-points > li, .mm-helpgrid > li, .mm-pillars > *, .mm-timeline > li, .mm-offers__list > li, .mm-langs > span', 'up', true],
+      ['.mm-file', 'up', false],
+      ['.mm-faq > details, .mm-social > a, .mm-catalog__group', 'up', true],
+      ['.mm-promo, .mm-callout', 'zoom', false],
+      ['.mm-story-photo, .mm-ig__head, .mm-ebm__text', 'left', false],
+      ['.mm-prose, .mm-contact, .mm-bookarea__side, .mm-ebm .mm-pyr', 'right', false],
+    ];
+    const column = (el: HTMLElement) => {
+      const parent = el.parentElement;
+      if (!parent) return 0;
+      const cols = getComputedStyle(parent).gridTemplateColumns.split(' ').filter(Boolean).length || 1;
+      return [...parent.children].indexOf(el) % cols;
+    };
+    let io: IntersectionObserver | null = null;
+    document.addEventListener('astro:page-load', () => {
+      const swapped = !!langSwap;
+      langSwap = null;
+      io?.disconnect();
+      markBrokenImages();
+      if (!('IntersectionObserver' in window) || reduce()) return;
+      io = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io?.unobserve(en.target); }
+      }), { rootMargin: '0px 0px 12% 0px', threshold: 0 });
+      for (const [sel, dir, stagger] of rules) {
+        document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+          if (el.closest('.mm-hero, .mm-sheet, .mm-nav, astro-island, [data-reveal]')) return;
+          // After a language switch, whatever is already on screen stays put.
+          if (swapped && el.getBoundingClientRect().top < window.innerHeight) return;
+          el.setAttribute('data-reveal', dir);
+          if (stagger) el.style.setProperty('--d', Math.min(column(el), 3) * 70 + 'ms');
+          io!.observe(el);
+        });
+      }
+      // Safety: never leave anything hidden
+      setTimeout(() => document.querySelectorAll('[data-reveal]:not(.is-in)').forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('is-in');
+      }), 1500);
+    });
+
+    // A photo or logo that fails to load (a partner's site is down, a file was removed) never shows as a broken image:
+    // the image hides and its frame shows its own fallback.
+    function markBroken(img: HTMLImageElement) {
+      img.classList.add('is-broken');
+      img.closest('[data-img], .mm-story-photo, .mm-mosaic__tile, .mm-service, .mm-profile, .mm-bento__photo, .mm-timeline__pic')?.classList.add('is-broken');
+    }
+    function markBrokenImages() {
+      // (SVGs are skipped: some browsers report no natural size for them even when they load fine)
+      document.querySelectorAll<HTMLImageElement>('img').forEach((img) => {
+        const src = img.getAttribute('src') ?? '';
+        if (src && !/\.svg(\?|$)/i.test(src) && img.complete && img.naturalWidth === 0) markBroken(img);
+      });
+    }
+    document.addEventListener('error', (e) => { if (e.target instanceof HTMLImageElement) markBroken(e.target); }, true);
+  </script>
+</body>
+</html>

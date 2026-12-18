@@ -1,0 +1,17 @@
+---
+// Page title block. An optional `aside` slot puts a visual on the right on wider screens; `glow` adds a soft warm light behind it.
+interface Props { eyebrow: string; title: string; lead?: string; glow?: boolean; class?: string }
+const { eyebrow, title, lead, glow = false, class: cls = '' } = Astro.props;
+const hasAside = Astro.slots.has('aside');
+---
+<header class={['mm-pagehead', hasAside && 'mm-pagehead--aside', glow && 'mm-pagehead--glow', cls].filter(Boolean).join(' ')}>
+  <div class="mm-container mm-pagehead__grid">
+    <div class="mm-pagehead__text">
+      <p class="mm-eyebrow"><span class="mm-plus" aria-hidden="true"></span>{eyebrow}</p>
+      <h1 class="display" set:html={title} />
+      {lead && <p class="lead">{lead}</p>}
+      <slot />
+    </div>
+    {hasAside && <div class="mm-pagehead__aside"><slot name="aside" /></div>}
+  </div>
+</header>

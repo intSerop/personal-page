@@ -1,0 +1,288 @@
+{
+  "_readme": "The team, in the order shown on the site. The admin panel (/admin/) edits this file. 'photo' is a file in public/images/team (empty shows initials). 'home': shown in Our team on the home page. 'leader': shown in Who leads MercyMed on About. 'hidden': kept here but not shown. 'languagesToConfirm' marks languages still to be checked with the person.",
+  "people": [
+    {
+      "slug": "jonathan-williams",
+      "name": "Dr. Jonathan Williams",
+      "short": "Dr. Jonathan",
+      "photo": "jonathan-williams.jpg",
+      "bookable": true,
+      "languages": [
+        "en",
+        "ru"
+      ],
+      "languagesToConfirm": false,
+      "role": {
+        "en": "Chief doctor, pediatrics",
+        "ru": "Главный врач, педиатрия",
+        "ky": "Башкы дарыгер, педиатрия"
+      },
+      "bio": {
+        "en": "Pediatrician and chief doctor. Began MercyMed's mobile clinics over ten years ago together with Mahabat.",
+        "ru": "Педиатр и главный врач. Более десяти лет назад вместе с Махабат начал выездные клиники MercyMed.",
+        "ky": "Педиатр жана башкы дарыгер. Он жылдан ашык мурун Махабат менен бирге MercyMed көчмө клиникаларын баштаган."
+      },
+      "home": false,
+      "leader": true,
+      "hidden": false,
+      "countries": [
+        "US"
+      ]
+    },
+    {
+      "slug": "mahabat-alieva",
+      "name": "Mahabat Alieva",
+      "short": "Mahabat",
+      "photo": "mahabat-alieva.jpg",
+      "bookable": false,
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Director, nurse, doula",
+        "ru": "Директор, медсестра, доула",
+        "ky": "Директор, медайым, доула"
+      },
+      "bio": {
+        "en": "Co-founder of MercyMed and a certified doula. Supports families through pregnancy, birth and the weeks after.",
+        "ru": "Сооснователь MercyMed и сертифицированная доула. Сопровождает семьи во время беременности, родов и после них.",
+        "ky": "MercyMed негиздөөчүлөрүнүн бири жана сертификаттуу доула. Үй-бүлөлөрдү кош бойлуулукта, төрөттө жана андан кийин колдойт."
+      },
+      "home": false,
+      "leader": true,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    },
+    {
+      "slug": "lukas-meyer-landholt",
+      "name": "Dr. Lukas Meyer-Landholt",
+      "short": "Dr. Lukas",
+      "photo": "lukas-meyer-landholt.jpg",
+      "bookable": true,
+      "languages": [
+        "en",
+        "de",
+        "fr"
+      ],
+      "languagesToConfirm": false,
+      "role": {
+        "en": "Pediatrics, pediatric oncology",
+        "ru": "Педиатрия, детская онкология",
+        "ky": "Педиатрия, балдар онкологиясы"
+      },
+      "bio": {
+        "en": "Pediatrician from Switzerland. Also sees children with blood and oncological conditions.",
+        "ru": "Педиатр из Швейцарии. Также наблюдает детей с заболеваниями крови и онкологией.",
+        "ky": "Швейцариядан келген педиатр. Кан жана онкологиялык оорулары бар балдарды да кабыл алат."
+      },
+      "home": true,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "CH",
+        "DE",
+        "FR"
+      ]
+    },
+    {
+      "slug": "irina-pak",
+      "name": "Dr. Irina Pak",
+      "short": "Dr. Irina",
+      "photo": "irina-pak.jpg",
+      "bookable": true,
+      "languages": [
+        "ru",
+        "ky"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Pediatrics, family medicine",
+        "ru": "Педиатрия, семейная медицина",
+        "ky": "Педиатрия, үй-бүлөлүк медицина"
+      },
+      "bio": {
+        "en": "Cares for children and adults as a pediatrician and family doctor.",
+        "ru": "Принимает детей и взрослых как педиатр и семейный врач.",
+        "ky": "Педиатр жана үй-бүлөлүк дарыгер катары балдарды да, чоңдорду да кабыл алат."
+      },
+      "home": true,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    },
+    {
+      "slug": "nancy-yau",
+      "name": "Dr. Nancy Yau",
+      "short": "Dr. Nancy",
+      "photo": "nancy-yau.jpg",
+      "bookable": true,
+      "languages": [
+        "en",
+        "zh"
+      ],
+      "languagesToConfirm": false,
+      "role": {
+        "en": "Pediatrics",
+        "ru": "Педиатрия",
+        "ky": "Педиатрия"
+      },
+      "bio": {
+        "en": "Pediatrician for babies, children and teenagers.",
+        "ru": "Педиатр для малышей, детей и подростков.",
+        "ky": "Ымыркайлар, балдар жана өспүрүмдөр үчүн педиатр."
+      },
+      "home": true,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "US",
+        "CN"
+      ]
+    },
+    {
+      "slug": "nasyikat-dononbaeva",
+      "name": "Dr. Nasyikat Dononbaeva",
+      "short": "Dr. Nasyikat",
+      "photo": "nasyikat-dononbaeva.jpg",
+      "bookable": true,
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Internal medicine, pulmonology",
+        "ru": "Терапия, пульмонология",
+        "ky": "Терапия, пульмонология"
+      },
+      "bio": {
+        "en": "Adult medicine with a focus on the lungs and breathing.",
+        "ru": "Взрослая терапия с акцентом на лёгкие и дыхание.",
+        "ky": "Чоңдор үчүн терапия, өзгөчө өпкө жана дем алуу."
+      },
+      "home": false,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    },
+    {
+      "slug": "nabat-gasimova",
+      "name": "Dr. Nabat Gasimova",
+      "short": "Dr. Nabat",
+      "photo": "nabat-gasimova.jpg",
+      "bookable": true,
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Pediatrics, intensive care",
+        "ru": "Педиатрия, интенсивная терапия",
+        "ky": "Педиатрия, интенсивдүү терапия"
+      },
+      "bio": {
+        "en": "Pediatrician with experience in pediatric intensive care.",
+        "ru": "Педиатр с опытом работы в детской реанимации.",
+        "ky": "Балдар реанимациясында тажрыйбасы бар педиатр."
+      },
+      "home": false,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    },
+    {
+      "slug": "simbat-sadyrbaeva",
+      "name": "Dr. Symbat Sadyrbaeva",
+      "short": "Dr. Symbat",
+      "photo": "simbat-sadyrbaeva.jpg",
+      "bookable": true,
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Gynecology",
+        "ru": "Гинекология",
+        "ky": "Гинекология"
+      },
+      "bio": {
+        "en": "Gynecologist for women's health and pregnancy care.",
+        "ru": "Гинеколог: женское здоровье и ведение беременности.",
+        "ky": "Гинеколог: аялдардын ден соолугу жана кош бойлуулукту көзөмөлдөө."
+      },
+      "home": false,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    },
+    {
+      "slug": "madison-smith",
+      "name": "Madison Smith",
+      "short": "Madison",
+      "photo": "madison-smith.jpg",
+      "bookable": true,
+      "languages": [
+        "en"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Physical therapist",
+        "ru": "Физиотерапевт",
+        "ky": "Физиотерапевт"
+      },
+      "bio": {
+        "en": "Physiotherapy for children and adults: recovery, movement and strength.",
+        "ru": "Физиотерапия для детей и взрослых: восстановление, движение и сила.",
+        "ky": "Балдар жана чоңдор үчүн физиотерапия: калыбына келүү, кыймыл жана күч."
+      },
+      "home": false,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "US"
+      ]
+    },
+    {
+      "slug": "nargiza-islamova",
+      "name": "Nargiza Islamova",
+      "short": "Nargiza",
+      "photo": "",
+      "bookable": false,
+      "languages": [
+        "ky",
+        "ru"
+      ],
+      "languagesToConfirm": true,
+      "role": {
+        "en": "Ultrasound",
+        "ru": "УЗИ",
+        "ky": "УЗИ"
+      },
+      "bio": {
+        "en": "Ultrasound examinations, including pregnancy scans, after a consultation.",
+        "ru": "УЗИ-исследования, в том числе при беременности, после консультации врача.",
+        "ky": "УЗИ изилдөөлөрү, анын ичинде кош бойлуулукта, дарыгердин консультациясынан кийин."
+      },
+      "home": false,
+      "leader": false,
+      "hidden": false,
+      "countries": [
+        "KG"
+      ]
+    }
+  ]
+}

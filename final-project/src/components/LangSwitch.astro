@@ -1,0 +1,13 @@
+---
+import { langs, langCode, href, useT, type Lang } from '../i18n';
+interface Props { lang: Lang; page: string; class?: string }
+const { lang, page, class: cls = '' } = Astro.props;
+const t = useT(lang);
+const index = langs.indexOf(lang);
+---
+<nav class={`mm-lang mm-lang--slide ${cls}`} aria-label={t.nav.language} style={`--i:${index}`}>
+  <span class="mm-lang__thumb" aria-hidden="true"></span>
+  {langs.map((l, i) => (
+    <a href={href(l, page)} lang={l} hreflang={l} data-i={i} data-astro-prefetch="load" data-astro-history="replace" aria-current={l === lang ? 'true' : undefined} title={useT(l).langName}>{langCode[l]}</a>
+  ))}
+</nav>

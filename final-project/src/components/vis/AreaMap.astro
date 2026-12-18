@@ -1,0 +1,15 @@
+---
+// The clinic on a Google map, pinned at its exact spot (the point from MercyMed's 2GIS page), with a chip that opens
+// it in Google Maps. `compact`: a shorter card for the side of the booking area on the home page.
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang; compact?: boolean }
+const { lang, compact = false } = Astro.props;
+const t = useT(lang).vis.map;
+const point = '42.859336,74.681352';
+const src = `https://maps.google.com/maps?q=${point}&z=16&hl=${lang === 'en' ? 'en' : 'ru'}&output=embed`;
+const open = `https://www.google.com/maps/search/?api=1&query=${point}`;
+---
+<figure class:list={['mm-areamap', compact && 'mm-areamap--compact']}>
+  <iframe title={t.title} src={src} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <a class="mm-areamap__chip" href={open} target="_blank" rel="noopener"><img class="mm-areamap__logo" src="/images/logo/mercymed-emblem.svg" alt="" width="28" height="28" />{t.label}</a>
+</figure>

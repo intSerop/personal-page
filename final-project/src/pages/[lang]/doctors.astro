@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import TeamCluster from '../../components/vis/TeamCluster.astro';
+import Profile from '../../components/Profile.astro';
+import Icon from '../../components/Icon.astro';
+import { useT, href, staticLangPaths, type Lang } from '../../i18n';
+import { team, whatsappUrl } from '../../lib/content';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const d = t.doctorsPage;
+---
+<Base lang={lang} page="doctors" title={t.nav.doctors} description={d.lead}>
+  <PageHead eyebrow={d.eyebrow} title={d.title} lead={d.lead} glow>
+    <TeamCluster slot="aside" lang={lang} />
+  </PageHead>
+  <section class="mm-section mm-section--tight">
+    <div class="mm-container">
+      <div class="mm-team">
+        {team.map((p, i) => <Profile person={p} lang={lang} eager={i < 3} id={`doc-${p.slug}`} />)}
+        <article class="mm-helpcard mm-helpcard--photo">
+          <span class="mm-helpcard__mark" aria-hidden="true"><img src="/images/logo/mercymed-emblem.svg" alt="" width="28" height="28" /></span>
+          <h3>{d.helpTitle}</h3>
+          <p>{d.helpText}</p>
+          <div class="mm-helpcard__actions">
+            <a class="mm-btn mm-btn--whatsapp" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />{t.common.writeWhatsApp}</a>
+            <a class="mm-btn mm-btn--link" href={href(lang, 'book')}>{t.common.bookAppointment}<Icon name="arrow-right" /></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</Base>

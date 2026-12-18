@@ -1,0 +1,156 @@
+---
+// Organisations page head: the three offers as a fanned deck of cards (companies, students, embassies).
+// Tap a card or a tab and it comes to the front with a shuffle; the deck also turns by itself until you touch it.
+// Texts come from the page copy (admin panel: Texts → orgPage.offers).
+import { useT, type Lang } from '../../i18n';
+import Icon from '../Icon.astro';
+import { team } from '../../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = useT(lang).orgPage;
+const offers = p.offers.slice(0, 3);
+const looks = [
+  { tone: 'red', icon: 'building-2', extra: ['stethoscope', 'heart-pulse'] },
+  { tone: 'yellow', icon: 'graduation-cap', extra: ['school', 'calendar-check'] },
+  { tone: 'dark', icon: 'globe', extra: ['file-text', 'users'] },
+];
+// faces on the embassies card: the doctors who speak the most languages
+const polyglots = [...team].filter((x) => x.photo).sort((a, b) => b.languages.length - a.languages.length).slice(0, 4);
+const withPh = team.filter((x) => x.photo);
+const faces = [withPh.slice(0, 4), withPh.slice(4, 8), polyglots];
+---
+<div class="mm-deck" data-deck>
+  <div class="mm-deck__stack">
+    {offers.map((o, i) => (
+      <article class={`mm-deck__card mm-deck__card--${looks[i].tone}`} data-deck-card={i} data-pos={i} style={`z-index:${3 - i}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+        {i === 0 && (
+          <>
+            <div class="mm-deck__top">
+              <span class="mm-deck__logo"><img src="/images/logo/mercymed-emblem.svg" alt="" width="20" height="22"></span>
+              <span class="mm-deck__chip"><Icon name="calendar-check" />{o.chip}</span>
+            </div>
+            <h3 class="mm-deck__title">{o.t}</h3>
+            <div class="mm-cal" aria-hidden="true">
+              {p.deckDays.map((d, k) => (
+                <div class={`mm-cal__day${k === 1 || k === 3 ? ' is-on' : ''}`}>
+                  <span class="mm-cal__d">{d}</span>
+                  <span class="mm-cal__slot"></span>
+                  <span class="mm-cal__slot">{k === 1 ? '9:00' : k === 3 ? '14:30' : ''}</span>
+                  <span class="mm-cal__slot"></span>
+                </div>
+              ))}
+            </div>
+            <ul class="mm-deck__pills">{(o.items ?? []).map((x) => <li><Icon name="check" />{x}</li>)}</ul>
+            <div class="mm-deck__foot">
+              <span class="mm-deck__faces" aria-hidden="true">{faces[0].map((f) => <img src={f.photo} alt="" width="40" height="40" loading="lazy">)}</span>
+              <Icon name="building-2" class="mm-deck__foot-ico" />
+            </div>
+          </>
+        )}
+        {i === 1 && (
+          <>
+            <span class="mm-nb__rings" aria-hidden="true">{Array.from({ length: 9 }, () => <i></i>)}</span>
+            <span class="mm-nb__sticky" aria-hidden="true">{p.deckSticky}</span>
+            <Icon name="graduation-cap" class="mm-nb__doodle" />
+            <div class="mm-nb__body">
+              <span class="mm-deck__chip mm-deck__chip--ink"><Icon name="graduation-cap" />{o.chip}</span>
+              <h3 class="mm-deck__title">{o.t}</h3>
+              <ul class="mm-nb__list">
+                {(o.items ?? []).map((x) => (
+                  <li><svg class="mm-nb__tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13 C 6 14, 8 17, 9.5 19 C 12 13, 15 8, 21 4" /></svg>{x}</li>
+                ))}
+              </ul>
+              <div class="mm-deck__foot">
+                <span class="mm-deck__faces" aria-hidden="true">{faces[1].map((f) => <img src={f.photo} alt="" width="40" height="40" loading="lazy">)}</span>
+                <Icon name="school" class="mm-deck__foot-ico" />
+              </div>
+            </div>
+          </>
+        )}
+        {i === 2 && (
+          <>
+            <svg class="mm-pp__route" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M-10 170 C 90 40, 250 20, 410 120" />
+              <circle cx="128" cy="76" r="4" /><circle cx="300" cy="62" r="4" />
+            </svg>
+            <Icon name="globe" class="mm-pp__globe" />
+            <div class="mm-pp__head">
+              <span class="mm-pp__crest"><img src="/images/logo/mercymed-emblem.svg" alt="" width="18" height="20"></span>
+              <span class="mm-pp__kind">{p.deckPassport}<small>MercyMed · Bishkek</small></span>
+            </div>
+            <h3 class="mm-deck__title">{o.t}</h3>
+            <div class="mm-pp__stamps" aria-hidden="true">
+              {['EN', 'DE', 'FR', '中文'].map((c, k) => <span class={`mm-pp__stamp mm-pp__stamp--${k + 1}`}>{c}</span>)}
+            </div>
+            <ul class="mm-deck__list">
+              {(o.items ?? []).map((x) => <li><span class="mm-deck__tick" aria-hidden="true"><Icon name="check" /></span>{x}</li>)}
+            </ul>
+            <div class="mm-deck__foot">
+              <span class="mm-deck__faces" aria-hidden="true">{faces[2].map((f) => <img src={f.photo} alt="" width="40" height="40" loading="lazy">)}</span>
+              <Icon name="globe" class="mm-deck__foot-ico" />
+            </div>
+          </>
+        )}
+      </article>
+    ))}
+  </div>
+  <div class="mm-deck__tabs" role="tablist" aria-label={p.eyebrow}>
+    {offers.map((o, i) => (
+      <button type="button" role="tab" class="mm-deck__tab" data-deck-tab={i} aria-selected={i === 0 ? 'true' : 'false'}>
+        <Icon name={looks[i].icon} />{o.tab}
+      </button>
+    ))}
+  </div>
+  <p class="mm-sr">{p.deckHint}</p>
+</div>
+
+<script>
+  // Each card has a position: 0 = front, 1 = left behind, 2 = right behind. Bringing a card to the front
+  // throws the old front card behind with a little toss; z-order flips halfway so it reads as a shuffle.
+  let timer = 0;
+  function setup() {
+    window.clearInterval(timer);
+    const root = document.querySelector<HTMLElement>('[data-deck]');
+    if (!root || root.dataset.ready) return;
+    root.dataset.ready = '1';
+    const cards = [...root.querySelectorAll<HTMLElement>('[data-deck-card]')];
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-deck-tab]')];
+    const n = cards.length;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let order = cards.map((_, i) => i); // order[pos] = card index
+    let auto = !reduce, busy = false;
+
+    const apply = () => {
+      order.forEach((ci, pos) => {
+        const c = cards[ci];
+        c.dataset.pos = String(pos);
+        c.style.zIndex = String(n - pos);
+        c.setAttribute('aria-hidden', pos === 0 ? 'false' : 'true');
+      });
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === order[0] ? 'true' : 'false'));
+    };
+
+    const bring = (ci: number) => {
+      if (busy || order[0] === ci) return;
+      const old = cards[order[0]];
+      const rest = order.filter((x) => x !== ci && x !== order[0]);
+      order = [ci, ...rest, order[0]];
+      if (reduce) { apply(); return; }
+      busy = true;
+      old.classList.add('is-tossed');
+      // the new card comes up while the old one is tossed; swap stacking halfway
+      tabs.forEach((t, i) => t.setAttribute('aria-selected', i === ci ? 'true' : 'false'));
+      cards[ci].style.zIndex = String(n + 1);
+      setTimeout(() => { old.classList.remove('is-tossed'); apply(); }, 260);
+      setTimeout(() => { busy = false; }, 700);
+    };
+
+    cards.forEach((c, i) => c.addEventListener('click', () => { auto = false; bring(order[0] === i ? order[1] : i); }));
+    tabs.forEach((t, i) => t.addEventListener('click', () => { auto = false; bring(i); }));
+    root.addEventListener('pointerenter', () => { auto = false; });
+    apply();
+    if (!reduce) timer = window.setInterval(() => { if (auto && !document.hidden) bring(order[1]); }, 4200);
+  }
+  document.addEventListener('astro:page-load', setup);
+  document.addEventListener('astro:before-swap', () => window.clearInterval(timer));
+</script>

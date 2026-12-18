@@ -1,0 +1,15 @@
+<!-- @dsCard group="Booking" height=260 width=390 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body { padding: 16px; } </style>
+</head>
+<body>
+<div style="display:flex;flex-direction:column;gap:20px">
+  <div class="mm-field"><label class="mm-field__label" for="fn">First name</label><input class="mm-input" id="fn" autocomplete="given-name" value="Айгерим"></div>
+  <div class="mm-field is-invalid"><label class="mm-field__label" for="ph">Phone (WhatsApp)</label><div class="mm-phone"><span class="mm-phone__prefix">+996</span><input class="mm-input" id="ph" type="tel" value="555 12" aria-invalid="true" aria-describedby="phe"></div><p class="mm-field__error" id="phe">Enter all 9 digits, for example 555 123 456.</p></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+---
+// The evidence pyramid. Higher levels = stronger evidence. `dark` for the black band on About.
+import { useT, type Lang } from '../../i18n';
+interface Props { lang: Lang; dark?: boolean }
+const { lang, dark = false } = Astro.props;
+const t = useT(lang).vis.pyramid;
+---
+<figure class={`mm-pyr${dark ? ' mm-pyr--dark' : ''}`}>
+  <figcaption class="mm-pyr__title">{t.title}</figcaption>
+  <div class="mm-pyr__body">
+    <span class="mm-pyr__axis" aria-hidden="true"><span>{t.up}</span></span>
+    <ol class="mm-pyr__levels">
+      {t.levels.map((l, i) => <li class={`mm-pyr__lv mm-pyr__lv--${Math.min(i + 1, 5)}`} style={`--i:${i}`}><span>{l}</span></li>)}
+    </ol>
+  </div>
+</figure>

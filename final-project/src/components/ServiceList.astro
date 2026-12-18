@@ -1,0 +1,62 @@
+---
+// All services, grouped like an iOS settings list: one white card per group, a row per service.
+// On desktop a sticky index on the left jumps to each group.
+import { useT, loc, href, type Lang } from '../i18n';
+import { groups, services, initials } from '../lib/content';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const known = new Set(groups.map((g) => g.id));
+const rows = (filter: (g: string) => boolean) => services.filter((s) => filter(s.group)).map((s) => ({
+  href: href(lang, `services/${s.slug}`), name: loc(s.name, lang), desc: loc(s.desc, lang),
+  price: loc(s.price, lang), badge: s.badge, doctors: s.doctors.slice(0, 3),
+}));
+const list = [
+  ...groups.map((g) => ({ id: g.id, name: loc(g.name, lang), rows: rows((x) => x === g.id) })),
+  // a service whose group was removed still shows, at the end
+  { id: 'other', name: t.servicesPage.other, rows: rows((x) => !known.has(x)) },
+].filter((g) => g.rows.length);
+---
+<div class="mm-catalog">
+  <nav class="mm-catalog__nav" aria-label={t.servicesPage.all}>
+    {list.map((g) => <a href={`#svc-${g.id}`}>{g.name}<span>{g.rows.length}</span></a>)}
+  </nav>
+  <div class="mm-catalog__groups">
+    {list.map((g) => (
+      <section class="mm-catalog__group" id={`svc-${g.id}`} aria-labelledby={`svc-${g.id}-h`}>
+        <h3 class="mm-catalog__title" id={`svc-${g.id}-h`}>{g.name}</h3>
+        <div class="mm-catalog__card">
+          {g.rows.map((r) => (
+            <a class="mm-catalog__row" href={r.href}>
+              <span class="mm-catalog__main"><span class="mm-catalog__name">{r.name}</span>{r.desc && <span class="mm-catalog__desc">{r.desc}</span>}</span>
+              {r.doctors.length > 0 && (
+                <span class="mm-catalog__faces" aria-hidden="true">
+                  {r.doctors.map((p) => (p.photo ? <img src={p.photo} alt="" width="56" height="56" loading="lazy"> : <i>{initials(p.name)}</i>))}
+                </span>
+              )}
+              {r.price && <span class="mm-catalog__price">{r.price}</span>}
+              {r.badge && <span class="mm-badge mm-badge--offer">{t.promo.big}</span>}
+              <Icon name="chevron-right" />
+            </a>
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  // The index marks the group in view
+  document.addEventListener('astro:page-load', () => {
+    const nav = document.querySelector<HTMLElement>('.mm-catalog__nav');
+    if (!nav || !('IntersectionObserver' in window)) return;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => (a.hash === `#${e.target.id}` ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    }), { rootMargin: '-30% 0px -60% 0px' });
+    document.querySelectorAll('.mm-catalog__group').forEach((g) => io.observe(g));
+    document.addEventListener('astro:before-swap', () => io.disconnect(), { once: true });
+  });
+</script>

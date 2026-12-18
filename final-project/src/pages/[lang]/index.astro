@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Profile from '../../components/Profile.astro';
+import FAQ from '../../components/FAQ.astro';
+import Booking from '../../components/Booking.astro';
+import ContactCard from '../../components/ContactCard.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
+import Icon from '../../components/Icon.astro';
+import LabCoupon from '../../components/LabCoupon.astro';
+import ImageTrail from '../../components/ImageTrail.astro';
+import Ticker from '../../components/Ticker.astro';
+import KyrgyzMap from '../../components/KyrgyzMap.astro';
+import AreaMap from '../../components/vis/AreaMap.astro';
+import PatientFile from '../../components/PatientFile.astro';
+import { useT, href, loc, staticLangPaths, type Lang } from '../../i18n';
+import { site, services, featuredServices, team, pickPeople, withPhoto } from '../../lib/content';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+// photos that trail the cursor over the Instagram card
+const trailImages = [...withPhoto.map((p) => p.photo), site.photos.mobileClinic.src].filter(Boolean);
+const featured = featuredServices.slice(0, 3);
+// Our team on the home page: the people marked "home" in the admin panel (topped up to three)
+const doctors = pickPeople(team.filter((p) => p.home).map((p) => p.slug), 3, (p) => p.bookable);
+const tickerItems = [t.common.ticker, ...services.slice(0, 8).map((s) => loc(s.name, lang)), 'English · Кыргызча · Русский'];
+---
+<Base lang={lang} page="">
+  <Hero lang={lang} />
+  <div class="mm-ticker-band"><Ticker items={tickerItems} /></div>
+
+  <section class="mm-section mm-services-home">
+    <div class="mm-container">
+      <SectionHead eyebrow={t.home.servicesEyebrow} title={t.home.servicesTitle} lead={t.home.servicesLead} link={{ href: href(lang, 'services'), label: t.common.allServices }} />
+      <div class="mm-grid">{featured.map((s) => <ServiceCard service={s} lang={lang} />)}</div>
+      {site.promo.show && (
+        <LabCoupon lang={lang} />
+      )}
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--alt">
+    <div class="mm-container">
+      <SectionHead eyebrow={t.home.teamEyebrow} title={t.home.teamTitle} lead={t.home.teamLead} link={{ href: href(lang, 'doctors'), label: t.home.teamLink }} />
+      <div class="mm-team">{doctors.map((p) => <Profile person={p} lang={lang} />)}</div>
+      {site.instagramUrl && (
+        <ImageTrail images={trailImages} class="mm-igmini">
+          <a class="mm-igmini__link" href={site.instagramUrl} target="_blank" rel="noopener">
+            <span class="mm-igmini__logo" aria-hidden="true"><Icon name="instagram" /></span>
+            <span class="mm-igmini__text"><strong>{t.home.igJoin}</strong><small>@{site.instagramHandle}</small></span>
+            <span class="mm-igmini__go" aria-hidden="true"><Icon name="arrow-up-right" /></span>
+          </a>
+        </ImageTrail>
+      )}
+    </div>
+  </section>
+
+  <section class="mm-section mm-deco-plus">
+    <span class="mm-deco-plus__mark" aria-hidden="true"></span>
+    <div class="mm-container">
+      <SectionHead eyebrow={t.home.valuesEyebrow} title={t.home.valuesTitle} />
+      <PatientFile lang={lang} />
+    </div>
+  </section>
+
+  <section class="mm-road" aria-labelledby="road-title">
+    {site.photos.road.src && <img class="mm-road__bg" src={site.photos.road.src} alt="" width="2000" height="1333" loading="lazy" decoding="async">}
+    {site.photos.road.credit && <a class="mm-photo-credit mm-road__credit" href={site.photos.road.creditUrl || undefined} target="_blank" rel="noopener">{site.photos.road.credit}</a>}
+    <div class="mm-container mm-road__inner">
+      <div class="mm-road__text">
+        <p class="mm-eyebrow mm-road__eyebrow"><span class="mm-plus" aria-hidden="true"></span>{t.home.mobileEyebrow}</p>
+        <h2 class="mm-road__title" id="road-title">{t.home.mobileTitle}</h2>
+        <p class="mm-road__lead">{t.home.mobileText}</p>
+        <ul class="mm-road__stats">{t.home.mobileStats.map((x) => <li><strong>{x.n}</strong><span>{x.t}</span></li>)}</ul>
+        <a class="mm-btn mm-btn--light mm-btn--lg" href={href(lang, 'mobile-clinics')}>{t.home.mobileLink}<Icon name="arrow-right" /></a>
+      </div>
+      <div class="mm-road__map"><KyrgyzMap lang={lang} bare /></div>
+    </div>
+  </section>
+
+  <section class="mm-section">
+    <div class="mm-container mm-container--narrow" style="max-width:860px">
+      <SectionHead eyebrow={t.home.faqEyebrow} title={t.home.faqTitle} />
+      <FAQ items={t.faq} />
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--alt" id="book">
+    <div class="mm-container">
+      <SectionHead eyebrow={t.home.bookEyebrow} title={t.home.bookTitle} lead={t.home.bookLead} />
+      <div class="mm-bookarea">
+        <Booking lang={lang} idPrefix="home" />
+        <div class="mm-bookarea__side"><ContactCard lang={lang} /><AreaMap lang={lang} compact /><SocialLinks lang={lang} only={['instagram', 'map']} /></div>
+      </div>
+    </div>
+  </section>
+</Base>

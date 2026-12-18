@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import OrgDeck from '../../components/vis/OrgDeck.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import Seal from '../../components/Seal.astro';
+import Icon from '../../components/Icon.astro';
+import Partners from '../../components/Partners.astro';
+import { useT, staticLangPaths, type Lang } from '../../i18n';
+import { site, whatsappUrl } from '../../lib/content';
+
+export const getStaticPaths = staticLangPaths;
+const lang = Astro.params.lang as Lang;
+const t = useT(lang);
+const p = t.orgPage;
+const photo = site.photos.checkup;
+---
+<Base lang={lang} page="organisations" title={t.nav.organisations} description={p.lead}>
+  <PageHead eyebrow={p.eyebrow} title={p.title} lead={p.lead} glow>
+    <div class="mm-hero__actions">
+      <a class="mm-btn mm-btn--whatsapp mm-btn--lg" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />{p.ctaButton}</a>
+      <a class="mm-btn mm-btn--link" href="#partners">{p.ddPartners}<Icon name="arrow-right" /></a>
+    </div>
+    <OrgDeck slot="aside" lang={lang} />
+  </PageHead>
+
+  <section class="mm-section" id="partners">
+    <div class="mm-container">
+      <SectionHead eyebrow={p.partners.eyebrow} title={p.partners.title} lead={p.partners.lead} />
+      <Partners lang={lang} />
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--tight">
+    <div class="mm-container">
+      <div class="mm-panel mm-callout">
+        <h2>{p.ctaTitle}</h2>
+        <p>{p.ctaText}</p>
+        <a class="mm-btn mm-btn--light mm-btn--lg" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" />{p.ctaButton}</a>
+        <Seal lang={lang} id="seal-org" />
+      </div>
+    </div>
+  </section>
+
+  <section class="mm-section mm-section--tight" id="checkups">
+    <div class="mm-container">
+      <div class={`mm-offers${photo.src ? ' mm-offers--photo' : ''}`}>
+        {photo.src && (
+          <figure class="mm-story-photo mm-offers__photo" data-img>
+            <img src={photo.src} alt={p.checkPhotoAlt} width="1200" height="1400" loading="lazy" decoding="async">
+            {photo.credit && (photo.creditUrl ? <a class="mm-photo-credit" href={photo.creditUrl} target="_blank" rel="noopener">{photo.credit}</a> : <span class="mm-photo-credit">{photo.credit}</span>)}
+          </figure>
+        )}
+        <ul class="mm-offers__list">
+          {p.offers.map((o, i) => (
+            <li class="mm-offer">
+              <span class="mm-offer__n">{String(i + 1).padStart(2, '0')}</span>
+              <div><h3>{o.t}</h3><p>{o.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
